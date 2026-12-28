@@ -1,0 +1,313 @@
+---
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/newsreader/600.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
+import 'katex/dist/katex.min.css';
+import '@/styles/global.css';
+
+import CommandPalette from '@/components/CommandPalette.astro';
+import { SITE } from '@/site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  articleTitle?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: Date;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonicalUrl,
+  articleTitle,
+  ogType = 'website',
+  publishedTime,
+} = Astro.props;
+
+const resolvedCanonical = canonicalUrl || new URL(Astro.url.pathname, SITE.url).toString();
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Writing', href: '/', match: (p: string) => p === '/' || p.startsWith('/posts/') },
+  { label: 'Photos', href: '/photos/', match: (p: string) => p.startsWith('/photos') },
+  { label: 'About', href: '/about/', match: (p: string) => p.startsWith('/about') },
+];
+
+const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <link rel="canonical" href={resolvedCanonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.title}
+      href={new URL('/rss.xml', SITE.url)}
+    />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={resolvedCanonical} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Prevent theme flash — Daylight parchment default -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('heyin-theme');
+          const theme = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <!-- Quiet Editorial Header (zero rounded AI logo box or pill tabs) -->
+    <header
+      id="site-header"
+      class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--glass)] backdrop-blur-md"
+    >
+      <div class="relative mx-auto flex h-14 max-w-[820px] items-center justify-between px-5 sm:px-8">
+        <!-- Default Wordmark Slot -->
+        <div id="nav-default-slot" class="header-morph-slot flex items-center gap-2 min-w-0">
+          <a
+            href="/"
+            class="font-serif-editorial whitespace-nowrap text-[17px] font-medium tracking-[-0.01em] text-[var(--fg)] no-underline transition-colors hover:text-[var(--accent)] sm:text-[19px]"
+          >
+            {SITE.name}
+          </a>
+          {pathname === '/' && (
+            <button
+              id="bird-summon-btn"
+              type="button"
+              title="Invite a passing bird"
+              aria-label="Invite a passing bird"
+              class="hidden h-6 w-6 items-center justify-center rounded text-[var(--faint)] transition hover:text-[var(--warm)] sm:inline-flex cursor-pointer"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 7h.01" />
+                <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+                <path d="m20 7 2 .5-2 .5" />
+                <path d="M10 18v3" />
+                <path d="M14 17.75V21" />
+              </svg>
+            </button>
+          )}
+        </div>
+
+        <!-- Article Scroll-Morph Slot -->
+        {articleTitle && (
+          <div
+            id="nav-article-slot"
+            class="header-morph-slot pointer-events-none absolute left-5 right-44 flex translate-y-1.5 items-center gap-2.5 opacity-0 sm:left-8"
+          >
+            <svg class="h-4.5 w-4.5 shrink-0 -rotate-90" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" fill="none" stroke="var(--border-strong)" stroke-width="1.8" />
+              <circle
+                id="header-progress-ring"
+                cx="10"
+                cy="10"
+                r="7.5"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="1.8"
+                stroke-dasharray={ringCirc}
+                stroke-dashoffset={ringCirc}
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="font-serif-editorial truncate text-[15px] font-medium text-[var(--fg)]">
+              {articleTitle}
+            </span>
+          </div>
+        )}
+
+        <!-- Understated Navigation -->
+        <nav class="flex shrink-0 items-center gap-3 sm:gap-5" aria-label="Primary">
+          {navLinks.map((item) => {
+            const isActive = item.match(pathname);
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'text-[13px] no-underline transition-colors sm:text-[13.5px]',
+                  isActive
+                    ? 'font-medium text-[var(--fg)] underline decoration-[var(--accent)] decoration-[1.5px] underline-offset-[6px]'
+                    : 'text-[var(--muted)] hover:text-[var(--fg)]',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+
+          <span class="hidden h-3.5 w-px bg-[var(--border)] sm:inline-block" aria-hidden="true"></span>
+
+          <button
+            id="search-trigger-btn"
+            type="button"
+            aria-label="Search (Cmd+K)"
+            title="Search (⌘K)"
+            class="font-mono-code inline-flex items-center gap-1 text-[12px] text-[var(--muted)] transition hover:text-[var(--fg)] cursor-pointer"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span class="hidden sm:inline">⌘K</span>
+          </button>
+
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Switch Daylight / Soft Dark"
+            class="inline-flex h-7 w-7 items-center justify-center rounded text-[var(--muted)] transition hover:text-[var(--fg)] cursor-pointer"
+          >
+            <svg id="icon-moon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg id="icon-sun" class="hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      {articleTitle && (
+        <div class="h-[1.5px] w-full bg-transparent">
+          <div
+            id="reading-progress-bar"
+            class="h-full w-0 bg-[var(--accent)] transition-[width] duration-75 ease-linear"
+          ></div>
+        </div>
+      )}
+    </header>
+
+    <main class="relative flex-1">
+      <slot />
+    </main>
+
+    <!-- Quiet Colophon Footer -->
+    <footer class="mt-24 border-t border-[var(--border)]">
+      <div class="mx-auto flex max-w-[820px] flex-col items-start justify-between gap-3 px-5 py-8 text-[13px] text-[var(--muted)] sm:flex-row sm:items-center sm:px-8">
+        <div class="font-mono-code text-[12px]">
+          <span class="text-[var(--fg)]">{SITE.name}</span>
+          <span class="mx-2 text-[var(--faint)]">/</span>
+          <span>Sydney</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-[13px]">
+          <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--fg)] no-underline">GitHub</a>
+          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--fg)] no-underline">LinkedIn</a>
+          <a href="/photos/" class="transition hover:text-[var(--fg)] no-underline">Photos</a>
+          <a href="/rss.xml" class="transition hover:text-[var(--fg)] no-underline">RSS</a>
+        </div>
+      </div>
+    </footer>
+
+    <CommandPalette />
+
+    <!-- Radial View-Transition Theme Toggle & Global Shortcuts -->
+    <script>
+      (() => {
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const moonIcon = document.getElementById('icon-moon');
+        const sunIcon = document.getElementById('icon-sun');
+
+        function syncIcons() {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          moonIcon?.classList.toggle('hidden', isDark);
+          sunIcon?.classList.toggle('hidden', !isDark);
+        }
+
+        function applyTheme(next: 'light' | 'dark') {
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('heyin-theme', next);
+          } catch {}
+          syncIcons();
+          window.dispatchEvent(new CustomEvent('site:theme-changed', { detail: { theme: next } }));
+        }
+
+        function toggleTheme(event?: MouseEvent) {
+          const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const doc = document as Document & {
+            startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+          };
+
+          if (!doc.startViewTransition || reduced) {
+            applyTheme(next);
+            return;
+          }
+
+          const rect = themeBtn?.getBoundingClientRect();
+          const x = event ? event.clientX : rect ? rect.left + rect.width / 2 : window.innerWidth - 40;
+          const y = event ? event.clientY : rect ? rect.top + rect.height / 2 : 28;
+          const endRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          );
+
+          const transition = doc.startViewTransition(() => {
+            applyTheme(next);
+          });
+
+          transition.ready.then(() => {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  `circle(0px at ${x}px ${y}px)`,
+                  `circle(${endRadius}px at ${x}px ${y}px)`,
+                ],
+              },
+              {
+                duration: 540,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            );
+          });
+        }
+
+        syncIcons();
+        themeBtn?.addEventListener('click', (e) => toggleTheme(e));
+        window.addEventListener('site:toggle-theme', () => toggleTheme());
+
+        document.getElementById('search-trigger-btn')?.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('site:open-search'));
+        });
+
+        document.getElementById('bird-summon-btn')?.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('grove:summon-bird'));
+        });
+      })();
+    </script>
+  </body>
+</html>

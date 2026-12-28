@@ -1,0 +1,204 @@
+---
+/**
+ * Apple Spotlight-inspired Command Palette (Cmd+K / Ctrl+K)
+ * Lazily fetches static /search-index.json with keyboard navigation.
+ */
+---
+
+<div
+  id="spotlight-backdrop"
+  class="fixed inset-0 z-50 hidden items-start justify-center px-4 pt-[12vh]"
+  style="background: rgba(15, 22, 18, 0.34); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Quick search"
+>
+  <div
+    id="spotlight-panel"
+    class="spotlight-panel w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-2xl"
+  >
+    <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3.5">
+      <svg class="h-4 w-4 shrink-0 text-[var(--muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        id="spotlight-input"
+        type="search"
+        autocomplete="off"
+        placeholder="Search posts, photos, tags, or commands…"
+        class="w-full bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--faint)] focus:outline-none"
+      />
+      <kbd class="font-mono-code rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--muted)]">ESC</kbd>
+    </div>
+
+    <div id="spotlight-results" class="max-h-[55vh] overflow-y-auto p-2 text-sm"></div>
+
+    <div class="flex items-center justify-between border-t border-[var(--border)] bg-[var(--bg-subtle)]/60 px-4 py-2 text-[11px] text-[var(--muted)]">
+      <div class="flex items-center gap-3">
+        <span><kbd class="font-mono-code">↑↓</kbd> navigate</span>
+        <span><kbd class="font-mono-code">↵</kbd> open</span>
+      </div>
+      <span class="font-mono-code">⌘K</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const backdrop = document.getElementById('spotlight-backdrop');
+    const panel = document.getElementById('spotlight-panel');
+    const input = document.getElementById('spotlight-input') as HTMLInputElement | null;
+    const resultsEl = document.getElementById('spotlight-results');
+    if (!backdrop || !panel || !input || !resultsEl) return;
+
+    interface SearchItem {
+      type: 'post' | 'photo' | 'action';
+      title: string;
+      subtitle: string;
+      url?: string;
+      actionId?: string;
+      keywords?: string;
+    }
+
+    let cachedItems: SearchItem[] | null = null;
+    let currentMatches: SearchItem[] = [];
+    let selectedIndex = 0;
+
+    const STATIC_ACTIONS: SearchItem[] = [
+      { type: 'action', title: 'Toggle Daylight / Soft Dark theme', subtitle: 'Appearance', actionId: 'toggle-theme', keywords: 'dark light theme appearance' },
+      { type: 'action', title: 'Browse Photos & Moments', subtitle: '/photos/', url: '/photos/', keywords: 'photos birds moments gallery' },
+      { type: 'action', title: 'Read About Xixian', subtitle: '/about/', url: '/about/', keywords: 'about bio profile linkedin github' },
+      { type: 'action', title: 'Open RSS Feed', subtitle: '/rss.xml', url: '/rss.xml', keywords: 'rss feed subscribe xml' },
+    ];
+
+    async function loadIndex() {
+      if (cachedItems) return cachedItems;
+      try {
+        const res = await fetch('/search-index.json');
+        const data = await res.json();
+        cachedItems = [...data, ...STATIC_ACTIONS];
+      } catch {
+        cachedItems = [...STATIC_ACTIONS];
+      }
+      return cachedItems;
+    }
+
+    function escapeHtml(s: string) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function runItem(item: SearchItem) {
+      closePalette();
+      if (item.actionId === 'toggle-theme') {
+        window.dispatchEvent(new CustomEvent('site:toggle-theme'));
+        return;
+      }
+      if (item.url) {
+        window.location.href = item.url;
+      }
+    }
+
+    function renderList() {
+      const q = input!.value.trim().toLowerCase();
+      const source = cachedItems || STATIC_ACTIONS;
+      currentMatches = q
+        ? source.filter((item) =>
+            `${item.title} ${item.subtitle} ${item.keywords || ''}`.toLowerCase().includes(q)
+          )
+        : source.slice(0, 8);
+
+      if (selectedIndex >= currentMatches.length) selectedIndex = 0;
+
+      if (!currentMatches.length) {
+        resultsEl!.innerHTML = `<div class="px-3 py-8 text-center text-xs text-[var(--muted)]">No matching posts or commands.</div>`;
+        return;
+      }
+
+      resultsEl!.innerHTML = currentMatches
+        .map((item, idx) => {
+          const active = idx === selectedIndex;
+          const badge = item.type === 'post' ? 'Post' : item.type === 'photo' ? 'Photo' : 'Action';
+          return `
+            <button
+              type="button"
+              data-spot-idx="${idx}"
+              class="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition cursor-pointer ${
+                active ? 'bg-[var(--accent-soft)] text-[var(--fg)]' : 'text-[var(--body)] hover:bg-[var(--bg-subtle)]'
+              }"
+            >
+              <div class="min-w-0">
+                <div class="truncate font-medium text-[var(--fg)]">${escapeHtml(item.title)}</div>
+                <div class="truncate text-xs text-[var(--muted)]">${escapeHtml(item.subtitle)}</div>
+              </div>
+              <span class="font-mono-code shrink-0 rounded-md border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 text-[10px] text-[var(--muted)]">${badge}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      resultsEl!.querySelectorAll<HTMLButtonElement>('[data-spot-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.spotIdx);
+          if (currentMatches[idx]) runItem(currentMatches[idx]);
+        });
+        btn.addEventListener('mouseenter', () => {
+          selectedIndex = Number(btn.dataset.spotIdx);
+          renderList();
+        });
+      });
+    }
+
+    async function openPalette() {
+      backdrop!.classList.remove('hidden');
+      backdrop!.classList.add('flex');
+      input!.value = '';
+      selectedIndex = 0;
+      await loadIndex();
+      renderList();
+      requestAnimationFrame(() => input!.focus());
+    }
+
+    function closePalette() {
+      backdrop!.classList.add('hidden');
+      backdrop!.classList.remove('flex');
+    }
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closePalette();
+    });
+
+    input.addEventListener('input', () => {
+      selectedIndex = 0;
+      renderList();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('hidden')) openPalette();
+        else closePalette();
+        return;
+      }
+      if (backdrop.classList.contains('hidden')) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePalette();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedIndex = (selectedIndex + 1) % Math.max(1, currentMatches.length);
+        renderList();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedIndex = (selectedIndex - 1 + Math.max(1, currentMatches.length)) % Math.max(1, currentMatches.length);
+        renderList();
+      } else if (e.key === 'Enter' && currentMatches[selectedIndex]) {
+        e.preventDefault();
+        runItem(currentMatches[selectedIndex]);
+      }
+    });
+
+    window.addEventListener('site:open-search', openPalette);
+  })();
+</script>

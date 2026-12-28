@@ -1,0 +1,627 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ==========================================================================
+   Warm Archival Parchment & Sepia-Ink System
+   Distilled from enscribe.dev tonal paper ramps, cali.so physical print craft,
+   and antfu.me atmospheric quietude — zero generic SaaS/AI templates.
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #faf6f0;
+  --bg-elevated: #fffdf9;
+  --bg-subtle: #f1ebe2;
+  --bg-hover: #efe8dd;
+  --glass: rgba(250, 246, 240, 0.86);
+  --fg: #2b241d;
+  --body: #433a31;
+  --muted: #72675b;
+  --faint: #9b9083;
+  --border: #e1d8cb;
+  --border-strong: #c9beb0;
+  --accent: #27634d;
+  --accent-hover: #1d4d3c;
+  --accent-soft: rgba(39, 99, 77, 0.08);
+  --accent-border: rgba(39, 99, 77, 0.24);
+  --warm: #b1592d;
+  --warm-soft: rgba(177, 89, 45, 0.09);
+  --code-bg: #f4efe7;
+  --code-topbar: #ebe4d9;
+  --print-frame: #fffefb;
+  --print-shadow: 0 2px 6px rgba(43, 36, 29, 0.06), 0 10px 26px rgba(43, 36, 29, 0.05);
+  --print-shadow-hover: 0 6px 14px rgba(43, 36, 29, 0.09), 0 20px 42px rgba(43, 36, 29, 0.1);
+  --hatch-color: rgba(43, 36, 29, 0.18);
+  --wm-stroke: rgba(43, 36, 29, 0.075);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #151412;
+  --bg-elevated: #1c1a17;
+  --bg-subtle: #23201c;
+  --bg-hover: #292520;
+  --glass: rgba(21, 20, 18, 0.86);
+  --fg: #f0e6d8;
+  --body: #cfc3b3;
+  --muted: #9a8f80;
+  --faint: #6f665a;
+  --border: #2e2a25;
+  --border-strong: #433d36;
+  --accent: #73c09d;
+  --accent-hover: #92d4b5;
+  --accent-soft: rgba(115, 192, 157, 0.12);
+  --accent-border: rgba(115, 192, 157, 0.28);
+  --warm: #d99164;
+  --warm-soft: rgba(217, 145, 100, 0.12);
+  --code-bg: #1b1916;
+  --code-topbar: #23201c;
+  --print-frame: #201d19;
+  --print-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 14px 32px rgba(0, 0, 0, 0.28);
+  --print-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.44), 0 24px 48px rgba(0, 0, 0, 0.4);
+  --hatch-color: rgba(240, 230, 216, 0.22);
+  --wm-stroke: rgba(240, 230, 216, 0.065);
+}
+
+/* Native Cross-Document View Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+/* Radial Circular Theme Wipe */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans Variable',
+    'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: clip;
+}
+
+.font-serif-editorial {
+  font-family: 'Newsreader', 'Iowan Old Style', 'New York', 'Charter', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Monaco, Consolas,
+    monospace;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+/* ==========================================================================
+   Cali.so-Inspired Museum Catalog Section Tags (01 /// WRITING)
+   ========================================================================== */
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+  font-weight: 500;
+}
+
+.section-tag-index {
+  color: var(--warm);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-tag-hatch {
+  display: inline-block;
+  width: 24px;
+  height: 9px;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 3px,
+    var(--hatch-color) 3px,
+    var(--hatch-color) 4px
+  );
+}
+
+/* ==========================================================================
+   Book-Index Dotted-Leader Post Rows (cali.so + Craig Mod craft)
+   ========================================================================== */
+
+.index-list {
+  position: relative;
+}
+
+/* Gentle sibling focus-hushing on desktop pointer devices */
+@media (hover: hover) {
+  .index-list:hover .index-row:not(:hover) {
+    opacity: 0.48;
+  }
+}
+
+.index-row {
+  display: block;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: opacity 220ms ease;
+}
+
+.index-row.hidden,
+.photo-print.hidden {
+  display: none !important;
+}
+
+.index-row:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.index-row-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.index-row-title {
+  font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--fg);
+  transition: color 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.index-row:hover .index-row-title {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.index-row-leader {
+  flex: 1 1 2rem;
+  min-width: 1.25rem;
+  border-bottom: 1px dotted var(--border-strong);
+  transform: translateY(-4px);
+  opacity: 0.75;
+  transition: border-color 180ms ease, opacity 180ms ease;
+}
+
+.index-row:hover .index-row-leader {
+  border-color: var(--accent);
+  opacity: 0.9;
+}
+
+.index-row-date {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Quiet Spring Underline Filter (No bulky AI pill containers)
+   ========================================================================== */
+
+.underline-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.underline-indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 1.75px;
+  border-radius: 99px;
+  background: var(--accent);
+  transition:
+    transform 380ms cubic-bezier(0.32, 1.22, 0.45, 1),
+    width 380ms cubic-bezier(0.32, 1.22, 0.45, 1);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Physical Analog Print / Polaroid Cards (cali.so print feel)
+   ========================================================================== */
+
+.photo-print {
+  background: var(--print-frame);
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.55rem 0.9rem;
+  border-radius: 3px;
+  box-shadow: var(--print-shadow);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms ease,
+    border-color 240ms ease;
+  will-change: transform;
+}
+
+.photo-print:hover {
+  transform: rotate(0deg) translateY(-5px) scale(1.015) !important;
+  box-shadow: var(--print-shadow-hover);
+  border-color: var(--border-strong);
+  z-index: 10;
+}
+
+/* Leica Exhibition Spec Plate beneath zoomed photos */
+.spec-plate {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.spec-plate dt {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 0.15rem;
+}
+
+.spec-plate dd {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Giant subtle outlined year watermark (antfu.me) */
+.year-watermark {
+  position: absolute;
+  top: -0.2rem;
+  left: -0.15rem;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(3.4rem, 7.5vw, 4.9rem);
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.1px var(--wm-stroke);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Restrained entrance & modal animations */
+@keyframes calmEnter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calm-enter {
+  animation: calmEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes spotlightSpring {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.spotlight-panel {
+  animation: spotlightSpring 230ms cubic-bezier(0.22, 1.18, 0.36, 1) both;
+}
+
+.header-morph-slot {
+  transition:
+    opacity 250ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calm-enter,
+  .spotlight-panel {
+    animation: none !important;
+  }
+  .photo-print,
+  .underline-indicator,
+  .index-row-title {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Long-Form Book Typography (Craig Mod / Enscribe measure & vertical rhythm)
+   ========================================================================== */
+
+.article-prose {
+  color: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.82;
+  max-width: 65ch;
+}
+
+.article-prose h2,
+.article-prose h3,
+.article-prose h4 {
+  font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  color: var(--fg);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  scroll-margin-top: 5.5rem;
+}
+
+/* Asymmetric editorial spacing: more space above, tight below */
+.article-prose h2 {
+  font-size: 1.62rem;
+  line-height: 1.24;
+  margin-top: 2.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.article-prose h3 {
+  font-size: 1.28rem;
+  line-height: 1.32;
+  margin-top: 2rem;
+  margin-bottom: 0.55rem;
+}
+
+.article-prose p {
+  margin-top: 0;
+  margin-bottom: 1.3rem;
+}
+
+.article-prose a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1.5px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.article-prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.article-prose strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 1rem 0 1.4rem;
+  padding-left: 1.35rem;
+}
+
+.article-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.article-prose li::marker {
+  color: var(--warm);
+}
+
+.article-prose :not(pre) > code {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 0.85em;
+  background: var(--bg-subtle);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.38em;
+}
+
+.article-prose :not(pre) > code::before,
+.article-prose :not(pre) > code::after {
+  content: none;
+}
+
+.article-prose blockquote {
+  border-left: 2px solid var(--warm);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  margin: 1.7rem 0;
+  color: var(--muted);
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 1.08rem;
+}
+
+.article-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+.article-prose img {
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  margin: 1.75rem 0;
+}
+
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.7rem 0;
+  font-size: 0.92rem;
+}
+
+.article-prose th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--fg);
+  border-bottom: 1.5px solid var(--border-strong);
+  padding: 0.55rem 0.75rem;
+}
+
+.article-prose td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+}
+
+.article-prose .heading-anchor {
+  margin-left: 0.45rem;
+  color: var(--faint);
+  text-decoration: none;
+  opacity: 0;
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 0.8em;
+  transition: opacity 160ms ease, color 160ms ease;
+}
+
+.article-prose h2:hover .heading-anchor,
+.article-prose h3:hover .heading-anchor,
+.article-prose .heading-anchor:focus {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* Clean Archival Callouts */
+.article-prose aside.callout {
+  margin: 1.7rem 0;
+  padding: 0.95rem 1.15rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  border-left: 2.5px solid var(--accent);
+  background: var(--bg-elevated);
+  font-size: 0.94rem;
+  line-height: 1.72;
+}
+
+.article-prose aside.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--fg);
+}
+
+.article-prose .callout-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+.article-prose aside.callout-warning,
+.article-prose aside.callout-caution {
+  border-left-color: var(--warm);
+}
+.article-prose aside.callout-warning .callout-dot,
+.article-prose aside.callout-caution .callout-dot {
+  background: var(--warm);
+}
+
+.article-prose .expressive-code {
+  margin: 1.75rem 0;
+}
+
+/* Mermaid Figures */
+.mermaid-figure {
+  margin: 1.9rem 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.mermaid-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--code-topbar);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.mermaid-label {
+  font-family: 'JetBrains Mono Variable', monospace;
+}
+
+.mermaid-zoom-btn {
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 0.14rem 0.5rem;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.mermaid-zoom-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.mermaid-stage {
+  padding: 1.4rem 1rem;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  cursor: zoom-in;
+}
+
+.mermaid-stage svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-loading {
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 0.78rem;
+  color: var(--faint);
+  padding: 1.4rem 0;
+}
