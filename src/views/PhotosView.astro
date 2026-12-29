@@ -16,6 +16,9 @@ const t = UI[locale];
 const alternateUrl = locale === 'zh' ? '/photos/' : '/zh/photos/';
 
 const photos = await getPublishedPhotos();
+const visibleTags = PHOTO_TAGS.filter(
+  (tag) => tag === 'All' || photos.some((p) => p.data.tag === tag)
+);
 const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
 ---
 
@@ -48,7 +51,7 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
         aria-label={locale === 'zh' ? '按标签筛选相片' : 'Filter photos by tag'}
       >
         <div id="photo-filter-indicator" class="underline-indicator"></div>
-        {PHOTO_TAGS.map((tag, idx) => (
+        {visibleTags.map((tag, idx) => (
           <button
             type="button"
             role="tab"
@@ -107,8 +110,7 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
                   src={photo.data.image}
                   alt={text.title}
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  width={960}
-                  height={720}
+                  width={1400}
                 />
               ) : (
                 <PhotoArt theme={photo.data.plateTheme || 'wren'} />

@@ -37,6 +37,7 @@ const photos = defineCollection({
       plateTheme: z.enum(['wren', 'harbour', 'pines']).optional(),
       camera: z.string().optional(),
       aspect: z.enum(['landscape', 'portrait', 'square']).default('landscape'),
+      featured: z.boolean().default(false),
       draft: z.boolean().default(false),
     }),
 });
