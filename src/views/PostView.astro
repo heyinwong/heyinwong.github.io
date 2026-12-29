@@ -1,0 +1,425 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/site.config';
+import { UI, formatReadingTime, type Locale } from '@/i18n/ui';
+import {
+  formatDate,
+  getPostSlug,
+  getPostUrl,
+  type PostEntry,
+} from '@/utils/posts';
+
+interface Props {
+  locale: Locale;
+  post: PostEntry;
+  prevPost: PostEntry | null;
+  nextPost: PostEntry | null;
+  alternatePostUrl?: string;
+}
+
+const { locale, post, prevPost, nextPost, alternatePostUrl } = Astro.props;
+const t = UI[locale];
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+
+const slug = getPostSlug(post.id);
+const canonicalUrl =
+  post.data.canonicalUrl || new URL(getPostUrl(slug, locale), SITE.url).toString();
+const minutes = (remarkPluginFrontmatter?.readingMinutes as number) || 4;
+const readingTime = formatReadingTime(minutes, locale);
+const tocHeadings = headings
+  .filter((h) => h.depth >= 2 && h.depth <= 3)
+  .map((h) => ({ ...h, text: h.text.replace(/#$/, '').trim() }));
+
+const homeHref = locale === 'zh' ? '/zh/' : '/';
+const switchHref = alternatePostUrl || (locale === 'zh' ? '/' : '/zh/');
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${post.data.title} — ${SITE.name}`}
+  description={post.data.description}
+  canonicalUrl={canonicalUrl}
+  articleTitle={post.data.title}
+  ogType="article"
+  publishedTime={post.data.published}
+  alternateUrl={switchHref}
+  hasAlternate={Boolean(alternatePostUrl)}
+>
+  <div class="mx-auto max-w-[900px] px-5 pb-12 pt-10 sm:px-8 sm:pt-14">
+    <div
+      class:list={[
+        'grid grid-cols-1 gap-10',
+        tocHeadings.length > 0 ? 'lg:grid-cols-[minmax(0,1fr)_180px] lg:gap-14' : '',
+      ]}
+    >
+      <article class="min-w-0">
+        <div class="mb-7 flex items-center justify-between gap-4">
+          <a
+            href={homeHref}
+            class="font-mono-code inline-flex items-center gap-1.5 text-[12px] text-[var(--muted)] no-underline transition hover:text-[var(--fg)]"
+          >
+            <span>←</span>
+            <span>{t.article.backToIndex}</span>
+          </a>
+
+          {alternatePostUrl && (
+            <a
+              href={alternatePostUrl}
+              class="font-mono-code text-[12px] text-[var(--accent)] underline decoration-[var(--accent-border)] underline-offset-4 transition hover:text-[var(--accent-hover)]"
+            >
+              {t.article.otherLangLabel}
+            </a>
+          )}
+        </div>
+
+        <header class="mb-9 border-b border-[var(--border)] pb-7">
+          <div class="font-mono-code mb-3 flex flex-wrap items-center gap-2 text-[11.5px] text-[var(--muted)]">
+            <span class="text-[var(--accent)]">{t.categories[post.data.category]}</span>
+            <span class="text-[var(--faint)]">/</span>
+            <time datetime={post.data.published.toISOString()}>
+              {formatDate(post.data.published, false, locale)}
+            </time>
+            <span class="text-[var(--faint)]">/</span>
+            <span>{readingTime}</span>
+            {post.data.updated && (
+              <>
+                <span class="text-[var(--faint)]">/</span>
+                <span>{t.article.updated} {formatDate(post.data.updated, false, locale)}</span>
+              </>
+            )}
+            {post.data.draft && (
+              <>
+                <span class="text-[var(--faint)]">/</span>
+                <span class="text-[var(--warm)]">{t.article.draft}</span>
+              </>
+            )}
+          </div>
+
+          <h1 class="font-serif-editorial text-[30px] font-medium leading-[1.18] tracking-[-0.018em] text-[var(--fg)] sm:text-[38px]">
+            {post.data.title}
+          </h1>
+
+          <p class="mt-3.5 max-w-[60ch] text-[15.5px] leading-[1.7] text-[var(--muted)]">
+            {post.data.description}
+          </p>
+
+          {post.data.crossPostedAt && (
+            <div class="font-mono-code mt-5 border-l-2 border-[var(--warm)] pl-3 text-[12px] text-[var(--muted)]">
+              {t.article.crossPostPrefix}{' '}
+              {post.data.crossPostedUrl ? (
+                <a
+                  href={post.data.crossPostedUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-2 hover:text-[var(--accent)]"
+                >
+                  {post.data.crossPostedAt}
+                </a>
+              ) : (
+                <span class="text-[var(--fg)]">{post.data.crossPostedAt}</span>
+              )}
+              .
+            </div>
+          )}
+        </header>
+
+        {post.data.cover && (
+          <figure class="photo-print mb-10 m-0" style="transform: none;">
+            <Image
+              src={post.data.cover}
+              alt={post.data.coverAlt || post.data.title}
+              class="h-auto w-full object-cover"
+              width={960}
+              height={540}
+            />
+            {post.data.coverAlt && (
+              <figcaption class="font-mono-code mt-2 px-1 text-[11px] text-[var(--muted)]">
+                {post.data.coverAlt}
+              </figcaption>
+            )}
+          </figure>
+        )}
+
+        {tocHeadings.length > 0 && (
+          <details class="mb-8 border-y border-[var(--border)] py-3 lg:hidden">
+            <summary class="font-mono-code cursor-pointer text-[12px] uppercase tracking-wider text-[var(--muted)]">
+              {t.article.contents}
+            </summary>
+            <ul class="mt-2.5 list-none space-y-1.5 pl-0 text-[13.5px]">
+              {tocHeadings.map((h) => (
+                <li class={h.depth === 3 ? 'pl-3' : ''}>
+                  <a
+                    href={`#${h.slug}`}
+                    class="text-[var(--muted)] no-underline hover:text-[var(--accent)]"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <div class="article-prose">
+          <Content />
+        </div>
+
+        {post.data.tags.length > 0 && (
+          <div class="font-mono-code mt-12 flex flex-wrap gap-x-4 gap-y-1 border-t border-[var(--border)] pt-5 text-[12px] text-[var(--faint)]">
+            {post.data.tags.map((tag) => (
+              <span>#{tag}</span>
+            ))}
+          </div>
+        )}
+
+        {(prevPost || nextPost) && (
+          <nav
+            class="mt-10 grid grid-cols-1 gap-6 border-t border-[var(--border)] pt-7 sm:grid-cols-2"
+            aria-label="Adjacent posts"
+          >
+            {prevPost ? (
+              <a
+                href={getPostUrl(getPostSlug(prevPost.id), locale)}
+                class="group no-underline"
+              >
+                <div class="font-mono-code text-[11px] text-[var(--faint)]">{t.article.prev}</div>
+                <div class="mt-1 font-serif-editorial text-[17px] font-medium text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+                  {prevPost.data.title}
+                </div>
+              </a>
+            ) : (
+              <div></div>
+            )}
+
+            {nextPost && (
+              <a
+                href={getPostUrl(getPostSlug(nextPost.id), locale)}
+                class="group text-left no-underline sm:text-right"
+              >
+                <div class="font-mono-code text-[11px] text-[var(--faint)]">{t.article.next}</div>
+                <div class="mt-1 font-serif-editorial text-[17px] font-medium text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+                  {nextPost.data.title}
+                </div>
+              </a>
+            )}
+          </nav>
+        )}
+      </article>
+
+      {tocHeadings.length > 0 && (
+        <aside class="hidden lg:block">
+          <div class="sticky top-24">
+            <div class="font-mono-code mb-3 text-[11px] uppercase tracking-wider text-[var(--faint)]">
+              {t.article.contents}
+            </div>
+            <div class="relative border-l border-[var(--border)] pl-3.5">
+              <div
+                id="toc-spring-indicator"
+                class="pointer-events-none absolute -left-[1.5px] top-0 h-5 w-[2px] rounded-full bg-[var(--accent)] transition-transform duration-300 ease-[cubic-bezier(0.32,1.22,0.45,1)]"
+              ></div>
+              <ul class="m-0 list-none space-y-2 p-0 text-[12.5px] leading-[1.45]">
+                {tocHeadings.map((h, i) => (
+                  <li class={h.depth === 3 ? 'pl-2.5' : ''}>
+                    <a
+                      href={`#${h.slug}`}
+                      data-toc-link={h.slug}
+                      class:list={[
+                        'block no-underline transition-colors',
+                        i === 0
+                          ? 'font-medium text-[var(--fg)]'
+                          : 'text-[var(--muted)] hover:text-[var(--fg)]',
+                      ]}
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </aside>
+      )}
+    </div>
+  </div>
+
+  <!-- Mermaid Lightbox Modal -->
+  <div
+    id="mermaid-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8"
+    style="background: rgba(21, 20, 18, 0.62); backdrop-filter: blur(8px);"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Expanded diagram"
+  >
+    <div class="relative max-h-[90vh] w-full max-w-5xl overflow-auto rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-2xl">
+      <button
+        id="mermaid-lightbox-close"
+        type="button"
+        class="font-mono-code absolute right-4 top-4 rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer"
+      >
+        ESC
+      </button>
+      <div id="mermaid-lightbox-body" class="flex justify-center pt-6"></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  (() => {
+    const progressBar = document.getElementById('reading-progress-bar');
+    const progressRing = document.getElementById('header-progress-ring');
+    const navDefault = document.getElementById('nav-default-slot');
+    const navArticle = document.getElementById('nav-article-slot');
+    const tocIndicator = document.getElementById('toc-spring-indicator');
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    const articleHeadings = tocLinks
+      .map((a) => document.getElementById(a.dataset.tocLink || ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const ringCirc = 2 * Math.PI * 7.5;
+
+    function updateScrollUI() {
+      const y = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(1, Math.max(0, y / maxScroll));
+
+      if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(1)}%`;
+      if (progressRing) {
+        progressRing.style.strokeDashoffset = (ringCirc * (1 - pct)).toFixed(2);
+      }
+
+      if (navDefault && navArticle) {
+        const morphed = y > 170;
+        navDefault.style.opacity = morphed ? '0' : '1';
+        navDefault.style.transform = morphed ? 'translateY(-6px)' : 'translateY(0)';
+        navDefault.style.pointerEvents = morphed ? 'none' : 'auto';
+        navArticle.style.opacity = morphed ? '1' : '0';
+        navArticle.style.transform = morphed ? 'translateY(0)' : 'translateY(6px)';
+        navArticle.style.pointerEvents = morphed ? 'auto' : 'none';
+      }
+
+      if (articleHeadings.length && tocIndicator) {
+        let activeIdx = 0;
+        for (let i = 0; i < articleHeadings.length; i++) {
+          if (articleHeadings[i].getBoundingClientRect().top <= 130) {
+            activeIdx = i;
+          }
+        }
+        const activeLink = tocLinks[activeIdx];
+        if (activeLink) {
+          tocIndicator.style.transform = `translateY(${activeLink.offsetTop}px)`;
+          tocIndicator.style.height = `${Math.max(16, activeLink.offsetHeight)}px`;
+          tocLinks.forEach((l, i) => {
+            const on = i === activeIdx;
+            l.classList.toggle('font-medium', on);
+            l.classList.toggle('text-[var(--fg)]', on);
+            l.classList.toggle('text-[var(--muted)]', !on);
+          });
+        }
+      }
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    window.addEventListener('resize', updateScrollUI);
+    updateScrollUI();
+
+    const figures = Array.from(document.querySelectorAll<HTMLElement>('.mermaid-figure'));
+    if (figures.length > 0) {
+      const lightbox = document.getElementById('mermaid-lightbox');
+      const lightboxBody = document.getElementById('mermaid-lightbox-body');
+      const closeBtn = document.getElementById('mermaid-lightbox-close');
+
+      const closeLightbox = () => {
+        lightbox?.classList.add('hidden');
+        lightbox?.classList.remove('flex');
+      };
+
+      closeBtn?.addEventListener('click', closeLightbox);
+      lightbox?.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      let mermaidMod: typeof import('mermaid').default | null = null;
+      let renderSeq = 0;
+
+      async function renderDiagrams() {
+        if (!mermaidMod) {
+          const imported = await import('mermaid');
+          mermaidMod = imported.default;
+        }
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        mermaidMod.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: 'base',
+          flowchart: { htmlLabels: true, curve: 'basis', padding: 14 },
+          themeVariables: isDark
+            ? {
+                background: '#1c1a17',
+                primaryColor: '#25221e',
+                primaryTextColor: '#f0e6d8',
+                primaryBorderColor: '#73c09d',
+                lineColor: '#9a8f80',
+                secondaryColor: '#28221d',
+                tertiaryColor: '#201e1a',
+                clusterBkg: '#181614',
+                clusterBorder: '#3f3932',
+                fontFamily: '-apple-system, BlinkMacSystemFont, PingFang SC, SF Pro Text, sans-serif',
+                fontSize: '14px',
+              }
+            : {
+                background: '#fffdf9',
+                primaryColor: '#f2ece3',
+                primaryTextColor: '#2b241d',
+                primaryBorderColor: '#27634d',
+                lineColor: '#72675b',
+                secondaryColor: '#f7efe6',
+                tertiaryColor: '#faf6f0',
+                clusterBkg: '#faf6f0',
+                clusterBorder: '#c9beb0',
+                fontFamily: '-apple-system, BlinkMacSystemFont, PingFang SC, SF Pro Text, sans-serif',
+                fontSize: '14px',
+              },
+        });
+
+        for (const fig of figures) {
+          const b64 = fig.dataset.mermaidB64 || '';
+          const stage = fig.querySelector<HTMLElement>('.mermaid-stage');
+          if (!stage || !b64) continue;
+          try {
+            const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+            const code = new TextDecoder().decode(bytes);
+            const { svg } = await mermaidMod.render(`mermaid-svg-${++renderSeq}`, code);
+            stage.innerHTML = svg;
+
+            const openZoom = () => {
+              if (!lightbox || !lightboxBody) return;
+              lightboxBody.innerHTML = svg;
+              const innerSvg = lightboxBody.querySelector('svg');
+              if (innerSvg) {
+                innerSvg.style.width = '100%';
+                innerSvg.style.maxWidth = '920px';
+                innerSvg.style.height = 'auto';
+              }
+              lightbox.classList.remove('hidden');
+              lightbox.classList.add('flex');
+            };
+            stage.onclick = openZoom;
+            const zoomBtn = fig.querySelector<HTMLButtonElement>('.mermaid-zoom-btn');
+            if (zoomBtn) zoomBtn.onclick = openZoom;
+          } catch {
+            stage.innerHTML = `<div class="mermaid-loading">Could not render diagram.</div>`;
+          }
+        }
+      }
+
+      renderDiagrams();
+      window.addEventListener('site:theme-changed', renderDiagrams);
+    }
+  })();
+</script>

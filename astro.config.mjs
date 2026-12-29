@@ -60,7 +60,7 @@ export default defineConfig({
     remarkPlugins: [
       remarkMermaid,
       remarkCallouts,
-      remarkMath,
+      [remarkMath, { singleDollarTextMath: false }],
       remarkReadingTime,
     ],
     rehypePlugins: [

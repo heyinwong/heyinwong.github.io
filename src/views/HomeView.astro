@@ -1,0 +1,297 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LivingGroveCanvas from '@/components/LivingGroveCanvas.astro';
+import PhotoArt from '@/components/PhotoArt.astro';
+import { CATEGORIES } from '@/site.config';
+import { UI, formatShortReadingTime, type Locale } from '@/i18n/ui';
+import {
+  getPublishedPosts,
+  getPublishedPhotos,
+  formatDate,
+  getPostSlug,
+  getPostUrl,
+  getPhotoText,
+} from '@/utils/posts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const alternateUrl = locale === 'zh' ? '/' : '/zh/';
+const photosBase = locale === 'zh' ? '/zh/photos/' : '/photos/';
+
+const rawPosts = await getPublishedPosts(locale);
+const postsWithMeta = await Promise.all(
+  rawPosts.map(async (post) => {
+    const { remarkPluginFrontmatter } = await render(post);
+    const minutes = (remarkPluginFrontmatter?.readingMinutes as number) || 3;
+    return {
+      post,
+      slug: getPostSlug(post.id),
+      year: post.data.published.getFullYear(),
+      readingShort: formatShortReadingTime(minutes, locale),
+    };
+  })
+);
+
+const postsByYear = postsWithMeta.reduce<Map<number, typeof postsWithMeta>>((acc, entry) => {
+  const list = acc.get(entry.year) || [];
+  list.push(entry);
+  acc.set(entry.year, list);
+  return acc;
+}, new Map());
+
+const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
+const photos = (await getPublishedPhotos()).slice(0, 3);
+const fanTilts = ['-1.9deg', '0.7deg', '2.1deg'];
+---
+
+<BaseLayout locale={locale} alternateUrl={alternateUrl}>
+  <!-- Hero: Living Swaying Branch + Gliding & Perching Birds -->
+  <section class="relative overflow-hidden">
+    <LivingGroveCanvas />
+
+    <div class="relative z-10 mx-auto max-w-[820px] px-5 pb-10 pt-14 sm:px-8 sm:pt-20">
+      <div class="max-w-[56ch]">
+        <h1 class="font-serif-editorial text-[32px] font-medium leading-[1.18] tracking-[-0.016em] text-[var(--fg)] sm:text-[42px]">
+          {t.home.headline}
+        </h1>
+
+        <p class="mt-5 text-[15.5px] leading-[1.82] text-[var(--body)]">
+          {t.home.intro}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 /// WRITING -->
+  <section class="mx-auto max-w-[820px] px-5 pt-4 sm:px-8">
+    <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3.5">
+      <h2 class="section-tag">
+        <span class="section-tag-index" aria-hidden="true">01</span>
+        <span class="section-tag-hatch" aria-hidden="true"></span>
+        <span>{t.home.writingSection}</span>
+      </h2>
+
+      <div
+        id="home-filter-bar"
+        class="underline-tabs"
+        role="tablist"
+        aria-label={locale === 'zh' ? '按分类筛选文章' : 'Filter writing by category'}
+      >
+        <div id="home-filter-indicator" class="underline-indicator"></div>
+        {CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-cat={cat}
+            class:list={[
+              'cursor-pointer bg-transparent pb-1 text-[13px] transition-colors',
+              idx === 0 ? 'font-medium text-[var(--fg)]' : 'text-[var(--muted)] hover:text-[var(--fg)]',
+            ]}
+          >
+            {t.categories[cat]}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="space-y-12">
+      {years.map((year) => {
+        const entries = postsByYear.get(year) || [];
+        return (
+          <div class="relative pt-9 sm:pt-11" data-year-group>
+            <div class="year-watermark" aria-hidden="true">{year}</div>
+
+            <div class="index-list relative z-10">
+              {entries.map(({ post, slug, readingShort }, i) => (
+                <a
+                  href={getPostUrl(slug, locale)}
+                  data-post-item
+                  data-post-cat={post.data.category}
+                  style={`animation-delay: ${Math.min(i * 45, 220)}ms`}
+                  class="index-row calm-enter"
+                >
+                  <div class="index-row-main">
+                    <span class="index-row-title">{post.data.title}</span>
+                    <span class="index-row-leader hidden sm:block" aria-hidden="true"></span>
+                    <time
+                      datetime={post.data.published.toISOString()}
+                      class="index-row-date"
+                    >
+                      {formatDate(post.data.published, true, locale)}
+                    </time>
+                  </div>
+
+                  <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <p class="m-0 max-w-[58ch] text-[13.5px] leading-[1.6] text-[var(--muted)]">
+                      {post.data.description}
+                    </p>
+                    <div class="font-mono-code flex shrink-0 items-center gap-2 text-[11px] text-[var(--faint)]">
+                      <span class="text-[var(--accent)]">{t.categories[post.data.category]}</span>
+                      <span>·</span>
+                      <span>{readingShort}</span>
+                      {post.data.crossPostedAt && (
+                        <>
+                          <span>·</span>
+                          <span class="text-[var(--warm)]">{post.data.crossPostedAt}</span>
+                        </>
+                      )}
+                      {post.data.draft && (
+                        <>
+                          <span>·</span>
+                          <span class="text-[var(--warm)]">{t.article.draft}</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <div id="empty-filter-msg" class="hidden py-12 text-center font-serif-editorial italic text-[15px] text-[var(--muted)]">
+      {t.home.emptyCategory}
+    </div>
+  </section>
+
+  <!-- 02 /// MOMENTS & FRAMES -->
+  {photos.length > 0 && (
+    <section class="mx-auto mt-20 max-w-[820px] px-5 sm:px-8">
+      <div class="mb-7 flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3.5">
+        <h2 class="section-tag">
+          <span class="section-tag-index" aria-hidden="true">02</span>
+          <span class="section-tag-hatch" aria-hidden="true"></span>
+          <span>{t.home.momentsSection}</span>
+        </h2>
+
+        <a
+          href={photosBase}
+          class="font-mono-code text-[12px] text-[var(--muted)] no-underline transition hover:text-[var(--accent)]"
+        >
+          {t.home.allFrames}
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-5">
+        {photos.map((photo, idx) => {
+          const text = getPhotoText(photo, locale);
+          return (
+            <a
+              href={`${photosBase}#${photo.id.replace(/\.md$/, '')}`}
+              class="photo-print group block no-underline"
+              style={`transform: rotate(${fanTilts[idx % fanTilts.length]});`}
+            >
+              <div class="aspect-[4/3] overflow-hidden bg-[var(--bg-subtle)]">
+                {photo.data.image ? (
+                  <Image
+                    src={photo.data.image}
+                    alt={text.title}
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    width={520}
+                    height={390}
+                  />
+                ) : (
+                  <PhotoArt theme={photo.data.plateTheme || 'wren'} />
+                )}
+              </div>
+              <div class="mt-2.5 px-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif-editorial text-[15px] font-medium text-[var(--fg)]">
+                    {text.title}
+                  </span>
+                  <span class="font-mono-code shrink-0 text-[10.5px] text-[var(--faint)]">
+                    {formatDate(photo.data.date, true, locale)}
+                  </span>
+                </div>
+                <div class="font-mono-code mt-0.5 text-[10.5px] text-[var(--muted)]">
+                  {text.location} · {t.photoTags[photo.data.tag]}
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  (() => {
+    const bar = document.getElementById('home-filter-bar');
+    const indicator = document.getElementById('home-filter-indicator');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post-item]'));
+    const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-year-group]'));
+    const emptyMsg = document.getElementById('empty-filter-msg');
+
+    if (!bar || !indicator) return;
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('button[data-cat]'));
+    let activeCat = 'All';
+
+    function moveLine(target: HTMLButtonElement, animate = true) {
+      if (!animate) indicator!.style.transition = 'none';
+      indicator!.style.width = `${target.offsetWidth}px`;
+      indicator!.style.transform = `translateX(${target.offsetLeft}px)`;
+      if (!animate) {
+        void indicator!.offsetWidth;
+        indicator!.style.transition = '';
+      }
+    }
+
+    function applyFilter(cat: string) {
+      activeCat = cat;
+      let totalVisible = 0;
+
+      items.forEach((el, idx) => {
+        const match = cat === 'All' || el.dataset.postCat === cat;
+        el.classList.toggle('hidden', !match);
+        if (match) {
+          totalVisible++;
+          el.classList.remove('calm-enter');
+          void el.offsetWidth;
+          el.style.animationDelay = `${Math.min(idx * 35, 180)}ms`;
+          el.classList.add('calm-enter');
+        }
+      });
+
+      yearGroups.forEach((group) => {
+        const hasVisible = Boolean(group.querySelector('[data-post-item]:not(.hidden)'));
+        group.classList.toggle('hidden', !hasVisible);
+      });
+
+      emptyMsg?.classList.toggle('hidden', totalVisible > 0);
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat || 'All';
+        if (cat === activeCat) return;
+        buttons.forEach((b) => {
+          const on = b === btn;
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          b.classList.toggle('font-medium', on);
+          b.classList.toggle('text-[var(--fg)]', on);
+          b.classList.toggle('text-[var(--muted)]', !on);
+        });
+        moveLine(btn, true);
+        applyFilter(cat);
+      });
+    });
+
+    if (buttons[0]) {
+      requestAnimationFrame(() => moveLine(buttons[0], false));
+      window.addEventListener('resize', () => {
+        const cur = buttons.find((b) => b.dataset.cat === activeCat);
+        if (cur) moveLine(cur, false);
+      });
+    }
+  })();
+</script>

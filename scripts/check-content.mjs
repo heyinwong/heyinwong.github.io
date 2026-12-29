@@ -2,18 +2,28 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const postsDir = path.resolve('src/content/posts');
-const files = fs.readdirSync(postsDir).filter((f) => f.endsWith('.md'));
+const postsRoot = path.resolve('src/content/posts');
 
+function collectMarkdown(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...collectMarkdown(full));
+    else if (entry.name.endsWith('.md')) results.push(full);
+  }
+  return results;
+}
+
+const files = collectMarkdown(postsRoot);
 let errors = 0;
-const titles = new Set();
+const seenByLang = { en: new Set(), zh: new Set() };
 
-for (const file of files) {
-  const full = path.join(postsDir, file);
+for (const full of files) {
+  const rel = path.relative(postsRoot, full);
   const raw = fs.readFileSync(full, 'utf-8');
   const fm = raw.match(/^---\n([\s\S]*?)\n---/);
   if (!fm) {
-    console.error(`[ERROR] ${file}: missing frontmatter`);
+    console.error(`[ERROR] ${rel}: missing frontmatter`);
     errors++;
     continue;
   }
@@ -21,28 +31,30 @@ for (const file of files) {
   const titleMatch = block.match(/^title:\s*["']?(.+?)["']?\s*$/m);
   const descMatch = block.match(/^description:\s*["']?(.*?)["']?\s*$/m);
   const pubMatch = block.match(/^published:\s*(\d{4}-\d{2}-\d{2})/m);
+  const langMatch = block.match(/^lang:\s*["']?(en|zh)["']?/m);
   const draftMatch = block.match(/^draft:\s*(true|false)/m);
+  const lang = langMatch?.[1] || (rel.startsWith('zh' + path.sep) ? 'zh' : 'en');
   const isDraft = draftMatch?.[1] === 'true';
 
   if (!titleMatch) {
-    console.error(`[ERROR] ${file}: missing title`);
+    console.error(`[ERROR] ${rel}: missing title`);
     errors++;
   } else {
     const t = titleMatch[1].trim();
-    if (titles.has(t)) {
-      console.error(`[ERROR] ${file}: duplicate title "${t}"`);
+    if (seenByLang[lang].has(t)) {
+      console.error(`[ERROR] ${rel}: duplicate ${lang} title "${t}"`);
       errors++;
     }
-    titles.add(t);
+    seenByLang[lang].add(t);
   }
 
   if (!pubMatch) {
-    console.error(`[ERROR] ${file}: missing or invalid published date (YYYY-MM-DD)`);
+    console.error(`[ERROR] ${rel}: missing or invalid published date (YYYY-MM-DD)`);
     errors++;
   }
 
   if (!isDraft && (!descMatch || !descMatch[1].trim())) {
-    console.warn(`[WARN]  ${file}: published post has empty description`);
+    console.warn(`[WARN]  ${rel}: published post has empty description`);
   }
 }
 
@@ -51,4 +63,4 @@ if (errors > 0) {
   process.exit(1);
 }
 
-console.log(`Content check passed (${files.length} posts scanned).`);
+console.log(`Content check passed (${files.length} posts scanned across EN & ZH).`);

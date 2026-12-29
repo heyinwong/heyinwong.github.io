@@ -1,7 +1,7 @@
 ---
 title: "A quieter place to keep notes"
 description: "Starting fresh with one home for technical write-ups, film thoughts, and occasional photos from Sydney."
-published: 2026-12-28
+published: 2026-12-27
 category: "Notes"
 tags: ["notes", "sydney"]
 draft: false

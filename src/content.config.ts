@@ -10,6 +10,7 @@ const posts = defineCollection({
       published: z.coerce.date(),
       updated: z.coerce.date().optional(),
       category: z.enum(['Tech', 'Essays', 'Notes']).default('Tech'),
+      lang: z.enum(['en', 'zh']).optional(),
       tags: z.array(z.string()).default([]),
       draft: z.boolean().default(false),
       cover: image().optional(),
@@ -25,9 +26,12 @@ const photos = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      titleZh: z.string().optional(),
       caption: z.string(),
+      captionZh: z.string().optional(),
       date: z.coerce.date(),
       location: z.string().default('Sydney'),
+      locationZh: z.string().optional(),
       tag: z.enum(['Birds', 'Sydney', 'Film', 'Moments']).default('Moments'),
       image: image().optional(),
       plateTheme: z.enum(['wren', 'harbour', 'pines']).optional(),

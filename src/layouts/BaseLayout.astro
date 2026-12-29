@@ -10,6 +10,7 @@ import '@/styles/global.css';
 
 import CommandPalette from '@/components/CommandPalette.astro';
 import { SITE } from '@/site.config';
+import { UI, type Locale } from '@/i18n/ui';
 
 interface Props {
   title?: string;
@@ -18,56 +19,101 @@ interface Props {
   articleTitle?: string;
   ogType?: 'website' | 'article';
   publishedTime?: Date;
+  locale?: Locale;
+  alternateUrl?: string;
+  hasAlternate?: boolean;
 }
 
 const {
-  title = SITE.title,
-  description = SITE.description,
+  locale = 'en',
+  title,
+  description,
   canonicalUrl,
   articleTitle,
   ogType = 'website',
   publishedTime,
+  alternateUrl,
+  hasAlternate = true,
 } = Astro.props;
 
+const t = UI[locale];
+const resolvedTitle = title || t.siteTitle;
+const resolvedDescription = description || t.siteDescription;
 const resolvedCanonical = canonicalUrl || new URL(Astro.url.pathname, SITE.url).toString();
 const pathname = Astro.url.pathname;
 
+const prefix = locale === 'zh' ? '/zh' : '';
+const homeHref = locale === 'zh' ? '/zh/' : '/';
+const photosHref = `${prefix}/photos/`;
+const aboutHref = `${prefix}/about/`;
+const rssHref = `${prefix}/rss.xml`;
+
+const fallbackAlt = locale === 'zh' ? '/' : '/zh/';
+const switchHref = alternateUrl || fallbackAlt;
+
+const enHref = locale === 'en' ? resolvedCanonical : new URL(switchHref, SITE.url).toString();
+const zhHref = locale === 'zh' ? resolvedCanonical : new URL(switchHref, SITE.url).toString();
+
 const navLinks = [
-  { label: 'Writing', href: '/', match: (p: string) => p === '/' || p.startsWith('/posts/') },
-  { label: 'Photos', href: '/photos/', match: (p: string) => p.startsWith('/photos') },
-  { label: 'About', href: '/about/', match: (p: string) => p.startsWith('/about') },
+  {
+    label: t.nav.writing,
+    href: homeHref,
+    match: (p: string) =>
+      locale === 'zh'
+        ? p === '/zh/' || p === '/zh' || p.startsWith('/zh/posts/')
+        : p === '/' || p.startsWith('/posts/'),
+  },
+  {
+    label: t.nav.photos,
+    href: photosHref,
+    match: (p: string) => (locale === 'zh' ? p.startsWith('/zh/photos') : p.startsWith('/photos')),
+  },
+  {
+    label: t.nav.about,
+    href: aboutHref,
+    match: (p: string) => (locale === 'zh' ? p.startsWith('/zh/about') : p.startsWith('/about')),
+  },
 ];
 
+const isHome = pathname === '/' || pathname === '/zh/' || pathname === '/zh';
 const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang={t.htmlLang} data-theme="light" data-locale={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={resolvedDescription} />
     <meta name="author" content={SITE.name} />
     <link rel="canonical" href={resolvedCanonical} />
+    {hasAlternate && (
+      <>
+        <link rel="alternate" hreflang="en" href={enHref} />
+        <link rel="alternate" hreflang="zh-Hans" href={zhHref} />
+        <link rel="alternate" hreflang="x-default" href={enHref} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="alternate"
       type="application/rss+xml"
-      title={SITE.title}
-      href={new URL('/rss.xml', SITE.url)}
+      title={t.siteTitle}
+      href={new URL(rssHref, SITE.url)}
     />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={resolvedCanonical} />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_AU'} />
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={resolvedTitle} />
+    <meta name="twitter:description" content={resolvedDescription} />
 
     <!-- Prevent theme flash — Daylight parchment default -->
     <script is:inline>
@@ -83,75 +129,78 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
-    <!-- Quiet Editorial Header (zero rounded AI logo box or pill tabs) -->
+    <!-- Quiet Editorial Header -->
     <header
       id="site-header"
       class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--glass)] backdrop-blur-md"
     >
-      <div class="relative mx-auto flex h-14 max-w-[820px] items-center justify-between px-5 sm:px-8">
-        <!-- Default Wordmark Slot -->
-        <div id="nav-default-slot" class="header-morph-slot flex items-center gap-2 min-w-0">
-          <a
-            href="/"
-            class="font-serif-editorial whitespace-nowrap text-[17px] font-medium tracking-[-0.01em] text-[var(--fg)] no-underline transition-colors hover:text-[var(--accent)] sm:text-[19px]"
-          >
-            {SITE.name}
-          </a>
-          {pathname === '/' && (
-            <button
-              id="bird-summon-btn"
-              type="button"
-              title="Invite a passing bird"
-              aria-label="Invite a passing bird"
-              class="hidden h-6 w-6 items-center justify-center rounded text-[var(--faint)] transition hover:text-[var(--warm)] sm:inline-flex cursor-pointer"
+      <div class="relative mx-auto flex h-14 max-w-[820px] items-center justify-between gap-4 px-5 sm:px-8">
+        <!-- Left Identity / Article Scroll-Morph Container (shares flex space cleanly, never overlaps nav) -->
+        <div class="relative flex min-w-0 flex-1 items-center overflow-hidden">
+          <!-- Default Wordmark Slot -->
+          <div id="nav-default-slot" class="header-morph-slot flex min-w-0 items-center gap-2">
+            <a
+              href={homeHref}
+              class="font-serif-editorial whitespace-nowrap text-[17px] font-medium tracking-[-0.01em] text-[var(--fg)] no-underline transition-colors hover:text-[var(--accent)] sm:text-[19px]"
             >
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 7h.01" />
-                <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
-                <path d="m20 7 2 .5-2 .5" />
-                <path d="M10 18v3" />
-                <path d="M14 17.75V21" />
+              {SITE.name}
+            </a>
+            {isHome && (
+              <button
+                id="bird-summon-btn"
+                type="button"
+                title={locale === 'zh' ? '唤一只小鸟飞过' : 'Invite a passing bird'}
+                aria-label={locale === 'zh' ? '唤一只小鸟飞过' : 'Invite a passing bird'}
+                class="hidden h-6 w-6 items-center justify-center rounded text-[var(--faint)] transition hover:text-[var(--warm)] sm:inline-flex cursor-pointer"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 7h.01" />
+                  <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+                  <path d="m20 7 2 .5-2 .5" />
+                  <path d="M10 18v3" />
+                  <path d="M14 17.75V21" />
+                </svg>
+              </button>
+            )}
+          </div>
+
+          <!-- Article Scroll-Morph Slot -->
+          {articleTitle && (
+            <div
+              id="nav-article-slot"
+              class="header-morph-slot pointer-events-none absolute inset-0 flex min-w-0 translate-y-1.5 items-center gap-2.5 overflow-hidden opacity-0"
+            >
+              <svg class="h-4.5 w-4.5 shrink-0 -rotate-90" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.5" fill="none" stroke="var(--border-strong)" stroke-width="1.8" />
+                <circle
+                  id="header-progress-ring"
+                  cx="10"
+                  cy="10"
+                  r="7.5"
+                  fill="none"
+                  stroke="var(--accent)"
+                  stroke-width="1.8"
+                  stroke-dasharray={ringCirc}
+                  stroke-dashoffset={ringCirc}
+                  stroke-linecap="round"
+                />
               </svg>
-            </button>
+              <span class="font-serif-editorial truncate text-[15px] font-medium text-[var(--fg)]">
+                {articleTitle}
+              </span>
+            </div>
           )}
         </div>
 
-        <!-- Article Scroll-Morph Slot -->
-        {articleTitle && (
-          <div
-            id="nav-article-slot"
-            class="header-morph-slot pointer-events-none absolute left-5 right-44 flex translate-y-1.5 items-center gap-2.5 opacity-0 sm:left-8"
-          >
-            <svg class="h-4.5 w-4.5 shrink-0 -rotate-90" viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="10" cy="10" r="7.5" fill="none" stroke="var(--border-strong)" stroke-width="1.8" />
-              <circle
-                id="header-progress-ring"
-                cx="10"
-                cy="10"
-                r="7.5"
-                fill="none"
-                stroke="var(--accent)"
-                stroke-width="1.8"
-                stroke-dasharray={ringCirc}
-                stroke-dashoffset={ringCirc}
-                stroke-linecap="round"
-              />
-            </svg>
-            <span class="font-serif-editorial truncate text-[15px] font-medium text-[var(--fg)]">
-              {articleTitle}
-            </span>
-          </div>
-        )}
-
-        <!-- Understated Navigation -->
-        <nav class="flex shrink-0 items-center gap-3 sm:gap-5" aria-label="Primary">
+        <!-- Understated Navigation + EN/中 Switcher -->
+        <nav class="flex shrink-0 items-center gap-2.5 sm:gap-4" aria-label="Primary">
           {navLinks.map((item) => {
             const isActive = item.match(pathname);
             return (
               <a
                 href={item.href}
                 class:list={[
-                  'text-[13px] no-underline transition-colors sm:text-[13.5px]',
+                  'whitespace-nowrap text-[13px] no-underline transition-colors sm:text-[13.5px]',
                   isActive
                     ? 'font-medium text-[var(--fg)] underline decoration-[var(--accent)] decoration-[1.5px] underline-offset-[6px]'
                     : 'text-[var(--muted)] hover:text-[var(--fg)]',
@@ -163,6 +212,15 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
           })}
 
           <span class="hidden h-3.5 w-px bg-[var(--border)] sm:inline-block" aria-hidden="true"></span>
+
+          <a
+            href={switchHref}
+            title={t.nav.switchTitle}
+            aria-label={t.nav.switchTitle}
+            class="font-mono-code whitespace-nowrap rounded px-1.5 py-0.5 text-[12px] text-[var(--muted)] no-underline transition hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]"
+          >
+            {t.nav.switchLabel}
+          </a>
 
           <button
             id="search-trigger-btn"
@@ -182,7 +240,7 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
             id="theme-toggle-btn"
             type="button"
             aria-label="Toggle color theme"
-            title="Switch Daylight / Soft Dark"
+            title={locale === 'zh' ? '切换日间 / 柔和暗色' : 'Switch Daylight / Soft Dark'}
             class="inline-flex h-7 w-7 items-center justify-center rounded text-[var(--muted)] transition hover:text-[var(--fg)] cursor-pointer"
           >
             <svg id="icon-moon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -219,18 +277,19 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
         <div class="font-mono-code text-[12px]">
           <span class="text-[var(--fg)]">{SITE.name}</span>
           <span class="mx-2 text-[var(--faint)]">/</span>
-          <span>Sydney</span>
+          <span>{t.footer.location}</span>
         </div>
         <div class="flex flex-wrap items-center gap-5 text-[13px]">
           <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--fg)] no-underline">GitHub</a>
           <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--fg)] no-underline">LinkedIn</a>
-          <a href="/photos/" class="transition hover:text-[var(--fg)] no-underline">Photos</a>
-          <a href="/rss.xml" class="transition hover:text-[var(--fg)] no-underline">RSS</a>
+          <a href={photosHref} class="transition hover:text-[var(--fg)] no-underline">{t.footer.photos}</a>
+          <a href={rssHref} class="transition hover:text-[var(--fg)] no-underline">{t.footer.rss}</a>
+          <a href={switchHref} class="font-mono-code text-[12px] transition hover:text-[var(--fg)] no-underline">{t.nav.switchLabel}</a>
         </div>
       </div>
     </footer>
 
-    <CommandPalette />
+    <CommandPalette locale={locale} switchHref={switchHref} />
 
     <!-- Radial View-Transition Theme Toggle & Global Shortcuts -->
     <script>
@@ -279,21 +338,23 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
             applyTheme(next);
           });
 
-          transition.ready.then(() => {
-            document.documentElement.animate(
-              {
-                clipPath: [
-                  `circle(0px at ${x}px ${y}px)`,
-                  `circle(${endRadius}px at ${x}px ${y}px)`,
-                ],
-              },
-              {
-                duration: 540,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                pseudoElement: '::view-transition-new(root)',
-              }
-            );
-          });
+          transition.ready
+            .then(() => {
+              document.documentElement.animate(
+                {
+                  clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${endRadius}px at ${x}px ${y}px)`,
+                  ],
+                },
+                {
+                  duration: 540,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  pseudoElement: '::view-transition-new(root)',
+                }
+              );
+            })
+            .catch(() => {});
         }
 
         syncIcons();

@@ -1,7 +1,7 @@
 ---
 title: "How this blog is put together"
 description: "Astro 5, Markdown-first publishing, canonical URLs for cross-posting, and a small canvas for passing birds."
-published: 2026-12-29
+published: 2026-12-28
 category: "Tech"
 tags: ["astro", "web", "writing"]
 draft: false

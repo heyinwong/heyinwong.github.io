@@ -103,7 +103,19 @@ body {
 }
 
 .font-serif-editorial {
-  font-family: 'Newsreader', 'Iowan Old Style', 'New York', 'Charter', Georgia, serif;
+  font-family: 'Newsreader', 'Iowan Old Style', 'New York', 'Charter', 'Songti SC', 'Noto Serif SC',
+    Georgia, serif;
+}
+
+/* Crisp CJK reading rhythm when viewing /zh/ */
+html[lang='zh-Hans'] body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Plus Jakarta Sans Variable', 'Noto Sans SC', sans-serif;
+}
+
+html[lang='zh-Hans'] .article-prose {
+  line-height: 1.92;
+  letter-spacing: 0.012em;
 }
 
 .font-mono-code {
@@ -474,9 +486,12 @@ body {
 }
 
 .article-prose img {
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  margin: 1.75rem 0;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--print-shadow);
+  margin: 1.85rem 0;
+  width: 100%;
+  height: auto;
 }
 
 .article-prose table {
