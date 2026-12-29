@@ -126,10 +126,17 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
                   {formatDate(photo.data.date, false, locale)}
                 </span>
               </div>
-              <p class="mt-1 text-[13.5px] leading-[1.64] text-[var(--body)]">
-                {text.caption}
-              </p>
-              <div class="font-mono-code mt-2.5 flex flex-wrap items-center gap-x-2 text-[11px] text-[var(--muted)]">
+              {text.caption && (
+                <p class="mt-1 text-[13.5px] leading-[1.64] text-[var(--body)]">
+                  {text.caption}
+                </p>
+              )}
+              <div
+                class:list={[
+                  'font-mono-code flex flex-wrap items-center gap-x-2 text-[11px] text-[var(--muted)]',
+                  text.caption ? 'mt-2.5' : 'mt-1.5',
+                ]}
+              >
                 <span class="text-[var(--accent)]">{t.photoTags[photo.data.tag]}</span>
                 <span>·</span>
                 <span>{text.location}</span>
@@ -268,7 +275,11 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
         if (img) img.className = 'max-h-[62vh] w-full object-contain mx-auto';
       }
       if (lbTitle) lbTitle.textContent = card.dataset.photoTitle || '';
-      if (lbCaption) lbCaption.textContent = card.dataset.photoCaption || '';
+      if (lbCaption) {
+        const cap = card.dataset.photoCaption || '';
+        lbCaption.textContent = cap;
+        lbCaption.classList.toggle('hidden', !cap);
+      }
       if (lbCounter) lbCounter.textContent = `FRAME ${String(currentIdx + 1).padStart(2, '0')} / ${String(vis.length).padStart(2, '0')}`;
 
       if (lbSpec && lb) {

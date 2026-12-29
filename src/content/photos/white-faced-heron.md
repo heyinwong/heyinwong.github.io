@@ -1,8 +1,6 @@
 ---
 title: "White-faced Heron"
 titleZh: "白脸鹭"
-caption: "Standing completely still in shallow blue water, waiting out the ripples."
-captionZh: "一动不动立在浅水里，水面平静得正好照出倒影。"
 date: 2024-10-26
 location: "New South Wales"
 locationZh: "新南威尔士"

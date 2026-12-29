@@ -27,7 +27,7 @@ const photos = defineCollection({
     z.object({
       title: z.string(),
       titleZh: z.string().optional(),
-      caption: z.string(),
+      caption: z.string().default(''),
       captionZh: z.string().optional(),
       date: z.coerce.date(),
       location: z.string().default('Sydney'),
