@@ -121,9 +121,9 @@ const { compact = false } = Astro.props;
     let rafId: number | null = null;
     let isVisible = true;
     let pointer = { x: -9999, y: -9999 };
-    let nextSkyBirdIn = 3.2;
-    let nextPerchBirdIn = 3.6;
-    let nextLeafIn = 5.5;
+    let nextSkyBirdIn = 1.1;
+    let nextPerchBirdIn = 2.2;
+    let nextLeafIn = 4.2;
 
     // Seeded deterministic PRNG for balanced Japanese ink composition
     function makeRng(seed: number) {
@@ -138,20 +138,20 @@ const { compact = false } = Astro.props;
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       return dark
         ? {
-            branch: 'rgba(255, 255, 255, 0.14)',
-            branchFine: 'rgba(255, 255, 255, 0.09)',
-            leaf: 'rgba(255, 255, 255, 0.1)',
-            bird: 'rgba(237, 237, 237, 0.54)',
-            birdWing: 'rgba(237, 237, 237, 0.36)',
-            birdWarm: 'rgba(237, 237, 237, 0.54)',
+            branch: 'rgba(226, 232, 240, 0.24)',
+            branchFine: 'rgba(226, 232, 240, 0.15)',
+            leaf: 'rgba(110, 182, 232, 0.19)',
+            bird: 'rgba(238, 241, 245, 0.82)',
+            birdWing: 'rgba(203, 213, 225, 0.58)',
+            birdWarm: 'rgba(110, 182, 232, 0.92)',
           }
         : {
-            branch: 'rgba(17, 17, 17, 0.14)',
-            branchFine: 'rgba(17, 17, 17, 0.09)',
-            leaf: 'rgba(17, 17, 17, 0.1)',
-            bird: 'rgba(17, 17, 17, 0.56)',
-            birdWing: 'rgba(17, 17, 17, 0.36)',
-            birdWarm: 'rgba(17, 17, 17, 0.56)',
+            branch: 'rgba(19, 21, 24, 0.24)',
+            branchFine: 'rgba(19, 21, 24, 0.15)',
+            leaf: 'rgba(27, 101, 150, 0.18)',
+            bird: 'rgba(19, 21, 24, 0.82)',
+            birdWing: 'rgba(50, 55, 62, 0.55)',
+            birdWarm: 'rgba(27, 101, 150, 0.92)',
           };
     }
 
@@ -720,6 +720,19 @@ const { compact = false } = Astro.props;
       rafId = requestAnimationFrame(frame);
     }
 
+    // Subtle scroll parallax on the branch wrap for tactile depth
+    const wrap = canvas.parentElement;
+    if (!reducedMotion && wrap) {
+      window.addEventListener(
+        'scroll',
+        () => {
+          const y = Math.min(window.scrollY, 320);
+          wrap.style.transform = `translate3d(0, ${(y * 0.24).toFixed(1)}px, 0)`;
+        },
+        { passive: true }
+      );
+    }
+
     // Track pointer gently relative to canvas
     window.addEventListener(
       'pointermove',
@@ -731,13 +744,13 @@ const { compact = false } = Astro.props;
       { passive: true }
     );
 
-    // Expose quiet custom event so clicking the little bird emblem invites a bird
+    // Expose quiet custom event & allow clicking open hero sky to invite a bird
     window.addEventListener('grove:summon-bird', () => {
       if (reducedMotion) return;
       if (!birds.some((b) => b.state === 'approach_perch' || b.state === 'perched')) {
         spawnPerchVisitor();
       } else {
-        spawnSkyBird(false);
+        spawnSkyBird(Math.random() < 0.4);
       }
     });
 

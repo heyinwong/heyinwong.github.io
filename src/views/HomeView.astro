@@ -53,19 +53,38 @@ const photos = [
 ---
 
 <BaseLayout locale={locale} alternateUrl={alternateUrl}>
-  <section class="relative overflow-hidden">
+  <section id="hero-sky-zone" class="relative overflow-hidden">
     <LivingGroveCanvas />
 
-    <div class="relative z-10 mx-auto max-w-[720px] px-5 pb-12 pt-14 sm:px-6 sm:pt-18">
+    <div class="relative z-10 mx-auto max-w-[720px] px-5 pb-12 pt-14 sm:px-6 sm:pt-20">
       <div class="max-w-[54ch]">
-        <h1 class="text-[24px] font-semibold leading-[1.25] tracking-[-0.024em] text-[var(--fg)] sm:text-[26px]">
+        <div
+          class="hero-reveal mb-4 inline-flex items-center gap-2 text-[12.5px] text-[var(--muted)]"
+          style="animation-delay: 20ms;"
+        >
+          <span class="sydney-dot" aria-hidden="true"></span>
+          <span>{locale === 'zh' ? '悉尼' : 'Sydney'}</span>
+          <span class="text-[var(--faint)]">·</span>
+          <span id="sydney-clock" class="tabular-nums text-[var(--faint)]">--:--</span>
+        </div>
+
+        <h1
+          class="hero-reveal text-[26px] font-semibold leading-[1.22] tracking-[-0.025em] text-[var(--fg)] sm:text-[30px]"
+          style="animation-delay: 80ms;"
+        >
           {t.home.headline}
         </h1>
 
-        <p class="mt-4 text-[15px] leading-[1.78] text-[var(--body)]">
+        <p
+          class="hero-reveal mt-4 text-[15.5px] leading-[1.82] text-[var(--body)]"
+          style="animation-delay: 150ms;"
+        >
           {t.home.intro1}
         </p>
-        <p class="mt-3 text-[15px] leading-[1.78] text-[var(--muted)]">
+        <p
+          class="hero-reveal mt-3 text-[15px] leading-[1.8] text-[var(--muted)]"
+          style="animation-delay: 220ms;"
+        >
           {t.home.intro2}
         </p>
       </div>
@@ -103,7 +122,9 @@ const photos = [
       </div>
     </div>
 
-    <div class="space-y-8">
+    <div id="writing-list-wrap" class="index-list-wrap space-y-8">
+      <div id="index-hover-pill" class="index-hover-pill" aria-hidden="true"></div>
+
       {years.map((year) => {
         const entries = postsByYear.get(year) || [];
         return (
@@ -112,13 +133,13 @@ const photos = [
               {year}
             </div>
 
-            <div class="index-list">
+            <div>
               {entries.map(({ post, slug }, i) => (
                 <a
                   href={getPostUrl(slug, locale)}
                   data-post-item
                   data-post-cat={post.data.category}
-                  style={`animation-delay: ${Math.min(i * 35, 180)}ms`}
+                  style={`animation-delay: ${Math.min(260 + i * 45, 480)}ms`}
                   class="index-row calm-enter"
                 >
                   <div class="flex items-baseline justify-between gap-4">
@@ -145,7 +166,7 @@ const photos = [
 
   <!-- Photos -->
   {photos.length > 0 && (
-    <section class="mx-auto mt-16 max-w-[720px] px-5 sm:px-6">
+    <section class="reveal-on-scroll mx-auto mt-16 max-w-[720px] px-5 sm:px-6">
       <div class="mb-5 flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
         <h2 class="m-0 text-[13px] font-medium text-[var(--muted)]">
           {t.home.momentsSection}
@@ -153,7 +174,7 @@ const photos = [
 
         <a
           href={photosBase}
-          class="text-[13px] text-[var(--muted)] no-underline transition-colors hover:text-[var(--fg)]"
+          class="text-[13px] text-[var(--muted)] no-underline transition-colors hover:text-[var(--accent)]"
         >
           {t.home.allFrames}
         </a>
@@ -172,15 +193,15 @@ const photos = [
                   <Image
                     src={photo.data.image}
                     alt={text.title}
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    class="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     width={640}
                   />
                 ) : (
                   <PhotoArt theme={photo.data.plateTheme || 'wren'} />
                 )}
               </div>
-              <div class="mt-2 flex items-baseline justify-between gap-2">
-                <span class="truncate text-[13.5px] font-medium text-[var(--fg)]">
+              <div class="mt-2.5 flex items-baseline justify-between gap-2">
+                <span class="truncate text-[13.5px] font-medium text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
                   {text.title}
                 </span>
                 <span class="tabular-nums shrink-0 text-[12px] text-[var(--faint)]">
@@ -197,9 +218,54 @@ const photos = [
 
 <script>
   (() => {
+    // Live Sydney clock
+    const clockEl = document.getElementById('sydney-clock');
+    function updateSydneyClock() {
+      if (!clockEl) return;
+      try {
+        clockEl.textContent = new Intl.DateTimeFormat('en-AU', {
+          timeZone: 'Australia/Sydney',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date());
+      } catch {
+        clockEl.textContent = '';
+      }
+    }
+    updateSydneyClock();
+    window.setInterval(updateSydneyClock, 30000);
+
+    // Subtle Easter egg: click open sky space in hero to invite a bird
+    document.getElementById('hero-sky-zone')?.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('a, button')) return;
+      window.dispatchEvent(new CustomEvent('grove:summon-bird'));
+    });
+
+    // Gliding hover highlight pill behind writing rows
+    const wrap = document.getElementById('writing-list-wrap');
+    const hoverPill = document.getElementById('index-hover-pill');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post-item]'));
+
+    if (wrap && hoverPill && window.matchMedia('(hover: hover)').matches) {
+      items.forEach((row) => {
+        row.addEventListener('mouseenter', () => {
+          const wrapRect = wrap.getBoundingClientRect();
+          const rowRect = row.getBoundingClientRect();
+          hoverPill.style.transform = `translateY(${rowRect.top - wrapRect.top}px)`;
+          hoverPill.style.height = `${rowRect.height}px`;
+          hoverPill.style.opacity = '1';
+        });
+      });
+      wrap.addEventListener('mouseleave', () => {
+        hoverPill.style.opacity = '0';
+      });
+    }
+
+    // Category filter with spring underline
     const bar = document.getElementById('home-filter-bar');
     const indicator = document.getElementById('home-filter-indicator');
-    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post-item]'));
     const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-year-group]'));
     const emptyMsg = document.getElementById('empty-filter-msg');
 
@@ -219,6 +285,7 @@ const photos = [
 
     function applyFilter(cat: string) {
       activeCat = cat;
+      if (hoverPill) hoverPill.style.opacity = '0';
       let totalVisible = 0;
 
       items.forEach((el, idx) => {
@@ -228,7 +295,7 @@ const photos = [
           totalVisible++;
           el.classList.remove('calm-enter');
           void el.offsetWidth;
-          el.style.animationDelay = `${Math.min(idx * 30, 150)}ms`;
+          el.style.animationDelay = `${Math.min(idx * 35, 160)}ms`;
           el.classList.add('calm-enter');
         }
       });

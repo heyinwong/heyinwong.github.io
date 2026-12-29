@@ -5,7 +5,7 @@ export const UI = {
     htmlLang: 'en',
     siteTitle: 'Xixian Huang',
     siteDescription:
-      'Applied AI engineer in Sydney. Technical notes, film reviews, and photos.',
+      'Applied AI engineer in Sydney. Systems write-ups, films, and bird photos.',
     nav: {
       writing: 'Writing',
       photos: 'Photos',
@@ -14,11 +14,11 @@ export const UI = {
       switchTitle: '切换到中文',
     },
     home: {
-      headline: 'Xixian Huang',
+      headline: "Hi, I'm Xixian Huang.",
       intro1:
-        'Applied AI engineer in Sydney, working on agent evals and automation at CommBank. Previously worked on abnormal trading automation at Binance.',
+        'I build applied AI systems and agent evals in Sydney during the day. Off the clock, I try to stay anchored in the real world: watching way too many films (1,000+ and counting), swimming slow laps, and hauling a 300mm lens out to chase birds.',
       intro2:
-        'Outside work I watch a lot of films, swim, and take photos of birds on weekends. Notes, write-ups, and photos go here.',
+        'Less of a resume, more of a shelf for things I built, movies that stuck around, and frames from the camera roll.',
       writingSection: 'Writing',
       momentsSection: 'Photos',
       allFrames: 'All photos →',
@@ -82,8 +82,8 @@ export const UI = {
   },
   zh: {
     htmlLang: 'zh-Hans',
-    siteTitle: 'Xixian Huang',
-    siteDescription: '在悉尼做应用 AI 工程。放些技术记录、影评随笔和照片。',
+    siteTitle: '黄曦贤 · Xixian Huang',
+    siteDescription: '在悉尼做应用 AI 工程。折腾过的系统、看过的片子和相机里的鸟。',
     nav: {
       writing: '文章',
       photos: '照片',
@@ -92,11 +92,11 @@ export const UI = {
       switchTitle: 'Switch to English',
     },
     home: {
-      headline: 'Xixian Huang',
+      headline: '你好，我是黄曦贤',
       intro1:
-        '在悉尼 CommBank 做应用 AI 工程，平时主要搭 Agent 评测框架和自动化工具；此前在 Binance 异常交易团队做 AI 自动化。',
+        '白天在悉尼做应用 AI，给各种 Agent 写评测和自动化工具；下班后尽量回归现实世界：看电影（攒了一千多部）、游蛙泳、背着 300mm 镜头去海边和公园蹲鸟。',
       intro2:
-        '工作之外看电影、游泳、周末顺手拍拍鸟。这里放些技术记录、影评随笔和照片。',
+        '这里不按简历写，想到什么放什么：折腾过的系统、看完后劲大的片子，还有相机里挑出来的照片。',
       writingSection: '文章',
       momentsSection: '照片',
       allFrames: '全部照片 →',
@@ -140,7 +140,7 @@ export const UI = {
     },
     about: {
       title: '关于',
-      pageTitle: '关于 — Xixian Huang',
+      pageTitle: '关于 — 黄曦贤',
       description: '在悉尼从事应用 AI 工程、Agent 评测框架与自动化工具开发。',
     },
     search: {

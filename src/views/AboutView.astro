@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import LivingGroveCanvas from '@/components/LivingGroveCanvas.astro';
 import { SITE } from '@/site.config';
 import { UI, type Locale } from '@/i18n/ui';
 
@@ -20,79 +21,92 @@ const rssHref = locale === 'zh' ? '/zh/rss.xml' : '/rss.xml';
   description={t.about.description}
   alternateUrl={alternateUrl}
 >
-  <section class="mx-auto max-w-[720px] px-5 pb-16 pt-14 sm:px-6 sm:pt-16">
-    <div class="max-w-[60ch]">
-      <h1 class="text-[24px] font-semibold leading-[1.25] tracking-[-0.024em] text-[var(--fg)] sm:text-[26px]">
-        {t.about.title}
-      </h1>
+  <section class="relative overflow-hidden">
+    <LivingGroveCanvas compact />
 
-      {locale === 'zh' ? (
-        <div class="mt-6 space-y-4 text-[15.5px] leading-[1.85] text-[var(--body)]">
-          <p>
-            我是黄熙贤（Xixian），目前在悉尼 CommBank 做应用 AI 工程，主要负责 AI discovery 方向的离线 Agent 评测框架和内部自动化工具。
-          </p>
+    <div class="relative z-10 mx-auto max-w-[720px] px-5 pb-16 pt-14 sm:px-6 sm:pt-18">
+      <div class="max-w-[58ch]">
+        <h1 class="hero-reveal text-[26px] font-semibold leading-[1.22] tracking-[-0.025em] text-[var(--fg)] sm:text-[28px]">
+          {locale === 'zh' ? '关于黄曦贤' : 'About'}
+        </h1>
 
-          <p>
-            之前在 Binance 异常交易团队，与数据科学、风控策略和运营合作落地过多 Agent 调查流程、AI 辅助策略迭代和自动化报表；更早做过面向 16TB 工程图纸的多模态 RAG 检索，以及创业团队的 Agent 安全护栏。
-          </p>
+        {locale === 'zh' ? (
+          <div
+            class="hero-reveal mt-6 space-y-4 text-[15.5px] leading-[1.86] text-[var(--body)]"
+            style="animation-delay: 90ms;"
+          >
+            <p>
+              我是黄曦贤（英文名 Xixian，网上也叫 Heyin），目前住在悉尼。白天和 AI Agent 打交道，下班后尽量回归现实世界。
+            </p>
 
-          <p>
-            本科和本硕连读在帝国理工学电子电气工程（MEng EEE），后来在伍伦贡大学念了计算机硕士（MSc CS）。
-          </p>
+            <p>
+              现在在 CommBank 做应用 AI 工程，重心在 AI discovery 方向，主要搭离线评测框架（offline evals）测 Agent 怎么和网页交互，也做内部自动化工具。之前在 Binance 异常交易团队，跟数据科学、策略和运营一起把多 Agent 调查流程、AI 辅助策略迭代和自动化风控报表落了地；更早还给一家工程咨询公司对着 16TB 图纸库搭过多模态 RAG 检索，也在创业团队写过 Agent 安全护栏。
+            </p>
 
-          <p>
-            工作之外看了 1,000 多部电影，每周游泳，周末拿相机拍拍鸟，也会折腾点系统化投资和小工具。
-          </p>
+            <p>
+              在伦敦读完帝国理工的电子电气工程（MEng EEE），后来跑来澳洲在伍伦贡大学念了计算机硕士（MSc CS），顺便爱上了这边的太阳和海。
+            </p>
+
+            <p>
+              工作之外，看电影是保持最久的习惯（攒了一千多部，尤其吃徐克、园子温、安东尼奥尼这种后劲大的片子）；每周游几次慢速蛙泳；周末喜欢背着富士 X-T3 和 18-300mm 长焦去海边、湖边或者公园碰碰运气，拍点鸟和鲸鱼。平时也会自己写点系统化投资和小工具。
+            </p>
+          </div>
+        ) : (
+          <div
+            class="hero-reveal mt-6 space-y-4 text-[15.5px] leading-[1.82] text-[var(--body)]"
+            style="animation-delay: 90ms;"
+          >
+            <p>
+              I'm Xixian Huang (also Heyin online), living in Sydney. I spend weekdays building things around AI agents and weekends trying to stay grounded in the physical world.
+            </p>
+
+            <p>
+              At CommBank I work on applied AI engineering and AI discovery, building offline evaluation harnesses to see how agents handle web experiences, along with internal automation tools. Before that I was in abnormal trading at Binance, partnering with data science, strategy, and ops on multi-agent investigation systems, AI-assisted strategy workflows, and automated risk dashboards. Earlier on I built a multimodal RAG search setup over a 16TB engineering archive and worked on agent guardrails at a startup.
+            </p>
+
+            <p>
+              I studied Electrical &amp; Electronic Engineering at Imperial College London, then moved to Australia for a Master of Computer Science at the University of Wollongong, and ended up staying for the sun and coastline.
+            </p>
+
+            <p>
+              Outside work, films have stuck around the longest (1,000+ logged, with a soft spot for Tsui Hark, Sion Sono, and Antonioni). I swim slow breaststroke laps a few times a week, carry a Fujifilm X-T3 with an 18-300mm zoom out to coastal headlands and parks to see what birds show up, and tinker with systematic investing and small side tools.
+            </p>
+          </div>
+        )}
+
+        <div
+          class="hero-reveal mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border)] pt-6 text-[14px]"
+          style="animation-delay: 160ms;"
+        >
+          <a
+            href={SITE.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--fg)] underline decoration-[var(--accent-border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href={SITE.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--fg)] underline decoration-[var(--accent-border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href={photosHref}
+            class="text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+          >
+            {locale === 'zh' ? '照片' : 'Photos'}
+          </a>
+          <a
+            href={rssHref}
+            class="text-[var(--muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--fg)]"
+          >
+            RSS
+          </a>
         </div>
-      ) : (
-        <div class="mt-6 space-y-4 text-[15.5px] leading-[1.8] text-[var(--body)]">
-          <p>
-            I'm Xixian Huang, an applied AI engineer in Sydney. At CommBank I work on AI discovery, building offline evaluation harnesses for web-interacting agents and internal automation tools.
-          </p>
-
-          <p>
-            Before this I was in abnormal trading at Binance, partnering with data science, strategy, and ops on multi-agent investigation workflows, AI-assisted strategy optimisation, and automated risk dashboards. Earlier on I built a multimodal RAG search pipeline over a 16TB engineering archive and worked on agent guardrails at a startup.
-          </p>
-
-          <p>
-            I studied Electrical &amp; Electronic Engineering at Imperial College London and Computer Science at the University of Wollongong.
-          </p>
-
-          <p>
-            Outside work I've logged over 1,000 films, swim regularly, take bird photos on weekends, and tinker with systematic investing and side projects.
-          </p>
-        </div>
-      )}
-
-      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border)] pt-6 text-[14px]">
-        <a
-          href={SITE.links.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--fg)]"
-        >
-          GitHub ↗
-        </a>
-        <a
-          href={SITE.links.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--fg)]"
-        >
-          LinkedIn ↗
-        </a>
-        <a
-          href={photosHref}
-          class="text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--fg)]"
-        >
-          {locale === 'zh' ? '照片' : 'Photos'}
-        </a>
-        <a
-          href={rssHref}
-          class="text-[var(--muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--fg)]"
-        >
-          RSS
-        </a>
       </div>
     </div>
   </section>

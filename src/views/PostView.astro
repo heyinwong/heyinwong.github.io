@@ -208,7 +208,7 @@ const switchHref = alternatePostUrl || (locale === 'zh' ? '/' : '/zh/');
             <div class="relative border-l border-[var(--border)] pl-3.5">
               <div
                 id="toc-spring-indicator"
-                class="pointer-events-none absolute -left-[1px] top-0 h-5 w-[1.5px] bg-[var(--fg)] transition-transform duration-300 ease-[cubic-bezier(0.32,1.18,0.45,1)]"
+                class="pointer-events-none absolute -left-[1px] top-0 h-5 w-[1.75px] rounded-full bg-[var(--accent)] transition-transform duration-300 ease-[cubic-bezier(0.32,1.22,0.45,1)]"
               ></div>
               <ul class="m-0 list-none space-y-2 p-0 text-[12.5px] leading-[1.45]">
                 {tocHeadings.map((h, i) => (
@@ -351,28 +351,28 @@ const switchHref = alternatePostUrl || (locale === 'zh' ? '/' : '/zh/');
           flowchart: { htmlLabels: true, curve: 'basis', padding: 14 },
           themeVariables: isDark
             ? {
-                background: '#171717',
-                primaryColor: '#222222',
-                primaryTextColor: '#ededed',
-                primaryBorderColor: '#525252',
-                lineColor: '#888888',
-                secondaryColor: '#1d1d1d',
-                tertiaryColor: '#1a1a1a',
-                clusterBkg: '#141414',
-                clusterBorder: '#333333',
+                background: '#15181d',
+                primaryColor: '#1b1f26',
+                primaryTextColor: '#eef1f5',
+                primaryBorderColor: '#6eb6e8',
+                lineColor: '#848e9c',
+                secondaryColor: '#1b232e',
+                tertiaryColor: '#14171c',
+                clusterBkg: '#111419',
+                clusterBorder: '#303845',
                 fontFamily: 'Inter Variable, -apple-system, BlinkMacSystemFont, PingFang SC, sans-serif',
                 fontSize: '13.5px',
               }
             : {
                 background: '#ffffff',
-                primaryColor: '#f5f5f5',
-                primaryTextColor: '#171717',
-                primaryBorderColor: '#a3a3a3',
-                lineColor: '#666666',
-                secondaryColor: '#fafafa',
-                tertiaryColor: '#ffffff',
-                clusterBkg: '#fafafa',
-                clusterBorder: '#d4d4d4',
+                primaryColor: '#f3f6fa',
+                primaryTextColor: '#131518',
+                primaryBorderColor: '#1b6596',
+                lineColor: '#646c77',
+                secondaryColor: '#eef4f8',
+                tertiaryColor: '#fcfcfd',
+                clusterBkg: '#f7f9fb',
+                clusterBorder: '#cdd3dc',
                 fontFamily: 'Inter Variable, -apple-system, BlinkMacSystemFont, PingFang SC, sans-serif',
                 fontSize: '13.5px',
               },
