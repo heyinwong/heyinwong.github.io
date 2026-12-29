@@ -1,6 +1,6 @@
 ---
-title: "Moving a small ops stack onto a $12 zero-port AWS Lightsail box"
-description: "Notes from setting up my first personal AWS Lightsail VPS: getting the $200 Free Plan credits via CLI, testing 2 GB RAM before paying for 4 GB, closing every public port, keeping LLMs off execution, and three week-one bugs."
+title: "Setting up my first $12 AWS server"
+description: "How I moved a small automated ops script off my Mac onto a $12 zero-port AWS Lightsail box with $200 in Free Plan credits, a 0 MB idle AI log checker, and a few bugs I ran into in week one."
 published: 2026-12-29
 category: "Tech"
 lang: "en"
@@ -8,37 +8,66 @@ tags: ["aws", "lightsail", "docker", "security", "ai-engineering", "systemd", "t
 draft: false
 ---
 
-A week ago I didn't have a personal AWS account. I had a small automated trading and ops stack running on my laptop, which was fine at home until I started commuting into the office. Closing the lid meant US market hours happened while the laptop was asleep in my backpack.
+A week ago I did not have a personal AWS account at all. I had a small automated trading and ops script running on my Mac. That worked fine when I was at home, but once I started commuting to the office and closing my laptop, my Mac was asleep in my bag during US market hours.
 
-I needed it running 24/7 in a US region on a small box, without open public ports or a big monthly bill. I worked through the setup over a weekend with an AI coding agent in my terminal, mostly using it to explain AWS services as they came up and to sanity-check firewall and Linux config.
+So I decided to move it onto a cheap US cloud server that stays on 24/7. I did not want to spend much money or build anything complicated like Kubernetes, and I definitely did not want open ports exposed to the internet. I spent a weekend figuring it out with an AI coding agent in my terminal. Whenever a new AWS service came up, I asked what it actually did, and whenever it suggested a setting, I asked why we needed it.
 
 ## Getting the $200 Free Plan credits
 
-Before picking a VPS, I saw that the newer AWS Free Plan gives $100 on signup plus another $100 for finishing five onboarding tasks: setting up a budget, DynamoDB, Lambda, and creating and tearing down an EC2 instance and an RDS database.
+Before buying a server, I saw a post saying the new AWS Free Plan gives you $100 just for signing up, plus another $100 if you finish five small tasks: setting up a budget, creating a DynamoDB table and a Lambda function, and spinning up then deleting an EC2 instance and an RDS database.
 
-I didn't want to click through five console UIs by hand or accidentally leave an RDS instance billed overnight. Instead, I authenticated with AWS CLI v2's browser-based `aws login` (so there are no static IAM access keys sitting on disk) and stepped through the five tasks from the terminal. Once the balance hit $200 (valid for a year), I set a $20/month AWS Budgets alert and deleted the temporary EC2 and RDS resources immediately.
+Clicking through five different AWS console pages by hand sounded annoying, and I was worried I might forget to delete RDS and end up paying for it. Instead, I signed in using AWS CLI v2's browser-based `aws login` (so there are no static IAM keys sitting on my laptop) and went through the five tasks with the AI agent in my terminal. While it ran the commands, I asked it to explain what each service does in plain English. In a few minutes the account showed $200 in credits, valid for a year. I set a $20/month AWS Budgets alert right away and deleted the temporary EC2 and RDS resources immediately.
 
-One snag none of the signup posts mentioned: even after upgrading to a Paid Plan and unlocking US regions, spinning up a server in `us-east-1` still failed with access denied. Checking Organizations policies showed that the new-account flow leaves a regional Service Control Policy (SCP) attached at the management-account root until you detach it yourself.
+Then I ran into an unexpected AWS snag. After I upgraded to the Paid Plan and turned on advanced features to unlock US regions, trying to create a server in `us-east-1` still failed with access denied. I had no idea why. The agent checked Organizations policies and found that the new account flow leaves a regional Service Control Policy (SCP) attached to the management-account root. None of the signup guides mentioned this. Once we detached that policy, `us-east-1` worked right away.
 
-## Testing the $12 box before paying for $24
+## Picking the $12 box instead of $24
 
-Headless JVM broker gateways have a reputation for eating RAM, so most threads (and another model I asked) pointed straight to a 4 GB instance at $24/month to avoid OOM kills.
+Next I had to pick a server size.
 
-I wanted to check real memory usage before paying double. On AWS Lightsail, `small_3_0` (2 vCPU, 2 GB RAM, 60 GB SSD, 3 TB transfer) is $12/month. A full year is $144, which stays inside the $200 credits with $56 left for other AWS experiments. If 2 GB turned out too small, Lightsail snapshots make upgrading to 4 GB straightforward anyway.
+Most posts online (and even another AI I asked) recommended going straight to 4 GB of RAM at $24/month, because Java-based broker gateways can use a lot of memory and might crash on 2 GB.
 
-I spun up the $12 instance, added a 2 GB `/swapfile` with `vm.swappiness=10` as a cushion, and measured both containers once they settled:
+To be honest, $24 a month felt a bit much for a small personal project. On AWS Lightsail, the `small_3_0` plan (2 vCPU, 2 GB RAM, 60 GB disk, 3 TB transfer) is $12/month. A full year is $144, which fits inside my $200 credits with $56 left over to try other AWS services. And if 2 GB really turned out too small, Lightsail lets you take a snapshot and upgrade to 4 GB in a few minutes anyway.
 
-- Headless broker gateway: ~210–470 MiB RAM
-- Python ops bot: ~110–175 MiB RAM
-- Available RAM left on the host: ~880 MiB to 1 GiB
+So I went with the $12 box first, added a 2 GB `/swapfile` (`vm.swappiness=10`) just in case, started both Docker containers, and checked how much memory they actually used:
 
-Almost a gigabyte stayed free, so there was no reason to move up to the $24 plan.
+- Broker gateway: ~210–470 MiB
+- Python ops bot: ~110–175 MiB
+- Free RAM left on the server: ~880 MiB to 1 GiB
 
-## Keeping AI read-only and off the execution path
+Almost a full gigabyte was still free, so I was really glad I tested the $12 plan before paying double.
 
-Since I don't carry my personal laptop to work, I wanted a way to check from my phone if an order failed or the gateway dropped mid-day. That raised the obvious question of whether to put an AI helper on the VPS, and where to put the wall around it.
+## Closing every public port
 
-The rule I went with is simple: no LLM anywhere near live execution. When real money or irreversible actions are involved, everything that touches orders has to be plain, predictable code. The host is split into two parts:
+Once the containers were up, I started worrying about security. This server connects to a real brokerage account, so I kept asking the AI how someone could break into it and how to close each gap.
+
+It turned out the server did not need a single open public port. My chat bot uses outbound polling, and the broker gateway connects outbound too. Nothing from the public internet ever needs to connect in. We installed Tailscale for private SSH and tested it *before* touching the firewall (luckily we did, because Tailscale on my Mac was paused and I almost locked myself out). After private SSH worked, we deleted every inbound rule in the Lightsail firewall (`portStates: []`) and set UFW to allow `tailscale0` only.
+
+Inside Docker, the gateway only listens on a private bridge network, never `0.0.0.0`. The bot runs as a non-root user with all Linux capabilities dropped, a memory cap, and log rotation so the 60 GB disk does not slowly fill up over a few months:
+
+```yaml title="docker-compose.yml"
+services:
+  ops-bot:
+    build: ..
+    restart: unless-stopped
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+    networks: [private-net]
+```
+
+I also wanted a `/relogin` command in chat to restart the gateway if I missed the weekly 2FA notification on my phone. The easy shortcut is mounting `/var/run/docker.sock` inside the bot container, which I learned is basically giving that container root on the host. Instead, the bot just writes a tiny trigger file into a shared folder, and a host `systemd .path` unit watches that file and restarts the gateway from outside the container.
+
+On the broker side, I set up a separate secondary API user with deposits, withdrawals, transfers, and permission changes all turned off, and left weekly FaceID 2FA on. Tapping my phone once a week takes three seconds, and I would rather do that than keep a TOTP secret on a cloud server.
+
+## Adding an on-demand AI log checker (without letting it trade)
+
+Since I do not bring my personal Mac to the office, I started wondering: what if an order fails or something breaks in the middle of the day? Could I put an AI on the VPS too, so I can message it from my phone and find out what went wrong?
+
+Before building it, I set one clear rule: AI does not touch execution. When real money is involved, I do not want a model guessing order sizes or prices. Everything that places orders stays plain deterministic Python. Core holdings are hard-locked so nothing can sell them, sizing uses settled cash only (no margin), a pre-trade simulation runs before every route, wide spreads or bad price ticks trip circuit breakers, daily limits are saved on disk across restarts, and `/halt` stops everything right away. In live mode I still keep it on manual confirmation with one-time confirm buttons on my phone.
 
 ```mermaid caption="Two-plane isolation on the $12 zero-port Lightsail VPS"
 flowchart TB
@@ -63,37 +92,7 @@ flowchart TB
   Laptop -- "SSH via Tailscale mesh only" --> VPS
 ```
 
-All trading and risk checks stay in deterministic Python. Core holdings are hard-locked against selling, sizing only uses settled cash (no margin), a pre-trade simulation runs before routing, wide spreads or bad ticks trigger circuit breakers, daily run counts are stored on disk across restarts, and `/halt` freezes everything until manually cleared. In production it still runs human-in-the-loop with single-use confirm/cancel buttons in chat.
-
-For diagnostics, keeping an always-on agent daemon running on a 2 GB server would waste RAM for something I rarely invoke. Instead, a sandboxed CLI agent sits idle on the host at 0 MB until I send `/diagnose [question]` from my phone. The bot writes a small JSON trigger file to a shared volume, a host `systemd .path` unit starts a Python runner, the runner collects container status and recent logs, strips account IDs, tokens, passwords, and emails with regex, and invokes the CLI inside an empty temp directory with a stripped environment.
-
-In a live test, `systemd` recorded 15 seconds wall time, 31.3 MiB peak RAM, and 0 B swap before exiting cleanly back to zero processes.
-
-One small Ubuntu quirk: the CLI authenticated fine over SSH, then failed under `systemd` because headless Ubuntu has no desktop keyring. It turned out the binary checks for `SSH_CONNECTION` before falling back to file-backed tokens; passing a placeholder `SSH_CONNECTION` in the clean env fixed it.
-
-## Locking down the host
-
-Because both chat polling and broker traffic are outbound, the box doesn't need a single open public port.
-
-1. Zero public inbound ports. I installed Tailscale and tested private SSH *before* touching the firewall (which caught that my laptop's Tailscale client was paused and saved me from locking myself out), then cleared every Lightsail inbound rule (`portStates: []`) and restricted UFW to `tailscale0` only.
-2. Container boundaries and log caps. The broker gateway only listens on a private Docker bridge network, never `0.0.0.0`. The bot runs non-root with dropped capabilities, a memory cap, and log rotation:
-
-```yaml title="docker-compose.yml"
-services:
-  ops-bot:
-    build: ..
-    restart: unless-stopped
-    init: true
-    security_opt: ["no-new-privileges:true"]
-    cap_drop: ["ALL"]
-    mem_limit: 512m
-    logging:
-      driver: json-file
-      options: { max-size: "10m", max-file: "5" }
-    networks: [private-net]
-```
-
-3. `systemd .path` instead of `docker.sock`. I wanted `/relogin` (for weekly 2FA) and `/diagnose` to work from chat, but mounting `/var/run/docker.sock` basically hands root on the host to the container. Writing a trigger file and letting a host `systemd .path` unit act on it keeps the container unprivileged:
+The other issue was memory. Keeping an AI agent running 24/7 on a 2 GB server would eat up the free RAM we just saved. So we used the same `systemd .path` pattern:
 
 ```ini title="/etc/systemd/system/ops-diagnose.path"
 [Unit]
@@ -105,18 +104,24 @@ Unit=ops-diagnose.service
 WantedBy=multi-user.target
 ```
 
-4. Broker-side limits. The gateway runs on a secondary API login with deposits, withdrawals, transfers, and permission changes disabled. Weekly FaceID 2FA stays enabled; storing a TOTP secret on a cloud host just to save one phone tap a week wasn't worth the trade-off.
+Normally the CLI is completely off and uses 0 MB of RAM. When I send `/diagnose` from my phone, the bot writes a small JSON request file, `systemd` runs a Python script on the host, and the script collects container status and recent logs, strips out account IDs, tokens, passwords, and emails with regex, and passes the cleaned text to the sandboxed CLI inside an empty temp folder with a stripped environment. It has no `.env` access, no write access, and no broker connection.
 
-Here is the host snapshot once everything settled (hostnames and container names scrubbed):
+On a real test run, `systemd` logged 15 seconds total, 31.3 MiB peak RAM, and 0 B swap, then exited back to zero.
+
+There was one small Ubuntu quirk here: the CLI authenticated fine when I ran it over SSH, but failed auth when `systemd` ran it. Headless Ubuntu does not have a desktop keyring, and the CLI only falls back to its file-backed OAuth token store if `SSH_CONNECTION` is set. Passing a dummy `SSH_CONNECTION` in the clean env fixed it.
+
+Here is what the server looked like once everything settled (hostnames and container names scrubbed):
 
 ![Sanitized terminal output from the $12 AWS Lightsail VPS showing available RAM, Docker container stats, Tailscale-only UFW rules, zero open Lightsail ports, and 31.3 MiB peak memory on the systemd triage run](../../assets/posts/lightsail-2gb-zero-port-proof.png)
 
-## Three bugs that only showed up in week one
+## Three bugs I ran into during week one
 
-I had 77 passing unit tests against a mock broker locally, and live traffic still found three bugs in the first week:
+Before going live I had 77 unit tests passing locally against a mock broker, so I thought it was pretty solid. Week one still caught three bugs right away.
 
-- Mounting an empty host directory onto the gateway's settings path hid a config template baked into the Docker image, putting the container into a crash loop. Switching to a Docker named volume fixed it.
-- On Monday morning after the weekend 2FA reset, the bot stopped replying. The gateway had lost its upstream broker session while leaving its local TCP port open, so my TCP-only watchdog kept reporting healthy while an unbounded async account query hung inside a sequential polling loop. Fixing it took explicit `asyncio.wait_for` timeouts on every broker RPC, failing fast on upstream disconnect codes, an API-level session check, and running each incoming message in its own `asyncio.Task`.
-- While reading those incident logs, I noticed a transient `502 Bad Gateway` had dumped the full chat endpoint URL (including the bot token) into stdout. Adding a regex scrub pass on error logs closed that leak.
+The first one was a Docker mount mistake. I bind-mounted an empty host folder onto the gateway's settings path, which hid a config template baked into the image and put the container into a crash loop. Switching to a Docker named volume fixed it immediately.
 
-The whole stack now sits on the $12/month Lightsail box with no open public ports, ~900 MiB of free RAM, deterministic guards on execution, and an on-demand read-only log check that stays off until I call it.
+The second one happened on Monday morning after the weekend 2FA reset. I messaged the bot and got no reply at all. Checking the logs, the gateway had lost its broker session, but left its local TCP port open. My simple TCP watchdog saw the open port and kept thinking everything was online. At the same time, an async account query had no timeout, so it hung forever inside the sequential message loop and blocked every command behind it. I fixed it by adding `asyncio.wait_for` timeouts to every broker call, failing fast on upstream disconnect codes, upgrading the watchdog to do a real API session check, and running each chat command in its own `asyncio.Task`.
+
+The third one I noticed while reading those logs: a random `502 Bad Gateway` error had printed the full chat API URL (including my bot token) straight into stdout. Adding a regex scrub pass before logging fixed that leak too.
+
+Overall I am pretty happy with how this turned out. It runs on one $12 server with no open public ports and almost a gigabyte of free RAM, and I actually understand how every piece on it works.
