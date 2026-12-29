@@ -14,11 +14,10 @@ export const UI = {
       switchTitle: '切换到中文',
     },
     home: {
-      headline: "Hi, I'm Xixian Huang.",
+      headline: 'Xixian Huang',
       intro1:
-        'I build applied AI systems and agent evals in Sydney during the day. Off the clock, I try to stay anchored in the real world: watching way too many films (1,000+ and counting), swimming slow laps, and hauling a 300mm lens out to chase birds.',
-      intro2:
-        'Less of a resume, more of a shelf for things I built, movies that stuck around, and frames from the camera roll.',
+        'I live in Sydney and work on applied AI and agent evals. Outside work I mostly watch films (over 1,000 so far), swim breaststroke, and take a camera out on weekends to look for birds.',
+      intro2: 'I put technical notes, film reviews, and photos here.',
       writingSection: 'Writing',
       momentsSection: 'Photos',
       allFrames: 'All photos →',
@@ -92,11 +91,10 @@ export const UI = {
       switchTitle: 'Switch to English',
     },
     home: {
-      headline: '你好，我是黄曦贤',
+      headline: '黄曦贤',
       intro1:
-        '白天在悉尼做应用 AI，给各种 Agent 写评测和自动化工具；下班后尽量回归现实世界：看电影（攒了一千多部）、游蛙泳、背着 300mm 镜头去海边和公园蹲鸟。',
-      intro2:
-        '这里不按简历写，想到什么放什么：折腾过的系统、看完后劲大的片子，还有相机里挑出来的照片。',
+        '住在悉尼，平时做应用 AI 和 Agent 评测。闲下来尽量回归现实世界，看看电影（已经攒了一千多部），去泳池游蛙泳，偶尔背相机拍点鸟。',
+      intro2: '这里主要放折腾过的技术和系统记录，也会写点影评随笔、存几张照片。',
       writingSection: '文章',
       momentsSection: '照片',
       allFrames: '全部照片 →',

@@ -1,6 +1,6 @@
 ---
 title: "My Top Films and Series of 2025"
-description: "A busy year cut my watchlist down to around eighty films. These five stuck with me the most: The Lovers, True Detective S1, Happyend, Love Exposure, and Blow-Up."
+description: "Watched a little over eighty films in 2025. The five that stayed with me: The Lovers, True Detective S1, Happyend, Love Exposure, and Blow-Up."
 published: 2025-12-30
 category: "Essays"
 lang: "en"
@@ -8,34 +8,34 @@ tags: ["film", "reviews", "2025"]
 draft: false
 ---
 
-2025 was packed. I did four internships and went through a lot of changes in my personal circle, so I had much less time for movies than usual. By the end of the year I had only watched a little over eighty films.
+2025 was busy. I did four internships and had a lot of changes in my personal circle, so I had less time for movies than usual. I only watched a little over eighty films all year.
 
-Five stood out above everything else:
+My top five:
 
 - *The Lovers* (1994, dir. Tsui Hark)
 - *True Detective* Season 1
 - *Happyend* (2024)
-- *Love Exposure* (a full 10/10, probably in my all-time top ten)
+- *Love Exposure* (10/10, probably in my all-time top ten)
 - *Blow-Up* (1966)
 
 ## The Lovers (1994)
 
-Tsui Hark made *The Lovers* right after *Green Snake*, and like *Green Snake*, it reworks a familiar Chinese folk tale rather than treating it as a museum piece. The first act is genuinely playful, fitting how 1990s Hong Kong cinema liked to give traditional heroines more personality and agency. Zhu Yingtai feels sharper and much more alive here. Even though I already knew how the tragedy ends, the second half still hit hard when it actually played out on screen. What makes Tsui Hark's version stick is how he widens a simple romance into class pressure and social constraints.
+Tsui Hark shot *The Lovers* right after *Green Snake*, and like *Green Snake*, he takes an old Chinese folk tale and updates it. The first act is really fun. It fits how 90s Hong Kong movies used to rewrite traditional female characters so they felt more layered and interesting, and Zhu Yingtai comes across much sharper here. In the second act, even though I already knew the ending, watching it actually play out still made me sad. Tsui Hark turns what starts as a romance into class conflict and social pressure, which is why it stuck with me.
 
 ## True Detective (Season 1)
 
-I had heard about this show for years and finally set aside a full day to binge Season 1. At first I wasn't fully sold. The framing, pacing, and buddy-cop setup felt familiar enough that I wasn't sure what all the hype was about. Matthew McConaughey's Rust is what carries the whole thing: half-philosophical monologues, zero interest in fitting in, and a stubborn moral streak that makes him completely watchable (no wonder he lives permanently in "sigma male" edits, completely off-topic).
+I'd heard about this show for years and finally took a whole day to watch Season 1 straight through. At first I only half got the appeal. The storytelling and camera work felt pretty old-school, and I've seen the two-detectives setup too many times. Matthew McConaughey's Rust is the whole draw: strange monologues, stubborn sense of justice, zero care for fitting in (no wonder he's in every sigma male edit, way off-topic).
 
-The show gets better the deeper it goes, like peeling back one layer of darkness only to find a worse one underneath. The ending felt slightly rushed, though it stayed with me for days. Shame the later seasons never matched the first.
+The further it went, the more hooked I got. Every time you peel back one layer of darkness there's something worse underneath. The ending felt a bit rushed, and it's a shame only the first season is this good.
 
 ## Happyend
 
-The opening score hooked me right away. The film touches on a bunch of big themes without going deeply into any single one, yet all of them pile onto the main character in small, recognisable ways. Watching him reminded me a lot of a period when I was burnt out and feeling stress physically. Strictly on script and craft, I don't think it earns the highest critical scores (some narrative beats feel a bit thin), but the final scene with the music landed so cleanly that it still pops back into my head out of nowhere.
+The opening music grabbed me immediately. The movie brings up a lot of issues without digging very deep into any of them, and piles all of them onto the main character. Watching him felt very close to a stretch when I was down and feeling stress physically. On actual script quality I don't think it deserves all the high scores because a lot of the narrative beats are pretty shallow. Even so, that last scene with the score hit hard, and it still pops back into my head sometimes.
 
 ## Love Exposure
 
-The moment the credits rolled, I knew this belonged in my all-time top ten. On the surface it uses the wildest, most off-the-rails methods imaginable, yet underneath all that chaos, the heart, craft, and conviction hit every mark of what classic cinema tries to do. Nothing else really needs to be said.
+The second this ended I knew it was going in my all-time top ten. It uses the weirdest, most unhinged filmmaking choices possible, and somehow the execution and point of it still match every standard of a great classic movie.
 
 ## Blow-Up
 
-I was confused at the start, still confused halfway through, and still a little lost when it ended. Not because I missed the plot, though. It left the same strange feeling as *Alice in Wonderland* or *Eyes Wide Shut*. Look at the same moment from another angle or a day later, and what you thought was solid turns into something else entirely.
+I was confused at the start, still confused halfway through, and still confused when the credits rolled. I don't think I missed the plot, though. It gave me a similar feeling to *Alice in Wonderland* or *Eyes Wide Shut*, where the same thing looks completely different depending on the angle and time you see it from.

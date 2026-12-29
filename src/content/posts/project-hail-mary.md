@@ -1,6 +1,6 @@
 ---
 title: "Quick Notes on Project Hail Mary"
-description: "Going in completely blind to an IMAX screening: Ryan Gosling, meeting Rocky, uneven pacing in the second half, and spotting Durdle Door at the end."
+description: "Watched Project Hail Mary blind in IMAX at Event Cinemas. Ryan Gosling, Rocky, uneven pacing in the second half, and spotting Durdle Door."
 published: 2026-03-26
 category: "Notes"
 lang: "en"
@@ -8,10 +8,10 @@ tags: ["film", "sci-fi", "imax"]
 draft: false
 ---
 
-I caught *Project Hail Mary* in IMAX at Event Cinemas. I hadn't been to a theatre in a while, saw strong ratings on Letterboxd, and noticed Ryan Gosling was leading (*literally me* warning), so I bought a ticket.
+I saw *Project Hail Mary* in IMAX at Event Cinemas. I hadn't been to a cinema in a long time, saw the high Letterboxd rating, and knew Ryan Gosling was in it (*literally me* warning), so I went.
 
-I knew nothing about the book and hadn't watched a single trailer. Went in completely blind. The first half pulled me right in. My favourite stretch was Grace first making contact with Rocky. At the time I actually thought the alien encounter was a side plot and wondered how they were going to wrap up the main story in the remaining runtime. Too much *The Martian* and *Interstellar* in my head, so I didn't realise Rocky *was* the whole point of the movie.
+I knew nothing about the book and hadn't seen a trailer, so it was a complete blind watch. The first half was engaging, and my favourite part was Grace meeting Rocky for the first time. At that point I thought the alien was a side plot and wondered if the second half had enough runtime left to finish the story. I had too much *The Martian* and *Interstellar* in my head and didn't realise Rocky was the main point of the movie.
 
-Unfortunately, I didn't click with how Rocky was written as the film went on. Once the banter between Grace and Rocky takes over, the pacing loosens up too much. The late "fishing" sequence clearly tries to rebuild tension, though it didn't quite land for me, even if the sheer scale looked great on an IMAX screen.
+I didn't really like how Rocky was written after that, though. As Grace and Rocky kept bantering, the pacing fell apart. I could tell the fishing sequence at the end was trying to build tension, but it didn't quite work for me, even if the big scenes looked great in IMAX.
 
-Fun bonus at the end: the coast inside Grace's simulation chamber is Durdle Door in the UK, which I've actually been to. Nice surprise spotting it.
+The place inside Grace's simulation chamber at the end is Durdle Door, which I've actually been to.

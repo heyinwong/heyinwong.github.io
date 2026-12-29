@@ -1,6 +1,6 @@
 ---
 title: "Learning to Swim"
-description: "From childhood asthma and being terrified of water, to getting back into a pool in Australia, hitting 1,500m, and breaking 30 minutes for a kilometre."
+description: "From childhood asthma and being scared of water to swimming 1,500m in Australia and doing 1km breaststroke under 30 minutes."
 published: 2025-08-07
 updated: 2025-10-05
 category: "Essays"
@@ -11,24 +11,24 @@ draft: false
 
 ## How it started
 
-Growing up, I was the kid who caught everything: bad stomach, rhinitis, and asthma that didn't really let up until I moved overseas. I had to use an inhaler twice a day and genuinely worried I'd be stuck with it for life. My parents didn't have much experience dealing with it and tried plenty of things that didn't work, but one thing they got completely right was making me learn to swim.
+Growing up, I was always sickly with a bad stomach. My rhinitis and asthma didn't go away until I moved overseas. I used to need an asthma inhaler twice a day and honestly worried I'd be stuck like that forever. My parents didn't really know what to do and tried a lot of things that didn't help. One thing they got right was making me learn to swim.
 
-I was terrified of water back then (probably from some kindergarten pool performance where a coach scared me off), so I resisted lessons and practice as hard as I could. Still, with my parents half-forcing me along, I picked up basic breaststroke. During the summers before middle school, my dad drove me around looking for whatever cheap pool we could find, from local town pools to a water tank at a relative's factory. I never became fast, though even back then I could manage 1,000 metres if nobody checked the clock.
+I was terrified of water as a kid (probably because a coach scared me during some kindergarten pool show, when I couldn't figure anything out). I hated the lessons and hated practising. Somehow, with my parents half-forcing me, I learned basic breaststroke in class. During the summers before middle school, my dad drove me around to every cheap pool he could find, from local pools in Jianggao to a water tank at a relative's factory. I never got fast, though I remember being able to swim 1,000 metres back then (speed not guaranteed, haha).
 
 ## Moving overseas
 
-Once I moved to the UK for school, away from my parents and surrounded by cold weather, swimming quietly disappeared. Our school took us to a local pool occasionally during A-levels, nowhere near enough to count as real exercise. Over six years in Britain, I could count my pool visits on one hand and assumed I was done with swimming for good.
+Once I moved abroad away from my parents, the UK was way too cold, so I stopped swimming. During A-levels my school took us to a nearby pool once in a while, nowhere near enough to count as real exercise. Across six years in the UK I can probably count my swims on one hand. I thought I'd never swim again.
 
-Then I moved to Australia. The weather is bright in a way I wasn't used to, the university pool looked inviting, and I was finally paying attention to exercise again. It still took me a full year to actually walk through the doors (social anxiety does that).
+Then I came to Australia. The weather is way sunnier than I expected, the uni pool looked clean and new, and I finally started taking exercise seriously again. Even then it took me a whole year to actually walk into the pool (don't ask, social anxiety).
 
-I expected to have forgotten everything. Instead, the moment I pushed off the wall, breathing, kick, pull, and glide all came right back. On my first session I did 800 metres in 40 to 50 minutes, stopping every 50 or 100 metres to catch my breath. Now I swim 1,500 metres comfortably, usually under 55 minutes. Compared to the freestyle swimmers in the next lane I'm obviously slow, and you occasionally notice the odd glance, but I don't really mind anymore. Finishing 1,500 metres is already a win; getting faster would just be a bonus.
+I assumed I'd forgotten how to swim, but I hadn't. As soon as I got in the water, breathing, kicking, pulling, and gliding all came back. On that first session I did 800 metres in about 40 to 50 minutes, stopping every 50 or 100 metres to rest. Now I can swim 1,500 metres (I could keep going, just don't see the point) in under 55 minutes. Compared to the freestyle swimmers in the next lanes I'm definitely slow, and sometimes I feel like they're judging me, though I don't care anymore. Getting to 1,500 metres is good enough for me, and if I get faster later that's a nice surprise.
 
 ## Looking ahead
 
-As long as there's a pool nearby, I'll probably keep going. I'm genuinely grateful my parents pushed me into those early lessons. I've never been naturally athletic or obsessed with any sport, yet somehow I never dread getting into the water, and that alone feels enough to keep me doing it for a long time.
+If I have access to a pool, I'll probably keep swimming. I'm actually really grateful my parents made me learn. I've never had any athletic talent and never got hooked on any sport, yet somehow I don't mind swimming and think I can stick with it.
 
 ## Update · October 2025
 
-Swam a 1 km breaststroke under 30 minutes today. Technically that 30 minutes even included putting my phone down, walking to the lane, warming up, swimming the kilometre, and walking back, so the swim itself was probably closer to 28 minutes.
+Swam 1 km breaststroke in under 30 minutes today. To be exact, that 30 minutes included checking my phone, walking to the pool, warming up, swimming 1 km, and walking back to my phone, so the actual swim was probably around 28 minutes.
 
-Excited enough that I went out and bought a fitness band to start tracking my swim times properly.
+I was happy enough that I bought a fitness band right after so I can start tracking my swim times.
