@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import LivingGroveCanvas from '@/components/LivingGroveCanvas.astro';
 import PhotoArt from '@/components/PhotoArt.astro';
 import { PHOTO_TAGS, SITE } from '@/site.config';
 import { UI, type Locale } from '@/i18n/ui';
@@ -19,7 +18,6 @@ const photos = await getPublishedPhotos();
 const visibleTags = PHOTO_TAGS.filter(
   (tag) => tag === 'All' || photos.some((p) => p.data.tag === tag)
 );
-const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
 ---
 
 <BaseLayout
@@ -28,27 +26,22 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
   description={t.photos.intro}
   alternateUrl={alternateUrl}
 >
-  <section class="relative overflow-hidden">
-    <LivingGroveCanvas compact />
-    <div class="relative z-10 mx-auto max-w-[820px] px-5 pb-8 pt-14 sm:px-8 sm:pt-16">
-      <div class="max-w-[54ch]">
-        <h1 class="font-serif-editorial text-[34px] font-medium leading-[1.16] tracking-[-0.016em] text-[var(--fg)] sm:text-[40px]">
-          {t.photos.title}
-        </h1>
-        <p class="mt-3.5 text-[15px] leading-[1.78] text-[var(--body)]">
-          {t.photos.intro}
-        </p>
-      </div>
-    </div>
+  <section class="mx-auto max-w-[720px] px-5 pb-7 pt-14 sm:px-6 sm:pt-16">
+    <h1 class="text-[24px] font-semibold leading-[1.25] tracking-[-0.024em] text-[var(--fg)] sm:text-[26px]">
+      {t.photos.title}
+    </h1>
+    <p class="mt-2.5 text-[15px] leading-[1.7] text-[var(--muted)]">
+      {t.photos.intro}
+    </p>
   </section>
 
-  <section class="mx-auto max-w-[820px] px-5 pb-14 sm:px-8">
-    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3.5">
+  <section class="mx-auto max-w-[720px] px-5 pb-14 sm:px-6">
+    <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
       <div
         id="photo-filter-bar"
         class="underline-tabs"
         role="tablist"
-        aria-label={locale === 'zh' ? '按标签筛选相片' : 'Filter photos by tag'}
+        aria-label={locale === 'zh' ? '按标签筛选照片' : 'Filter photos by tag'}
       >
         <div id="photo-filter-indicator" class="underline-indicator"></div>
         {visibleTags.map((tag, idx) => (
@@ -71,13 +64,13 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
         id="photo-count"
         data-singular={t.photos.frameSingular}
         data-plural={t.photos.framePlural}
-        class="font-mono-code text-[11.5px] text-[var(--faint)]"
+        class="tabular-nums text-[12.5px] text-[var(--faint)]"
       >
         {photos.length} {photos.length === 1 ? t.photos.frameSingular : t.photos.framePlural}
       </span>
     </div>
 
-    <div id="photo-grid" class="grid grid-cols-1 items-start gap-8 sm:grid-cols-2">
+    <div id="photo-grid" class="grid grid-cols-1 items-start gap-x-6 gap-y-9 sm:grid-cols-2">
       {photos.map((photo, idx) => {
         const slug = photo.id.replace(/\.md$/, '');
         const text = getPhotoText(photo, locale);
@@ -92,12 +85,12 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
             data-photo-location={text.location}
             data-photo-date={formatDate(photo.data.date, false, locale)}
             data-photo-camera={photo.data.camera || ''}
-            class="photo-print calm-enter group m-0 cursor-zoom-in"
-            style={`transform: rotate(${tilts[idx % tilts.length]}); animation-delay: ${Math.min(idx * 55, 220)}ms;`}
+            class="photo-card calm-enter group m-0 cursor-zoom-in"
+            style={`animation-delay: ${Math.min(idx * 40, 180)}ms;`}
           >
             <div
               class:list={[
-                'photo-media overflow-hidden bg-[var(--bg-subtle)]',
+                'photo-media photo-frame',
                 photo.data.aspect === 'portrait'
                   ? 'aspect-[4/5]'
                   : photo.data.aspect === 'square'
@@ -109,7 +102,7 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
                 <Image
                   src={photo.data.image}
                   alt={text.title}
-                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
                   width={1400}
                 />
               ) : (
@@ -117,33 +110,26 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
               )}
             </div>
 
-            <figcaption class="mt-3 px-1">
+            <figcaption class="mt-2.5">
               <div class="flex items-baseline justify-between gap-2">
-                <div class="font-serif-editorial text-[18px] font-medium text-[var(--fg)]">
+                <div class="text-[14.5px] font-medium text-[var(--fg)]">
                   {text.title}
                 </div>
-                <span class="font-mono-code shrink-0 text-[11px] text-[var(--faint)]">
+                <span class="tabular-nums shrink-0 text-[12px] text-[var(--faint)]">
                   {formatDate(photo.data.date, false, locale)}
                 </span>
               </div>
               {text.caption && (
-                <p class="mt-1 text-[13.5px] leading-[1.64] text-[var(--body)]">
+                <p class="mt-1 text-[13.5px] leading-[1.6] text-[var(--body)]">
                   {text.caption}
                 </p>
               )}
-              <div
-                class:list={[
-                  'font-mono-code flex flex-wrap items-center gap-x-2 text-[11px] text-[var(--muted)]',
-                  text.caption ? 'mt-2.5' : 'mt-1.5',
-                ]}
-              >
-                <span class="text-[var(--accent)]">{t.photoTags[photo.data.tag]}</span>
-                <span>·</span>
+              <div class="tabular-nums mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] text-[var(--muted)]">
                 <span>{text.location}</span>
                 {photo.data.camera && (
                   <>
-                    <span>·</span>
-                    <span>{photo.data.camera}</span>
+                    <span class="text-[var(--faint)]">·</span>
+                    <span class="text-[var(--faint)]">{photo.data.camera}</span>
                   </>
                 )}
               </div>
@@ -153,12 +139,12 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
       })}
     </div>
 
-    <div id="photo-empty" class="hidden py-14 text-center font-serif-editorial italic text-[15px] text-[var(--muted)]">
+    <div id="photo-empty" class="hidden py-14 text-center text-[14px] text-[var(--muted)]">
       {t.photos.emptyTag}
     </div>
   </section>
 
-  <!-- Exhibition Print Lightbox with Spec Plate -->
+  <!-- Lightbox -->
   <div
     id="photo-lightbox"
     data-k-location={t.photos.spec.location}
@@ -166,26 +152,26 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
     data-k-tag={t.photos.spec.tag}
     data-k-camera={t.photos.spec.camera}
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8"
-    style="background: rgba(20, 18, 16, 0.78); backdrop-filter: blur(10px);"
+    style="background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(10px);"
     role="dialog"
     aria-modal="true"
     aria-label="Photo lightbox"
   >
-    <div class="spotlight-panel relative w-full max-w-3xl overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--print-frame)] p-3 shadow-2xl sm:p-4">
-      <div class="mb-2.5 flex items-center justify-between text-xs text-[var(--muted)]">
-        <span id="lb-counter" class="font-mono-code text-[11px]"></span>
-        <div class="flex items-center gap-2">
-          <button id="lb-prev" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 hover:text-[var(--fg)] cursor-pointer" aria-label="Previous photo">←</button>
-          <button id="lb-next" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 hover:text-[var(--fg)] cursor-pointer" aria-label="Next photo">→</button>
-          <button id="lb-close" type="button" class="font-mono-code rounded border border-[var(--border)] px-2 py-0.5 hover:text-[var(--fg)] cursor-pointer">ESC</button>
+    <div class="spotlight-panel relative w-full max-w-3xl overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 shadow-2xl sm:p-4">
+      <div class="mb-3 flex items-center justify-between text-xs text-[var(--muted)]">
+        <span id="lb-counter" class="tabular-nums text-[12px]"></span>
+        <div class="flex items-center gap-1.5">
+          <button id="lb-prev" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 transition hover:border-[var(--border-strong)] hover:text-[var(--fg)] cursor-pointer" aria-label="Previous photo">←</button>
+          <button id="lb-next" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 transition hover:border-[var(--border-strong)] hover:text-[var(--fg)] cursor-pointer" aria-label="Next photo">→</button>
+          <button id="lb-close" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 text-[11px] transition hover:border-[var(--border-strong)] hover:text-[var(--fg)] cursor-pointer">ESC</button>
         </div>
       </div>
 
-      <div id="lb-media" class="max-h-[62vh] overflow-hidden bg-[var(--bg-subtle)]"></div>
+      <div id="lb-media" class="max-h-[65vh] overflow-hidden rounded bg-[var(--bg-subtle)]"></div>
 
-      <div class="px-1 pt-4">
-        <div id="lb-title" class="font-serif-editorial text-[21px] font-medium text-[var(--fg)]"></div>
-        <p id="lb-caption" class="mt-1 text-[14px] leading-relaxed text-[var(--body)]"></p>
+      <div class="pt-3.5">
+        <div id="lb-title" class="text-[16px] font-semibold tracking-[-0.015em] text-[var(--fg)]"></div>
+        <p id="lb-caption" class="mt-1 hidden text-[13.5px] leading-relaxed text-[var(--body)]"></p>
         <dl id="lb-spec-plate" class="spec-plate"></dl>
       </div>
     </div>
@@ -272,7 +258,7 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
       if (lbMedia && media) {
         lbMedia.innerHTML = media.innerHTML;
         const img = lbMedia.querySelector('img');
-        if (img) img.className = 'max-h-[62vh] w-full object-contain mx-auto';
+        if (img) img.className = 'max-h-[65vh] w-full object-contain mx-auto';
       }
       if (lbTitle) lbTitle.textContent = card.dataset.photoTitle || '';
       if (lbCaption) {
@@ -280,7 +266,7 @@ const tilts = ['-1.2deg', '0.9deg', '1.4deg', '-0.8deg'];
         lbCaption.textContent = cap;
         lbCaption.classList.toggle('hidden', !cap);
       }
-      if (lbCounter) lbCounter.textContent = `FRAME ${String(currentIdx + 1).padStart(2, '0')} / ${String(vis.length).padStart(2, '0')}`;
+      if (lbCounter) lbCounter.textContent = `${currentIdx + 1} / ${vis.length}`;
 
       if (lbSpec && lb) {
         const specs = [

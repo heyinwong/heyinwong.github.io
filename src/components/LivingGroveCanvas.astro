@@ -138,20 +138,20 @@ const { compact = false } = Astro.props;
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       return dark
         ? {
-            branch: 'rgba(218, 206, 188, 0.25)',
-            branchFine: 'rgba(218, 206, 188, 0.18)',
-            leaf: 'rgba(130, 190, 160, 0.22)',
-            bird: 'rgba(235, 224, 208, 0.76)',
-            birdWing: 'rgba(202, 190, 174, 0.62)',
-            birdWarm: 'rgba(217, 145, 100, 0.8)',
+            branch: 'rgba(255, 255, 255, 0.14)',
+            branchFine: 'rgba(255, 255, 255, 0.09)',
+            leaf: 'rgba(255, 255, 255, 0.1)',
+            bird: 'rgba(237, 237, 237, 0.54)',
+            birdWing: 'rgba(237, 237, 237, 0.36)',
+            birdWarm: 'rgba(237, 237, 237, 0.54)',
           }
         : {
-            branch: 'rgba(56, 48, 39, 0.24)',
-            branchFine: 'rgba(56, 48, 39, 0.17)',
-            leaf: 'rgba(42, 105, 81, 0.22)',
-            bird: 'rgba(43, 36, 29, 0.78)',
-            birdWing: 'rgba(72, 62, 52, 0.6)',
-            birdWarm: 'rgba(177, 89, 45, 0.78)',
+            branch: 'rgba(17, 17, 17, 0.14)',
+            branchFine: 'rgba(17, 17, 17, 0.09)',
+            leaf: 'rgba(17, 17, 17, 0.1)',
+            bird: 'rgba(17, 17, 17, 0.56)',
+            birdWing: 'rgba(17, 17, 17, 0.36)',
+            birdWarm: 'rgba(17, 17, 17, 0.56)',
           };
     }
 

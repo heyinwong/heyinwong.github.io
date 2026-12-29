@@ -3,24 +3,26 @@ export type Locale = 'en' | 'zh';
 export const UI = {
   en: {
     htmlLang: 'en',
-    siteTitle: 'Xixian Huang — Writing, Systems & Field Notes',
+    siteTitle: 'Xixian Huang',
     siteDescription:
-      'Applied AI engineer in Sydney writing about agentic evaluation, software systems, films, birding, and everyday moments.',
+      'Applied AI engineer in Sydney. Technical notes, film reviews, and photos.',
     nav: {
       writing: 'Writing',
       photos: 'Photos',
       about: 'About',
       switchLabel: '中文',
-      switchTitle: 'Switch to Chinese (中文)',
+      switchTitle: '切换到中文',
     },
     home: {
-      headline: 'Writing on systems, applied AI, films, and quiet observations from Sydney.',
-      intro:
-        'I’m Xixian Huang. Day-to-day I build offline agent evaluations and automation tools at CommBank; previously I worked on abnormal trading automation at Binance. Outside work, I log films, watch for birds on weekend walks, and keep notes on what holds up.',
+      headline: 'Xixian Huang',
+      intro1:
+        'Applied AI engineer in Sydney, working on agent evals and automation at CommBank. Previously worked on abnormal trading automation at Binance.',
+      intro2:
+        'Outside work I watch a lot of films, swim, and take photos of birds on weekends. Notes, write-ups, and photos go here.',
       writingSection: 'Writing',
-      momentsSection: 'Moments & Frames',
-      allFrames: 'All frames →',
-      emptyCategory: 'Nothing filed under this category yet.',
+      momentsSection: 'Photos',
+      allFrames: 'All photos →',
+      emptyCategory: 'No posts here yet.',
     },
     categories: {
       All: 'All',
@@ -36,22 +38,21 @@ export const UI = {
       Moments: 'Moments',
     },
     article: {
-      backToIndex: 'Index',
-      contents: 'Contents',
+      backToIndex: 'Back',
+      contents: 'On this page',
       updated: 'Updated',
       draft: 'Draft',
       prev: '← Previous',
       next: 'Next →',
-      otherLangLabel: '阅读中文版',
-      crossPostPrefix: 'Canonical URL on this site — cross-posted to',
+      otherLangLabel: '中文版',
+      crossPostPrefix: 'Also posted on',
     },
     photos: {
-      title: 'Photos & Moments',
-      intro:
-        'Small frames from around Sydney — birds spotted on walks, morning light, and quiet everyday moments. Click any print to view it full-size with details.',
-      frameSingular: 'frame',
-      framePlural: 'frames',
-      emptyTag: 'No frames under this tag yet.',
+      title: 'Photos',
+      intro: 'Shot on a Fujifilm X-T3 around Sydney and New South Wales.',
+      frameSingular: 'photo',
+      framePlural: 'photos',
+      emptyTag: 'No photos under this tag yet.',
       spec: {
         location: 'Location',
         date: 'Date',
@@ -62,12 +63,11 @@ export const UI = {
     about: {
       title: 'About',
       pageTitle: 'About — Xixian Huang',
-      description:
-        'Applied AI engineer in Sydney working on agentic workflows, offline evaluation harnesses, and WebMCP experimentation.',
+      description: 'Applied AI engineer in Sydney working on agent evals and automation.',
     },
     search: {
-      placeholder: 'Search posts, photos, tags, or commands…',
-      empty: 'No matching posts or commands.',
+      placeholder: 'Search posts, photos, or actions…',
+      empty: 'No results.',
       navigate: 'navigate',
       open: 'open',
       postBadge: 'Post',
@@ -82,23 +82,24 @@ export const UI = {
   },
   zh: {
     htmlLang: 'zh-Hans',
-    siteTitle: 'Xixian Huang — 写作、系统与日常记录',
-    siteDescription:
-      '在悉尼做应用 AI 工程与自动化，记录系统实践、AI 评测、电影、观鸟和生活片段。',
+    siteTitle: 'Xixian Huang',
+    siteDescription: '在悉尼做应用 AI 工程。放些技术记录、影评随笔和照片。',
     nav: {
-      writing: '写作',
-      photos: '瞬间',
+      writing: '文章',
+      photos: '照片',
       about: '关于',
       switchLabel: 'EN',
       switchTitle: 'Switch to English',
     },
     home: {
-      headline: '写给系统、应用 AI、电影，以及悉尼日常里的安静观察。',
-      intro:
-        '我是 Xixian（黄熙贤），目前在悉尼 CommBank 做应用 AI 工程、离线 Agent 评测框架和自动化工具；此前在 Binance 异常交易团队，与数据科学、风控策略和运营合作落地 AI 自动化。工作之外看很多电影、周末散步顺便观鸟，把经得起时间检验的东西记在这里。',
-      writingSection: '写作',
-      momentsSection: '瞬间与光影',
-      allFrames: '全部相片 →',
+      headline: 'Xixian Huang',
+      intro1:
+        '在悉尼 CommBank 做应用 AI 工程，平时主要搭 Agent 评测框架和自动化工具；此前在 Binance 异常交易团队做 AI 自动化。',
+      intro2:
+        '工作之外看电影、游泳、周末顺手拍拍鸟。这里放些技术记录、影评随笔和照片。',
+      writingSection: '文章',
+      momentsSection: '照片',
+      allFrames: '全部照片 →',
       emptyCategory: '这个分类下暂时还没有文章。',
     },
     categories: {
@@ -112,22 +113,21 @@ export const UI = {
       Birds: '观鸟',
       Sydney: '悉尼',
       Film: '电影',
-      Moments: '瞬间',
+      Moments: '日常',
     },
     article: {
-      backToIndex: '目录',
+      backToIndex: '返回',
       contents: '目录',
       updated: '更新于',
       draft: '草稿',
       prev: '← 上一篇',
       next: '下一篇 →',
-      otherLangLabel: 'Read in English',
-      crossPostPrefix: '本文规范链接位于本站，同时交叉发布于',
+      otherLangLabel: 'English',
+      crossPostPrefix: '同时发布于',
     },
     photos: {
-      title: '瞬间与相片',
-      intro:
-        '悉尼日常里留下的小画面——周末散步遇到的鸟、晨光与随手拍下的片段。点击任意一张相纸可查看大图与拍摄记录。',
+      title: '照片',
+      intro: '用富士 X-T3 在悉尼和新州随手拍的一些照片。',
       frameSingular: '张',
       framePlural: '张',
       emptyTag: '这个标签下暂时还没有照片。',
@@ -141,20 +141,20 @@ export const UI = {
     about: {
       title: '关于',
       pageTitle: '关于 — Xixian Huang',
-      description: '在悉尼从事应用 AI 工程、Agent 工作流与离线评测框架建设。',
+      description: '在悉尼从事应用 AI 工程、Agent 评测框架与自动化工具开发。',
     },
     search: {
-      placeholder: '搜索文章、相片、标签或快捷操作…',
-      empty: '没有找到匹配的文章或指令。',
+      placeholder: '搜索文章、照片或操作…',
+      empty: '没有找到结果。',
       navigate: '切换',
       open: '打开',
       postBadge: '文章',
-      photoBadge: '相片',
+      photoBadge: '照片',
       actionBadge: '操作',
     },
     footer: {
       location: '悉尼',
-      photos: '瞬间',
+      photos: '照片',
       rss: 'RSS',
     },
   },

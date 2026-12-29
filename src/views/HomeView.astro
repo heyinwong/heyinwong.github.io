@@ -5,7 +5,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import LivingGroveCanvas from '@/components/LivingGroveCanvas.astro';
 import PhotoArt from '@/components/PhotoArt.astro';
 import { CATEGORIES } from '@/site.config';
-import { UI, formatShortReadingTime, type Locale } from '@/i18n/ui';
+import { UI, type Locale } from '@/i18n/ui';
 import {
   getPublishedPosts,
   getPublishedPhotos,
@@ -27,13 +27,11 @@ const photosBase = locale === 'zh' ? '/zh/photos/' : '/photos/';
 const rawPosts = await getPublishedPosts(locale);
 const postsWithMeta = await Promise.all(
   rawPosts.map(async (post) => {
-    const { remarkPluginFrontmatter } = await render(post);
-    const minutes = (remarkPluginFrontmatter?.readingMinutes as number) || 3;
+    await render(post);
     return {
       post,
       slug: getPostSlug(post.id),
       year: post.data.published.getFullYear(),
-      readingShort: formatShortReadingTime(minutes, locale),
     };
   })
 );
@@ -52,34 +50,33 @@ const photos = [
   ...featuredPhotos,
   ...allPhotos.filter((p) => !p.data.featured),
 ].slice(0, 3);
-const fanTilts = ['-1.9deg', '0.7deg', '2.1deg'];
 ---
 
 <BaseLayout locale={locale} alternateUrl={alternateUrl}>
-  <!-- Hero: Living Swaying Branch + Gliding & Perching Birds -->
   <section class="relative overflow-hidden">
     <LivingGroveCanvas />
 
-    <div class="relative z-10 mx-auto max-w-[820px] px-5 pb-10 pt-14 sm:px-8 sm:pt-20">
-      <div class="max-w-[56ch]">
-        <h1 class="font-serif-editorial text-[32px] font-medium leading-[1.18] tracking-[-0.016em] text-[var(--fg)] sm:text-[42px]">
+    <div class="relative z-10 mx-auto max-w-[720px] px-5 pb-12 pt-14 sm:px-6 sm:pt-18">
+      <div class="max-w-[54ch]">
+        <h1 class="text-[24px] font-semibold leading-[1.25] tracking-[-0.024em] text-[var(--fg)] sm:text-[26px]">
           {t.home.headline}
         </h1>
 
-        <p class="mt-5 text-[15.5px] leading-[1.82] text-[var(--body)]">
-          {t.home.intro}
+        <p class="mt-4 text-[15px] leading-[1.78] text-[var(--body)]">
+          {t.home.intro1}
+        </p>
+        <p class="mt-3 text-[15px] leading-[1.78] text-[var(--muted)]">
+          {t.home.intro2}
         </p>
       </div>
     </div>
   </section>
 
-  <!-- 01 /// WRITING -->
-  <section class="mx-auto max-w-[820px] px-5 pt-4 sm:px-8">
-    <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3.5">
-      <h2 class="section-tag">
-        <span class="section-tag-index" aria-hidden="true">01</span>
-        <span class="section-tag-hatch" aria-hidden="true"></span>
-        <span>{t.home.writingSection}</span>
+  <!-- Writing -->
+  <section class="mx-auto max-w-[720px] px-5 pt-2 sm:px-6">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
+      <h2 class="m-0 text-[13px] font-medium text-[var(--muted)]">
+        {t.home.writingSection}
       </h2>
 
       <div
@@ -106,53 +103,31 @@ const fanTilts = ['-1.9deg', '0.7deg', '2.1deg'];
       </div>
     </div>
 
-    <div class="space-y-12">
+    <div class="space-y-8">
       {years.map((year) => {
         const entries = postsByYear.get(year) || [];
         return (
-          <div class="relative pt-9 sm:pt-11" data-year-group>
-            <div class="year-watermark" aria-hidden="true">{year}</div>
+          <div data-year-group>
+            <div class="tabular-nums mb-1.5 text-[12.5px] font-medium text-[var(--faint)]">
+              {year}
+            </div>
 
-            <div class="index-list relative z-10">
-              {entries.map(({ post, slug, readingShort }, i) => (
+            <div class="index-list">
+              {entries.map(({ post, slug }, i) => (
                 <a
                   href={getPostUrl(slug, locale)}
                   data-post-item
                   data-post-cat={post.data.category}
-                  style={`animation-delay: ${Math.min(i * 45, 220)}ms`}
+                  style={`animation-delay: ${Math.min(i * 35, 180)}ms`}
                   class="index-row calm-enter"
                 >
-                  <div class="index-row-main">
+                  <div class="flex items-baseline justify-between gap-4">
                     <span class="index-row-title">{post.data.title}</span>
-                    <span class="index-row-leader hidden sm:block" aria-hidden="true"></span>
-                    <time
-                      datetime={post.data.published.toISOString()}
-                      class="index-row-date"
-                    >
-                      {formatDate(post.data.published, true, locale)}
-                    </time>
-                  </div>
-
-                  <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <p class="m-0 max-w-[58ch] text-[13.5px] leading-[1.6] text-[var(--muted)]">
-                      {post.data.description}
-                    </p>
-                    <div class="font-mono-code flex shrink-0 items-center gap-2 text-[11px] text-[var(--faint)]">
-                      <span class="text-[var(--accent)]">{t.categories[post.data.category]}</span>
-                      <span>·</span>
-                      <span>{readingShort}</span>
-                      {post.data.crossPostedAt && (
-                        <>
-                          <span>·</span>
-                          <span class="text-[var(--warm)]">{post.data.crossPostedAt}</span>
-                        </>
-                      )}
-                      {post.data.draft && (
-                        <>
-                          <span>·</span>
-                          <span class="text-[var(--warm)]">{t.article.draft}</span>
-                        </>
-                      )}
+                    <div class="tabular-nums flex shrink-0 items-center gap-2.5 text-[13px] text-[var(--faint)]">
+                      <span class="hidden text-[12px] sm:inline">{t.categories[post.data.category]}</span>
+                      <time datetime={post.data.published.toISOString()}>
+                        {formatDate(post.data.published, true, locale)}
+                      </time>
                     </div>
                   </div>
                 </a>
@@ -163,39 +138,36 @@ const fanTilts = ['-1.9deg', '0.7deg', '2.1deg'];
       })}
     </div>
 
-    <div id="empty-filter-msg" class="hidden py-12 text-center font-serif-editorial italic text-[15px] text-[var(--muted)]">
+    <div id="empty-filter-msg" class="hidden py-10 text-center text-[14px] text-[var(--muted)]">
       {t.home.emptyCategory}
     </div>
   </section>
 
-  <!-- 02 /// MOMENTS & FRAMES -->
+  <!-- Photos -->
   {photos.length > 0 && (
-    <section class="mx-auto mt-20 max-w-[820px] px-5 sm:px-8">
-      <div class="mb-7 flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3.5">
-        <h2 class="section-tag">
-          <span class="section-tag-index" aria-hidden="true">02</span>
-          <span class="section-tag-hatch" aria-hidden="true"></span>
-          <span>{t.home.momentsSection}</span>
+    <section class="mx-auto mt-16 max-w-[720px] px-5 sm:px-6">
+      <div class="mb-5 flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
+        <h2 class="m-0 text-[13px] font-medium text-[var(--muted)]">
+          {t.home.momentsSection}
         </h2>
 
         <a
           href={photosBase}
-          class="font-mono-code text-[12px] text-[var(--muted)] no-underline transition hover:text-[var(--accent)]"
+          class="text-[13px] text-[var(--muted)] no-underline transition-colors hover:text-[var(--fg)]"
         >
           {t.home.allFrames}
         </a>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-5">
-        {photos.map((photo, idx) => {
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        {photos.map((photo) => {
           const text = getPhotoText(photo, locale);
           return (
             <a
               href={`${photosBase}#${photo.id.replace(/\.md$/, '')}`}
-              class="photo-print group block no-underline"
-              style={`transform: rotate(${fanTilts[idx % fanTilts.length]});`}
+              class="photo-card group no-underline"
             >
-              <div class="aspect-[4/3] overflow-hidden bg-[var(--bg-subtle)]">
+              <div class="photo-frame aspect-[4/3]">
                 {photo.data.image ? (
                   <Image
                     src={photo.data.image}
@@ -207,18 +179,13 @@ const fanTilts = ['-1.9deg', '0.7deg', '2.1deg'];
                   <PhotoArt theme={photo.data.plateTheme || 'wren'} />
                 )}
               </div>
-              <div class="mt-2.5 px-1">
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-serif-editorial text-[15px] font-medium text-[var(--fg)]">
-                    {text.title}
-                  </span>
-                  <span class="font-mono-code shrink-0 text-[10.5px] text-[var(--faint)]">
-                    {formatDate(photo.data.date, true, locale)}
-                  </span>
-                </div>
-                <div class="font-mono-code mt-0.5 text-[10.5px] text-[var(--muted)]">
-                  {text.location} · {t.photoTags[photo.data.tag]}
-                </div>
+              <div class="mt-2 flex items-baseline justify-between gap-2">
+                <span class="truncate text-[13.5px] font-medium text-[var(--fg)]">
+                  {text.title}
+                </span>
+                <span class="tabular-nums shrink-0 text-[12px] text-[var(--faint)]">
+                  {formatDate(photo.data.date, true, locale)}
+                </span>
               </div>
             </a>
           );
@@ -261,7 +228,7 @@ const fanTilts = ['-1.9deg', '0.7deg', '2.1deg'];
           totalVisible++;
           el.classList.remove('calm-enter');
           void el.offsetWidth;
-          el.style.animationDelay = `${Math.min(idx * 35, 180)}ms`;
+          el.style.animationDelay = `${Math.min(idx * 30, 150)}ms`;
           el.classList.add('calm-enter');
         }
       });

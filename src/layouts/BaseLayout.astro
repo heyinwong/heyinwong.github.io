@@ -1,9 +1,5 @@
 ---
-import '@fontsource/newsreader/400.css';
-import '@fontsource/newsreader/500.css';
-import '@fontsource/newsreader/600.css';
-import '@fontsource/newsreader/400-italic.css';
-import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import 'katex/dist/katex.min.css';
 import '@/styles/global.css';
@@ -75,7 +71,6 @@ const navLinks = [
   },
 ];
 
-const isHome = pathname === '/' || pathname === '/zh/' || pathname === '/zh';
 const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
 ---
 
@@ -115,7 +110,6 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
     <meta name="twitter:title" content={resolvedTitle} />
     <meta name="twitter:description" content={resolvedDescription} />
 
-    <!-- Prevent theme flash — Daylight parchment default -->
     <script is:inline>
       (() => {
         try {
@@ -129,48 +123,27 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
-    <!-- Quiet Editorial Header -->
     <header
       id="site-header"
       class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--glass)] backdrop-blur-md"
     >
-      <div class="relative mx-auto flex h-14 max-w-[820px] items-center justify-between gap-4 px-5 sm:px-8">
-        <!-- Left Identity / Article Scroll-Morph Container (shares flex space cleanly, never overlaps nav) -->
+      <div class="relative mx-auto flex h-14 max-w-[720px] items-center justify-between gap-4 px-5 sm:px-6">
         <div class="relative flex min-w-0 flex-1 items-center overflow-hidden">
-          <!-- Default Wordmark Slot -->
-          <div id="nav-default-slot" class="header-morph-slot flex min-w-0 items-center gap-2">
+          <div id="nav-default-slot" class="header-morph-slot flex min-w-0 items-center">
             <a
               href={homeHref}
-              class="font-serif-editorial whitespace-nowrap text-[17px] font-medium tracking-[-0.01em] text-[var(--fg)] no-underline transition-colors hover:text-[var(--accent)] sm:text-[19px]"
+              class="whitespace-nowrap text-[14.5px] font-semibold tracking-[-0.018em] text-[var(--fg)] no-underline transition-opacity hover:opacity-70"
             >
               {SITE.name}
             </a>
-            {isHome && (
-              <button
-                id="bird-summon-btn"
-                type="button"
-                title={locale === 'zh' ? '唤一只小鸟飞过' : 'Invite a passing bird'}
-                aria-label={locale === 'zh' ? '唤一只小鸟飞过' : 'Invite a passing bird'}
-                class="hidden h-6 w-6 items-center justify-center rounded text-[var(--faint)] transition hover:text-[var(--warm)] sm:inline-flex cursor-pointer"
-              >
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 7h.01" />
-                  <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
-                  <path d="m20 7 2 .5-2 .5" />
-                  <path d="M10 18v3" />
-                  <path d="M14 17.75V21" />
-                </svg>
-              </button>
-            )}
           </div>
 
-          <!-- Article Scroll-Morph Slot -->
           {articleTitle && (
             <div
               id="nav-article-slot"
-              class="header-morph-slot pointer-events-none absolute inset-0 flex min-w-0 translate-y-1.5 items-center gap-2.5 overflow-hidden opacity-0"
+              class="header-morph-slot pointer-events-none absolute inset-0 flex min-w-0 translate-y-1.5 items-center gap-2 overflow-hidden opacity-0"
             >
-              <svg class="h-4.5 w-4.5 shrink-0 -rotate-90" viewBox="0 0 20 20" aria-hidden="true">
+              <svg class="h-4 w-4 shrink-0 -rotate-90" viewBox="0 0 20 20" aria-hidden="true">
                 <circle cx="10" cy="10" r="7.5" fill="none" stroke="var(--border-strong)" stroke-width="1.8" />
                 <circle
                   id="header-progress-ring"
@@ -178,31 +151,30 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
                   cy="10"
                   r="7.5"
                   fill="none"
-                  stroke="var(--accent)"
+                  stroke="var(--fg)"
                   stroke-width="1.8"
                   stroke-dasharray={ringCirc}
                   stroke-dashoffset={ringCirc}
                   stroke-linecap="round"
                 />
               </svg>
-              <span class="font-serif-editorial truncate text-[15px] font-medium text-[var(--fg)]">
+              <span class="truncate text-[13.5px] font-medium text-[var(--fg)]">
                 {articleTitle}
               </span>
             </div>
           )}
         </div>
 
-        <!-- Understated Navigation + EN/中 Switcher -->
-        <nav class="flex shrink-0 items-center gap-2.5 sm:gap-4" aria-label="Primary">
+        <nav class="flex shrink-0 items-center gap-3 sm:gap-4" aria-label="Primary">
           {navLinks.map((item) => {
             const isActive = item.match(pathname);
             return (
               <a
                 href={item.href}
                 class:list={[
-                  'whitespace-nowrap text-[13px] no-underline transition-colors sm:text-[13.5px]',
+                  'whitespace-nowrap text-[13.5px] no-underline transition-colors',
                   isActive
-                    ? 'font-medium text-[var(--fg)] underline decoration-[var(--accent)] decoration-[1.5px] underline-offset-[6px]'
+                    ? 'font-medium text-[var(--fg)]'
                     : 'text-[var(--muted)] hover:text-[var(--fg)]',
                 ]}
               >
@@ -211,13 +183,13 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
             );
           })}
 
-          <span class="hidden h-3.5 w-px bg-[var(--border)] sm:inline-block" aria-hidden="true"></span>
+          <span class="hidden h-3 w-px bg-[var(--border-strong)] sm:inline-block" aria-hidden="true"></span>
 
           <a
             href={switchHref}
             title={t.nav.switchTitle}
             aria-label={t.nav.switchTitle}
-            class="font-mono-code whitespace-nowrap rounded px-1.5 py-0.5 text-[12px] text-[var(--muted)] no-underline transition hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]"
+            class="whitespace-nowrap text-[13px] text-[var(--muted)] no-underline transition-colors hover:text-[var(--fg)]"
           >
             {t.nav.switchLabel}
           </a>
@@ -227,26 +199,25 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
             type="button"
             aria-label="Search (Cmd+K)"
             title="Search (⌘K)"
-            class="font-mono-code inline-flex items-center gap-1 text-[12px] text-[var(--muted)] transition hover:text-[var(--fg)] cursor-pointer"
+            class="inline-flex h-7 w-7 items-center justify-center rounded text-[var(--muted)] transition-colors hover:text-[var(--fg)] cursor-pointer"
           >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="m21 21-4.3-4.3"></path>
             </svg>
-            <span class="hidden sm:inline">⌘K</span>
           </button>
 
           <button
             id="theme-toggle-btn"
             type="button"
             aria-label="Toggle color theme"
-            title={locale === 'zh' ? '切换日间 / 柔和暗色' : 'Switch Daylight / Soft Dark'}
-            class="inline-flex h-7 w-7 items-center justify-center rounded text-[var(--muted)] transition hover:text-[var(--fg)] cursor-pointer"
+            title={locale === 'zh' ? '切换浅色 / 深色' : 'Switch Light / Dark'}
+            class="inline-flex h-7 w-7 items-center justify-center rounded text-[var(--muted)] transition-colors hover:text-[var(--fg)] cursor-pointer"
           >
-            <svg id="icon-moon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg id="icon-moon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
             </svg>
-            <svg id="icon-sun" class="hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg id="icon-sun" class="hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2" /><path d="M12 20v2" />
               <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
@@ -261,7 +232,7 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
         <div class="h-[1.5px] w-full bg-transparent">
           <div
             id="reading-progress-bar"
-            class="h-full w-0 bg-[var(--accent)] transition-[width] duration-75 ease-linear"
+            class="h-full w-0 bg-[var(--fg)] transition-[width] duration-75 ease-linear"
           ></div>
         </div>
       )}
@@ -271,27 +242,23 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
       <slot />
     </main>
 
-    <!-- Quiet Colophon Footer -->
-    <footer class="mt-24 border-t border-[var(--border)]">
-      <div class="mx-auto flex max-w-[820px] flex-col items-start justify-between gap-3 px-5 py-8 text-[13px] text-[var(--muted)] sm:flex-row sm:items-center sm:px-8">
-        <div class="font-mono-code text-[12px]">
-          <span class="text-[var(--fg)]">{SITE.name}</span>
-          <span class="mx-2 text-[var(--faint)]">/</span>
-          <span>{t.footer.location}</span>
+    <footer class="mt-20 border-t border-[var(--border)]">
+      <div class="mx-auto flex max-w-[720px] flex-col items-start justify-between gap-3 px-5 py-7 text-[13px] text-[var(--muted)] sm:flex-row sm:items-center sm:px-6">
+        <div class="tabular-nums text-[var(--faint)]">
+          © 2026 {SITE.name}
         </div>
-        <div class="flex flex-wrap items-center gap-5 text-[13px]">
-          <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--fg)] no-underline">GitHub</a>
-          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--fg)] no-underline">LinkedIn</a>
-          <a href={photosHref} class="transition hover:text-[var(--fg)] no-underline">{t.footer.photos}</a>
-          <a href={rssHref} class="transition hover:text-[var(--fg)] no-underline">{t.footer.rss}</a>
-          <a href={switchHref} class="font-mono-code text-[12px] transition hover:text-[var(--fg)] no-underline">{t.nav.switchLabel}</a>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--fg)] no-underline">GitHub</a>
+          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--fg)] no-underline">LinkedIn</a>
+          <a href={photosHref} class="transition-colors hover:text-[var(--fg)] no-underline">{t.footer.photos}</a>
+          <a href={rssHref} class="transition-colors hover:text-[var(--fg)] no-underline">{t.footer.rss}</a>
+          <a href={switchHref} class="transition-colors hover:text-[var(--fg)] no-underline">{t.nav.switchLabel}</a>
         </div>
       </div>
     </footer>
 
     <CommandPalette locale={locale} switchHref={switchHref} />
 
-    <!-- Radial View-Transition Theme Toggle & Global Shortcuts -->
     <script>
       (() => {
         const themeBtn = document.getElementById('theme-toggle-btn');
@@ -348,7 +315,7 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
                   ],
                 },
                 {
-                  duration: 540,
+                  duration: 500,
                   easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                   pseudoElement: '::view-transition-new(root)',
                 }
@@ -363,10 +330,6 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
 
         document.getElementById('search-trigger-btn')?.addEventListener('click', () => {
           window.dispatchEvent(new CustomEvent('site:open-search'));
-        });
-
-        document.getElementById('bird-summon-btn')?.addEventListener('click', () => {
-          window.dispatchEvent(new CustomEvent('grove:summon-bird'));
         });
       })();
     </script>

@@ -31,7 +31,7 @@ export default defineConfig({
         },
       },
       styleOverrides: {
-        borderRadius: '10px',
+        borderRadius: '6px',
         borderWidth: '1px',
         borderColor: 'var(--border)',
         codeFontFamily:

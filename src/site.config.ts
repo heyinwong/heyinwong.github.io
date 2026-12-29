@@ -2,9 +2,9 @@ export const SITE = {
   name: 'Xixian Huang',
   shortName: 'Xixian',
   handle: 'heyinwong',
-  title: 'Xixian Huang — Writing, Systems & Field Notes',
+  title: 'Xixian Huang',
   description:
-    'Applied AI engineer in Sydney writing about agentic evaluation, software systems, films, birding, and everyday moments.',
+    'Applied AI engineer in Sydney. Technical notes, film reviews, and photos.',
   url: 'https://heyinwong.github.io',
   location: 'Sydney, Australia',
   links: {
