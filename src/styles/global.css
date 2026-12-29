@@ -175,7 +175,7 @@ html[lang='zh-Hans'] .article-prose {
   position: relative;
   z-index: 1;
   display: block;
-  padding: 0.72rem 0;
+  padding: 0.88rem 0;
   text-decoration: none;
   transition: opacity 200ms ease;
 }

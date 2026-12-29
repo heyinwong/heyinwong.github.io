@@ -5,7 +5,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import LivingGroveCanvas from '@/components/LivingGroveCanvas.astro';
 import PhotoArt from '@/components/PhotoArt.astro';
 import { CATEGORIES } from '@/site.config';
-import { UI, type Locale } from '@/i18n/ui';
+import { UI, formatShortReadingTime, type Locale } from '@/i18n/ui';
 import {
   getPublishedPosts,
   getPublishedPhotos,
@@ -23,15 +23,18 @@ const { locale } = Astro.props;
 const t = UI[locale];
 const alternateUrl = locale === 'zh' ? '/' : '/zh/';
 const photosBase = locale === 'zh' ? '/zh/photos/' : '/photos/';
+const aboutHref = locale === 'zh' ? '/zh/about/' : '/about/';
 
 const rawPosts = await getPublishedPosts(locale);
 const postsWithMeta = await Promise.all(
   rawPosts.map(async (post) => {
-    await render(post);
+    const { remarkPluginFrontmatter } = await render(post);
+    const minutes = (remarkPluginFrontmatter?.readingMinutes as number) || 3;
     return {
       post,
       slug: getPostSlug(post.id),
       year: post.data.published.getFullYear(),
+      readingShort: formatShortReadingTime(minutes, locale),
     };
   })
 );
@@ -53,45 +56,47 @@ const photos = [
 ---
 
 <BaseLayout locale={locale} alternateUrl={alternateUrl}>
+  <!-- Compact Blog Masthead: Bocchi Avatar + Blog Name + 1-line Tagline -->
   <section id="hero-sky-zone" class="relative overflow-hidden">
-    <LivingGroveCanvas />
+    <LivingGroveCanvas compact />
 
-    <div class="relative z-10 mx-auto max-w-[720px] px-5 pb-12 pt-14 sm:px-6 sm:pt-20">
-      <div class="max-w-[54ch]">
-        <div
-          class="hero-reveal mb-4 inline-flex items-center gap-2 text-[12.5px] text-[var(--muted)]"
-          style="animation-delay: 20ms;"
+    <div class="relative z-10 mx-auto max-w-[720px] px-5 pb-8 pt-12 sm:px-6 sm:pt-14">
+      <div class="hero-reveal flex items-center gap-4">
+        <a
+          href={aboutHref}
+          aria-label={locale === 'zh' ? '关于' : 'About'}
+          class="group relative shrink-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-subtle)] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.05]"
         >
-          <span class="sydney-dot" aria-hidden="true"></span>
-          <span>{locale === 'zh' ? '悉尼' : 'Sydney'}</span>
-          <span class="text-[var(--faint)]">·</span>
-          <span id="sydney-clock" class="tabular-nums text-[var(--faint)]">--:--</span>
+          <img
+            src="/avatar.webp"
+            alt="Heyin avatar"
+            width="60"
+            height="60"
+            class="block h-[56px] w-[56px] object-cover sm:h-[60px] sm:w-[60px]"
+          />
+        </a>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="m-0 text-[22px] font-semibold leading-[1.2] tracking-[-0.024em] text-[var(--fg)] sm:text-[24px]">
+              {t.blogName}
+            </h1>
+            <span class="inline-flex items-center gap-1.5 text-[12px] text-[var(--faint)]">
+              <span class="sydney-dot" aria-hidden="true"></span>
+              <span>{locale === 'zh' ? '悉尼' : 'Sydney'}</span>
+              <span id="sydney-clock" class="tabular-nums">--:--</span>
+            </span>
+          </div>
+
+          <p class="mt-1 text-[14.5px] leading-[1.6] text-[var(--muted)]">
+            {t.home.tagline}
+          </p>
         </div>
-
-        <h1
-          class="hero-reveal text-[26px] font-semibold leading-[1.22] tracking-[-0.025em] text-[var(--fg)] sm:text-[30px]"
-          style="animation-delay: 80ms;"
-        >
-          {t.home.headline}
-        </h1>
-
-        <p
-          class="hero-reveal mt-4 text-[15.5px] leading-[1.82] text-[var(--body)]"
-          style="animation-delay: 150ms;"
-        >
-          {t.home.intro1}
-        </p>
-        <p
-          class="hero-reveal mt-3 text-[15px] leading-[1.8] text-[var(--muted)]"
-          style="animation-delay: 220ms;"
-        >
-          {t.home.intro2}
-        </p>
       </div>
     </div>
   </section>
 
-  <!-- Writing -->
+  <!-- Posts Stream -->
   <section class="mx-auto max-w-[720px] px-5 pt-2 sm:px-6">
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
       <h2 class="m-0 text-[13px] font-medium text-[var(--muted)]">
@@ -102,7 +107,7 @@ const photos = [
         id="home-filter-bar"
         class="underline-tabs"
         role="tablist"
-        aria-label={locale === 'zh' ? '按分类筛选文章' : 'Filter writing by category'}
+        aria-label={locale === 'zh' ? '按分类筛选文章' : 'Filter posts by category'}
       >
         <div id="home-filter-indicator" class="underline-indicator"></div>
         {CATEGORIES.map((cat, idx) => (
@@ -133,23 +138,32 @@ const photos = [
               {year}
             </div>
 
-            <div>
-              {entries.map(({ post, slug }, i) => (
+            <div class="divide-y divide-[var(--border)]/60">
+              {entries.map(({ post, slug, readingShort }, i) => (
                 <a
                   href={getPostUrl(slug, locale)}
                   data-post-item
                   data-post-cat={post.data.category}
-                  style={`animation-delay: ${Math.min(260 + i * 45, 480)}ms`}
-                  class="index-row calm-enter"
+                  style={`animation-delay: ${Math.min(120 + i * 45, 360)}ms`}
+                  class="index-row calm-enter py-3.5"
                 >
                   <div class="flex items-baseline justify-between gap-4">
-                    <span class="index-row-title">{post.data.title}</span>
-                    <div class="tabular-nums flex shrink-0 items-center gap-2.5 text-[13px] text-[var(--faint)]">
-                      <span class="hidden text-[12px] sm:inline">{t.categories[post.data.category]}</span>
+                    <span class="index-row-title text-[16px] font-medium">{post.data.title}</span>
+                    <div class="tabular-nums flex shrink-0 items-center gap-2 text-[12.5px] text-[var(--faint)]">
+                      <span class="hidden sm:inline">{t.categories[post.data.category]}</span>
+                      <span class="hidden sm:inline">·</span>
                       <time datetime={post.data.published.toISOString()}>
                         {formatDate(post.data.published, true, locale)}
                       </time>
                     </div>
+                  </div>
+                  {post.data.description && (
+                    <p class="mt-1.5 mb-0 line-clamp-2 max-w-[60ch] text-[13.5px] leading-[1.65] text-[var(--muted)]">
+                      {post.data.description}
+                    </p>
+                  )}
+                  <div class="tabular-nums mt-1.5 text-[12px] text-[var(--faint)] sm:hidden">
+                    {t.categories[post.data.category]} · {readingShort}
                   </div>
                 </a>
               ))}
@@ -218,7 +232,6 @@ const photos = [
 
 <script>
   (() => {
-    // Live Sydney clock
     const clockEl = document.getElementById('sydney-clock');
     function updateSydneyClock() {
       if (!clockEl) return;
@@ -236,14 +249,12 @@ const photos = [
     updateSydneyClock();
     window.setInterval(updateSydneyClock, 30000);
 
-    // Subtle Easter egg: click open sky space in hero to invite a bird
     document.getElementById('hero-sky-zone')?.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
       if (target?.closest('a, button')) return;
       window.dispatchEvent(new CustomEvent('grove:summon-bird'));
     });
 
-    // Gliding hover highlight pill behind writing rows
     const wrap = document.getElementById('writing-list-wrap');
     const hoverPill = document.getElementById('index-hover-pill');
     const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post-item]'));
@@ -263,7 +274,6 @@ const photos = [
       });
     }
 
-    // Category filter with spring underline
     const bar = document.getElementById('home-filter-bar');
     const indicator = document.getElementById('home-filter-indicator');
     const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-year-group]'));

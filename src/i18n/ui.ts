@@ -3,9 +3,9 @@ export type Locale = 'en' | 'zh';
 export const UI = {
   en: {
     htmlLang: 'en',
-    siteTitle: 'Xixian Huang',
-    siteDescription:
-      'Applied AI engineer in Sydney. Systems write-ups, films, and bird photos.',
+    blogName: 'MiLin',
+    siteTitle: 'MiLin',
+    siteDescription: 'Trying to stay in the real world. Tech notes, films, and photos.',
     nav: {
       writing: 'Writing',
       photos: 'Photos',
@@ -14,11 +14,8 @@ export const UI = {
       switchTitle: '切换到中文',
     },
     home: {
-      headline: 'Xixian Huang',
-      intro1:
-        'I live in Sydney and work on applied AI and agent evals. Outside work I mostly watch films (over 1,000 so far), swim breaststroke, and take a camera out on weekends to look for birds.',
-      intro2: 'I put technical notes, film reviews, and photos here.',
-      writingSection: 'Writing',
+      tagline: 'Trying to stay in the real world.',
+      writingSection: 'Posts',
       momentsSection: 'Photos',
       allFrames: 'All photos →',
       emptyCategory: 'No posts here yet.',
@@ -61,8 +58,8 @@ export const UI = {
     },
     about: {
       title: 'About',
-      pageTitle: 'About — Xixian Huang',
-      description: 'Applied AI engineer in Sydney working on agent evals and automation.',
+      pageTitle: 'About — MiLin',
+      description: 'About Heyin (Xixian Huang) — applied AI engineer in Sydney.',
     },
     search: {
       placeholder: 'Search posts, photos, or actions…',
@@ -81,8 +78,9 @@ export const UI = {
   },
   zh: {
     htmlLang: 'zh-Hans',
-    siteTitle: '黄曦贤 · Xixian Huang',
-    siteDescription: '在悉尼做应用 AI 工程。折腾过的系统、看过的片子和相机里的鸟。',
+    blogName: '密林',
+    siteTitle: '密林',
+    siteDescription: '尽量回归现实世界！技术笔记、电影书评和随手拍的照片。',
     nav: {
       writing: '文章',
       photos: '照片',
@@ -91,10 +89,7 @@ export const UI = {
       switchTitle: 'Switch to English',
     },
     home: {
-      headline: '黄曦贤',
-      intro1:
-        '住在悉尼，平时做应用 AI 和 Agent 评测。闲下来尽量回归现实世界，看看电影（已经攒了一千多部），去泳池游蛙泳，偶尔背相机拍点鸟。',
-      intro2: '这里主要放折腾过的技术和系统记录，也会写点影评随笔、存几张照片。',
+      tagline: '尽量回归现实世界！',
       writingSection: '文章',
       momentsSection: '照片',
       allFrames: '全部照片 →',
@@ -138,8 +133,8 @@ export const UI = {
     },
     about: {
       title: '关于',
-      pageTitle: '关于 — 黄曦贤',
-      description: '在悉尼从事应用 AI 工程、Agent 评测框架与自动化工具开发。',
+      pageTitle: '关于 — 密林',
+      description: '关于 Heyin（黄曦贤），在悉尼做应用 AI 工程。',
     },
     search: {
       placeholder: '搜索文章、照片或操作…',

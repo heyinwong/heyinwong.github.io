@@ -38,7 +38,7 @@ const switchHref = alternatePostUrl || (locale === 'zh' ? '/' : '/zh/');
 
 <BaseLayout
   locale={locale}
-  title={`${post.data.title} — ${SITE.name}`}
+  title={`${post.data.title} — ${t.blogName}`}
   description={post.data.description}
   canonicalUrl={canonicalUrl}
   articleTitle={post.data.title}

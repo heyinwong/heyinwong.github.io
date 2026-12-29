@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PhotoArt from '@/components/PhotoArt.astro';
-import { PHOTO_TAGS, SITE } from '@/site.config';
+import { PHOTO_TAGS } from '@/site.config';
 import { UI, type Locale } from '@/i18n/ui';
 import { getPublishedPhotos, formatDate, getPhotoText } from '@/utils/posts';
 
@@ -22,7 +22,7 @@ const visibleTags = PHOTO_TAGS.filter(
 
 <BaseLayout
   locale={locale}
-  title={`${t.photos.title} — ${SITE.name}`}
+  title={`${t.photos.title} — ${t.blogName}`}
   description={t.photos.intro}
   alternateUrl={alternateUrl}
 >

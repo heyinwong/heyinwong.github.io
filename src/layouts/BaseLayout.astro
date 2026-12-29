@@ -100,7 +100,7 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
     />
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={t.blogName} />
     <meta property="og:title" content={resolvedTitle} />
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={resolvedCanonical} />
@@ -129,9 +129,9 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
           <div id="nav-default-slot" class="header-morph-slot flex min-w-0 items-center">
             <a
               href={homeHref}
-              class="whitespace-nowrap text-[14.5px] font-semibold tracking-[-0.018em] text-[var(--fg)] no-underline transition-opacity hover:opacity-70"
+              class="whitespace-nowrap text-[15px] font-semibold tracking-[-0.018em] text-[var(--fg)] no-underline transition-opacity hover:opacity-70"
             >
-              {SITE.name}
+              {t.blogName}
             </a>
           </div>
 
@@ -242,7 +242,7 @@ const ringCirc = (2 * Math.PI * 7.5).toFixed(2);
     <footer class="mt-20 border-t border-[var(--border)]">
       <div class="mx-auto flex max-w-[720px] flex-col items-start justify-between gap-3 px-5 py-7 text-[13px] text-[var(--muted)] sm:flex-row sm:items-center sm:px-6">
         <div class="tabular-nums text-[var(--faint)]">
-          © 2026 {SITE.name}
+          © 2026 {t.blogName} · {SITE.shortName}
         </div>
         <div class="flex flex-wrap items-center gap-5">
           <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--fg)] no-underline">GitHub</a>

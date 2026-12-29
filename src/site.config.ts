@@ -1,10 +1,11 @@
 export const SITE = {
+  blogName: 'MiLin',
+  blogNameZh: '密林',
   name: 'Xixian Huang',
-  shortName: 'Xixian',
+  shortName: 'Heyin',
   handle: 'heyinwong',
-  title: 'Xixian Huang',
-  description:
-    'Applied AI engineer in Sydney. Technical notes, film reviews, and photos.',
+  title: 'MiLin',
+  description: 'Trying to stay in the real world. Tech notes, films, and photos.',
   url: 'https://heyinwong.github.io',
   location: 'Sydney, Australia',
   links: {
