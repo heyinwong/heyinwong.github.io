@@ -5,14 +5,14 @@ import path from 'node:path';
 const args = process.argv.slice(2);
 if (!args.length || args.includes('--help') || args.includes('-h')) {
   console.log(
-    'Usage: pnpm new-post "Post Title" [--category Tech|Essays|Notes] [--lang en|zh] [--slug custom-slug] [--draft]'
+    'Usage: pnpm new-post "Post Title" [--category Tech|Essays|Notes] [--lang zh|en] [--slug custom-slug] [--draft]'
   );
   process.exit(0);
 }
 
 let title = '';
 let category = 'Tech';
-let lang = 'en';
+let lang = 'zh';
 let customSlug = '';
 let draft = false;
 
@@ -29,7 +29,7 @@ if (!['Tech', 'Essays', 'Notes'].includes(category)) {
   process.exit(1);
 }
 if (!['en', 'zh'].includes(lang)) {
-  console.error(`Invalid lang "${lang}". Use en or zh.`);
+  console.error(`Invalid lang "${lang}". Use zh or en.`);
   process.exit(1);
 }
 
@@ -44,7 +44,7 @@ const slug =
   `post-${Date.now()}`;
 
 const today = new Date().toISOString().slice(0, 10);
-const outDir = lang === 'zh' ? path.resolve('src/content/posts/zh') : path.resolve('src/content/posts');
+const outDir = path.resolve('src/content/posts');
 const outFile = path.join(outDir, `${slug}.md`);
 
 if (fs.existsSync(outFile)) {

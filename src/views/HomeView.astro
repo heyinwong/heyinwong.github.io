@@ -4,37 +4,25 @@ import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import LivingGroveCanvas from '@/components/LivingGroveCanvas.astro';
 import PhotoArt from '@/components/PhotoArt.astro';
-import { CATEGORIES } from '@/site.config';
-import { UI, formatShortReadingTime, type Locale } from '@/i18n/ui';
+import { CATEGORIES, SITE } from '@/site.config';
 import {
   getPublishedPosts,
   getPublishedPhotos,
   formatDate,
   getPostSlug,
   getPostUrl,
-  getPhotoText,
+  getPostLang,
 } from '@/utils/posts';
 
-interface Props {
-  locale: Locale;
-}
-
-const { locale } = Astro.props;
-const t = UI[locale];
-const alternateUrl = locale === 'zh' ? '/' : '/zh/';
-const photosBase = locale === 'zh' ? '/zh/photos/' : '/photos/';
-const aboutHref = locale === 'zh' ? '/zh/about/' : '/about/';
-
-const rawPosts = await getPublishedPosts(locale);
+const rawPosts = await getPublishedPosts();
 const postsWithMeta = await Promise.all(
   rawPosts.map(async (post) => {
-    const { remarkPluginFrontmatter } = await render(post);
-    const minutes = (remarkPluginFrontmatter?.readingMinutes as number) || 3;
+    await render(post);
     return {
       post,
       slug: getPostSlug(post.id),
+      lang: getPostLang(post),
       year: post.data.published.getFullYear(),
-      readingShort: formatShortReadingTime(minutes, locale),
     };
   })
 );
@@ -47,235 +35,212 @@ const postsByYear = postsWithMeta.reduce<Map<number, typeof postsWithMeta>>((acc
 }, new Map());
 
 const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
+
 const allPhotos = await getPublishedPhotos();
-const featuredPhotos = allPhotos.filter((p) => p.data.featured);
-const photos = [
-  ...featuredPhotos,
-  ...allPhotos.filter((p) => !p.data.featured),
-].slice(0, 3);
+const featured = allPhotos.filter((p) => p.data.featured);
+const picked = [...featured, ...allPhotos.filter((p) => !p.data.featured)].slice(0, 3);
+// Put landscape whale hero first for the asymmetric 1-large + 2-stacked spread
+const leadPhoto = picked.find((p) => p.id.includes('humpback')) || picked[0];
+const companionPhotos = picked.filter((p) => p !== leadPhoto).slice(0, 2);
 ---
 
-<BaseLayout locale={locale} alternateUrl={alternateUrl}>
-  <!-- Compact Blog Masthead: Bocchi Avatar + Blog Name + 1-line Tagline -->
-  <section id="hero-sky-zone" class="relative overflow-hidden">
+<BaseLayout>
+  <!-- Upper-right swaying eucalyptus branch & passing birds -->
+  <div id="hero-sky-zone" class="relative overflow-hidden pb-16 pt-8 lg:pt-16">
     <LivingGroveCanvas compact />
 
-    <div class="relative z-10 mx-auto max-w-[720px] px-5 pb-8 pt-12 sm:px-6 sm:pt-14">
-      <div class="hero-reveal flex items-center gap-4">
-        <a
-          href={aboutHref}
-          aria-label={locale === 'zh' ? '关于' : 'About'}
-          class="group relative shrink-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-subtle)] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.05]"
+    <!-- Mobile-only quiet tagline -->
+    <div class="relative z-10 mb-8 lg:hidden">
+      <p class="m-0 text-[14.5px] text-[var(--ink-muted)]" lang="zh-Hans">
+        {SITE.tagline}
+      </p>
+    </div>
+
+    <!-- Writing Archive -->
+    <section class="relative z-10">
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
+        <h1 class="m-0 text-[14px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+          Writing
+        </h1>
+
+        <div
+          id="home-filter-bar"
+          class="underline-tabs"
+          role="tablist"
+          aria-label="Filter posts by category"
         >
-          <img
-            src="/avatar.webp"
-            alt="Heyin avatar"
-            width="60"
-            height="60"
-            class="block h-[56px] w-[56px] object-cover sm:h-[60px] sm:w-[60px]"
-          />
-        </a>
-
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h1 class="m-0 text-[22px] font-semibold leading-[1.2] tracking-[-0.024em] text-[var(--fg)] sm:text-[24px]">
-              {t.blogName}
-            </h1>
-            <span class="inline-flex items-center gap-1.5 text-[12px] text-[var(--faint)]">
-              <span class="sydney-dot" aria-hidden="true"></span>
-              <span>{locale === 'zh' ? '悉尼' : 'Sydney'}</span>
-              <span id="sydney-clock" class="tabular-nums">--:--</span>
-            </span>
-          </div>
-
-          <p class="mt-1 text-[14.5px] leading-[1.6] text-[var(--muted)]">
-            {t.home.tagline}
-          </p>
+          <div id="home-filter-indicator" class="underline-indicator"></div>
+          {CATEGORIES.map((cat, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-cat={cat}
+              class:list={[
+                'whitespace-nowrap cursor-pointer bg-transparent pb-1 text-[13px] transition-colors',
+                idx === 0
+                  ? 'font-medium text-[var(--ink)]'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
+              ]}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Posts Stream -->
-  <section class="mx-auto max-w-[720px] px-5 pt-2 sm:px-6">
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
-      <h2 class="m-0 text-[13px] font-medium text-[var(--muted)]">
-        {t.home.writingSection}
-      </h2>
-
-      <div
-        id="home-filter-bar"
-        class="underline-tabs"
-        role="tablist"
-        aria-label={locale === 'zh' ? '按分类筛选文章' : 'Filter posts by category'}
-      >
-        <div id="home-filter-indicator" class="underline-indicator"></div>
-        {CATEGORIES.map((cat, idx) => (
-          <button
-            type="button"
-            role="tab"
-            aria-selected={idx === 0 ? 'true' : 'false'}
-            data-cat={cat}
-            class:list={[
-              'cursor-pointer bg-transparent pb-1 text-[13px] transition-colors',
-              idx === 0 ? 'font-medium text-[var(--fg)]' : 'text-[var(--muted)] hover:text-[var(--fg)]',
-            ]}
-          >
-            {t.categories[cat]}
-          </button>
-        ))}
-      </div>
-    </div>
-
-    <div id="writing-list-wrap" class="index-list-wrap space-y-8">
-      <div id="index-hover-pill" class="index-hover-pill" aria-hidden="true"></div>
-
-      {years.map((year) => {
-        const entries = postsByYear.get(year) || [];
-        return (
-          <div data-year-group>
-            <div class="tabular-nums mb-1.5 text-[12.5px] font-medium text-[var(--faint)]">
-              {year}
-            </div>
-
-            <div class="divide-y divide-[var(--border)]/60">
-              {entries.map(({ post, slug, readingShort }, i) => (
-                <a
-                  href={getPostUrl(slug, locale)}
-                  data-post-item
-                  data-post-cat={post.data.category}
-                  style={`animation-delay: ${Math.min(120 + i * 45, 360)}ms`}
-                  class="index-row calm-enter py-3.5"
-                >
-                  <div class="flex items-baseline justify-between gap-4">
-                    <span class="index-row-title text-[16px] font-medium">{post.data.title}</span>
-                    <div class="tabular-nums flex shrink-0 items-center gap-2 text-[12.5px] text-[var(--faint)]">
-                      <span class="hidden sm:inline">{t.categories[post.data.category]}</span>
-                      <span class="hidden sm:inline">·</span>
-                      <time datetime={post.data.published.toISOString()}>
-                        {formatDate(post.data.published, true, locale)}
-                      </time>
-                    </div>
-                  </div>
-                  {post.data.description && (
-                    <p class="mt-1.5 mb-0 line-clamp-2 max-w-[60ch] text-[13.5px] leading-[1.65] text-[var(--muted)]">
-                      {post.data.description}
-                    </p>
-                  )}
-                  <div class="tabular-nums mt-1.5 text-[12px] text-[var(--faint)] sm:hidden">
-                    {t.categories[post.data.category]} · {readingShort}
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        );
-      })}
-    </div>
-
-    <div id="empty-filter-msg" class="hidden py-10 text-center text-[14px] text-[var(--muted)]">
-      {t.home.emptyCategory}
-    </div>
-  </section>
-
-  <!-- Photos -->
-  {photos.length > 0 && (
-    <section class="reveal-on-scroll mx-auto mt-16 max-w-[720px] px-5 sm:px-6">
-      <div class="mb-5 flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
-        <h2 class="m-0 text-[13px] font-medium text-[var(--muted)]">
-          {t.home.momentsSection}
-        </h2>
-
-        <a
-          href={photosBase}
-          class="text-[13px] text-[var(--muted)] no-underline transition-colors hover:text-[var(--accent)]"
-        >
-          {t.home.allFrames}
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
-        {photos.map((photo) => {
-          const text = getPhotoText(photo, locale);
+      <div class="space-y-9">
+        {years.map((year) => {
+          const entries = postsByYear.get(year) || [];
           return (
-            <a
-              href={`${photosBase}#${photo.id.replace(/\.md$/, '')}`}
-              class="photo-card group no-underline"
-            >
-              <div class="photo-frame aspect-[4/3]">
-                {photo.data.image ? (
-                  <Image
-                    src={photo.data.image}
-                    alt={text.title}
-                    class="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                    width={640}
-                  />
-                ) : (
-                  <PhotoArt theme={photo.data.plateTheme || 'wren'} />
-                )}
+            <div data-year-group>
+              <div class="tabular-nums mb-2.5 text-[12.5px] font-medium text-[var(--ink-faint)]">
+                {year}
               </div>
-              <div class="mt-2.5 flex items-baseline justify-between gap-2">
-                <span class="truncate text-[13.5px] font-medium text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
-                  {text.title}
-                </span>
-                <span class="tabular-nums shrink-0 text-[12px] text-[var(--faint)]">
-                  {formatDate(photo.data.date, true, locale)}
-                </span>
+
+              <div class="archive-list">
+                {entries.map(({ post, slug, lang }, i) => (
+                  <a
+                    href={getPostUrl(slug)}
+                    data-post-item
+                    data-post-cat={post.data.category}
+                    style={`animation-delay: ${Math.min(i * 40, 200)}ms`}
+                    class="archive-row calm-enter group grid-cols-1 gap-y-1 sm:grid-cols-[64px_minmax(0,1fr)] sm:gap-x-5"
+                  >
+                    <time
+                      datetime={post.data.published.toISOString()}
+                      class="tabular-nums text-[13px] text-[var(--ink-faint)] sm:pt-[3px]"
+                    >
+                      {formatDate(post.data.published, true)}
+                    </time>
+
+                    <div class="min-w-0">
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span
+                          class="archive-row-title"
+                          lang={lang === 'zh' ? 'zh-Hans' : 'en'}
+                        >
+                          {post.data.title}
+                        </span>
+                        <span class="shrink-0 text-[12px] text-[var(--ink-faint)]">
+                          {post.data.category}
+                        </span>
+                      </div>
+
+                      {post.data.description && (
+                        <p
+                          class="mt-1.5 mb-0 line-clamp-2 max-w-[58ch] text-[13.5px] leading-[1.68] text-[var(--ink-muted)]"
+                          lang={lang === 'zh' ? 'zh-Hans' : 'en'}
+                        >
+                          {post.data.description}
+                        </p>
+                      )}
+                    </div>
+                  </a>
+                ))}
               </div>
-            </a>
+            </div>
           );
         })}
       </div>
+
+      <div id="empty-filter-msg" class="hidden py-12 text-center text-[14px] text-[var(--ink-muted)]">
+        No posts under this category yet.
+      </div>
     </section>
-  )}
+
+    <!-- Asymmetric Selected Photographs Spread (1 Large + 2 Stacked) -->
+    {leadPhoto && (
+      <section class="reveal-on-scroll relative z-10 mt-16">
+        <div class="mb-5 flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
+          <h2 class="m-0 text-[14px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+            Photos
+          </h2>
+
+          <a
+            href="/photos/"
+            class="whitespace-nowrap text-[13px] text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--accent)]"
+          >
+            All photos
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-stretch">
+          <!-- Featured Wide Lead Frame -->
+          <a
+            href={`/photos/#${leadPhoto.id.replace(/\.md$/, '')}`}
+            class="photo-card group flex flex-col no-underline sm:col-span-7"
+          >
+            <div class="photo-frame relative aspect-[3/2] sm:aspect-auto sm:flex-1">
+              {leadPhoto.data.image ? (
+                <Image
+                  src={leadPhoto.data.image}
+                  alt={leadPhoto.data.title}
+                  class="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] sm:absolute sm:inset-0"
+                  width={960}
+                />
+              ) : (
+                <PhotoArt theme={leadPhoto.data.plateTheme || 'harbour'} />
+              )}
+            </div>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span class="truncate text-[13.5px] font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+                {leadPhoto.data.title}
+              </span>
+              <span class="tabular-nums shrink-0 text-[12px] text-[var(--ink-faint)]">
+                {formatDate(leadPhoto.data.date, false)}
+              </span>
+            </div>
+          </a>
+
+          <!-- Two Stacked Companion Frames -->
+          <div class="flex flex-col gap-4 sm:col-span-5">
+            {companionPhotos.map((photo) => (
+              <a
+                href={`/photos/#${photo.id.replace(/\.md$/, '')}`}
+                class="photo-card group flex flex-col no-underline"
+              >
+                <div class="photo-frame relative aspect-[16/10] w-full">
+                  {photo.data.image ? (
+                    <Image
+                      src={photo.data.image}
+                      alt={photo.data.title}
+                      class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                      width={640}
+                    />
+                  ) : (
+                    <PhotoArt theme={photo.data.plateTheme || 'wren'} />
+                  )}
+                </div>
+                <div class="mt-2 flex items-baseline justify-between gap-2">
+                  <span class="truncate text-[13.5px] font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+                    {photo.data.title}
+                  </span>
+                  <span class="tabular-nums shrink-0 text-[12px] text-[var(--ink-faint)]">
+                    {formatDate(photo.data.date, true)}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
 </BaseLayout>
 
 <script>
   (() => {
-    const clockEl = document.getElementById('sydney-clock');
-    function updateSydneyClock() {
-      if (!clockEl) return;
-      try {
-        clockEl.textContent = new Intl.DateTimeFormat('en-AU', {
-          timeZone: 'Australia/Sydney',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-        }).format(new Date());
-      } catch {
-        clockEl.textContent = '';
-      }
-    }
-    updateSydneyClock();
-    window.setInterval(updateSydneyClock, 30000);
-
+    // Clicking open sky space invites a passing bird
     document.getElementById('hero-sky-zone')?.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
       if (target?.closest('a, button')) return;
       window.dispatchEvent(new CustomEvent('grove:summon-bird'));
     });
 
-    const wrap = document.getElementById('writing-list-wrap');
-    const hoverPill = document.getElementById('index-hover-pill');
-    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post-item]'));
-
-    if (wrap && hoverPill && window.matchMedia('(hover: hover)').matches) {
-      items.forEach((row) => {
-        row.addEventListener('mouseenter', () => {
-          const wrapRect = wrap.getBoundingClientRect();
-          const rowRect = row.getBoundingClientRect();
-          hoverPill.style.transform = `translateY(${rowRect.top - wrapRect.top}px)`;
-          hoverPill.style.height = `${rowRect.height}px`;
-          hoverPill.style.opacity = '1';
-        });
-      });
-      wrap.addEventListener('mouseleave', () => {
-        hoverPill.style.opacity = '0';
-      });
-    }
-
     const bar = document.getElementById('home-filter-bar');
     const indicator = document.getElementById('home-filter-indicator');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post-item]'));
     const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-year-group]'));
     const emptyMsg = document.getElementById('empty-filter-msg');
 
@@ -283,10 +248,10 @@ const photos = [
     const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('button[data-cat]'));
     let activeCat = 'All';
 
+    // Pure GPU transform (translateX + scaleX) — zero layout property animation
     function moveLine(target: HTMLButtonElement, animate = true) {
       if (!animate) indicator!.style.transition = 'none';
-      indicator!.style.width = `${target.offsetWidth}px`;
-      indicator!.style.transform = `translateX(${target.offsetLeft}px)`;
+      indicator!.style.transform = `translateX(${target.offsetLeft}px) scaleX(${target.offsetWidth})`;
       if (!animate) {
         void indicator!.offsetWidth;
         indicator!.style.transition = '';
@@ -295,7 +260,6 @@ const photos = [
 
     function applyFilter(cat: string) {
       activeCat = cat;
-      if (hoverPill) hoverPill.style.opacity = '0';
       let totalVisible = 0;
 
       items.forEach((el, idx) => {
@@ -305,7 +269,7 @@ const photos = [
           totalVisible++;
           el.classList.remove('calm-enter');
           void el.offsetWidth;
-          el.style.animationDelay = `${Math.min(idx * 35, 160)}ms`;
+          el.style.animationDelay = `${Math.min(idx * 30, 140)}ms`;
           el.classList.add('calm-enter');
         }
       });
@@ -326,8 +290,8 @@ const photos = [
           const on = b === btn;
           b.setAttribute('aria-selected', on ? 'true' : 'false');
           b.classList.toggle('font-medium', on);
-          b.classList.toggle('text-[var(--fg)]', on);
-          b.classList.toggle('text-[var(--muted)]', !on);
+          b.classList.toggle('text-[var(--ink)]', on);
+          b.classList.toggle('text-[var(--ink-muted)]', !on);
         });
         moveLine(btn, true);
         applyFilter(cat);

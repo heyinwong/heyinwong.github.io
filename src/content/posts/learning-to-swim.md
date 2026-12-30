@@ -1,34 +1,34 @@
 ---
-title: "Learning to Swim"
-description: "From childhood asthma and being scared of water to swimming 1,500m in Australia and doing 1km breaststroke under 30 minutes."
+title: "关于游泳"
+description: "从小时候哮喘怕水，到在澳洲重新下水、蛙泳游到 1500 米，以及后来一公里游进 30 分钟的记录。"
 published: 2025-08-07
 updated: 2025-10-05
 category: "Essays"
-lang: "en"
+lang: "zh"
 tags: ["swimming", "life", "australia"]
 draft: false
 ---
 
-## How it started
+## 关于学游泳的开始
 
-Growing up, I was always sickly with a bad stomach. My rhinitis and asthma didn't go away until I moved overseas. I used to need an asthma inhaler twice a day and honestly worried I'd be stuck like that forever. My parents didn't really know what to do and tried a lot of things that didn't help. One thing they got right was making me learn to swim.
+我记得自己从小就是体弱多病、肠胃不太好的那种小孩。小时候的鼻炎和哮喘一直拖到出国前都没怎么好，以前还得每天两次吸哮喘喷雾，那会儿真的很担心自己一辈子都要这样。可能也是因为这个，我爸妈当时没什么经验，不知道该怎么调理，走过不少弯路。但有一件事他们做得很对，就是让我去学游泳。
 
-I was terrified of water as a kid (probably because a coach scared me during some kindergarten pool show, when I couldn't figure anything out). I hated the lessons and hated practising. Somehow, with my parents half-forcing me, I learned basic breaststroke in class. During the summers before middle school, my dad drove me around to every cheap pool he could find, from local pools in Jianggao to a water tank at a relative's factory. I never got fast, though I remember being able to swim 1,000 metres back then (speed not guaranteed, haha).
+我小时候其实特别怕水（疑似是幼儿园泳池表演时被教练吓到了，那会儿啥也学不懂），对学游泳和学会之后的练习自然一百个抗拒。但在爸妈的半强迫下，还是在游泳班里学会了最基础的蛙泳。后来上初中前的暑假，我爸带着我到处找便宜泳池，从江高本地的泳池到亲戚厂房里的水池，能游的地方几乎都被我们试了个遍。虽然没练成什么童子功，但那时候已经能一口气游 1000 米了（当然速度就没法保证了）。
 
-## Moving overseas
+## 出国后
 
-Once I moved abroad away from my parents, the UK was way too cold, so I stopped swimming. During A-levels my school took us to a nearby pool once in a while, nowhere near enough to count as real exercise. Across six years in the UK I can probably count my swims on one hand. I thought I'd never swim again.
+出国之后远离了父母管教，英国又那么冷，自然就基本没游过。读 A-Level 时偶尔学校会带去附近泳池，但频率和运动量都太低，算不上正经锻炼。在英国待了六年，下水的次数屈指可数，我一度以为这辈子大概都不会再游泳了。
 
-Then I came to Australia. The weather is way sunnier than I expected, the uni pool looked clean and new, and I finally started taking exercise seriously again. Even then it took me a whole year to actually walk into the pool (don't ask, social anxiety).
+直到来到澳洲。这里的阳光比我想象中灿烂太多，学校的泳池看着也特别干净明亮，再加上慢慢意识到运动的重要性，游泳的念头又冒了出来。不过我还是磨蹭了一整年，才终于鼓起勇气走进泳池（别问，问就是社恐）。
 
-I assumed I'd forgotten how to swim, but I hadn't. As soon as I got in the water, breathing, kicking, pulling, and gliding all came back. On that first session I did 800 metres in about 40 to 50 minutes, stopping every 50 or 100 metres to rest. Now I can swim 1,500 metres (I could keep going, just don't see the point) in under 55 minutes. Compared to the freestyle swimmers in the next lanes I'm definitely slow, and sometimes I feel like they're judging me, though I don't care anymore. Getting to 1,500 metres is good enough for me, and if I get faster later that's a nice surprise.
+我本来以为自己早就忘了怎么游，结果一下水，抬头换气、蹬腿、划手、漂水，居然样样都在肌肉记忆里。第一次游了大概四五十分钟，一共 800 米，每游 50 或 100 米就得停下来歇口气。现在已经能稳稳游完 1500 米（其实还能继续，但觉得没必要），耗时大概在 55 分钟以内，不快不慢。和泳池里游自由泳的人比，速度肯定算慢的，偶尔也能感觉到旁边的目光，但我已经不太在意了。能完成 1500 米本身就是让我满意的结果，至于速度，以后哪天变快了就当是额外惊喜。
 
-## Looking ahead
+## 关于以后
 
-If I have access to a pool, I'll probably keep swimming. I'm actually really grateful my parents made me learn. I've never had any athletic talent and never got hooked on any sport, yet somehow I don't mind swimming and think I can stick with it.
+只要条件允许，我估计会一直游下去。现在回头看，还挺感谢当年爸妈硬推着我去学游泳的。我这人一直没什么运动天赋，做啥运动都不算擅长，也很难真正迷上一项运动；但莫名其妙地，我不抗拒游泳，而且觉得自己能一直坚持下去。
 
-## Update · October 2025
+## 2025 年 10 月补记
 
-Swam 1 km breaststroke in under 30 minutes today. To be exact, that 30 minutes included checking my phone, walking to the pool, warming up, swimming 1 km, and walking back to my phone, so the actual swim was probably around 28 minutes.
+今天蛙泳 1 公里竟然游进 30 分钟了。准确地说，是从放下手机走到池边、热身、游完 1000 米，再走回拿手机总共花了 30 分钟，纯游泳时间大概只有 28 分钟左右。
 
-I was happy enough that I bought a fitness band right after so I can start tracking my swim times.
+开心到顺手买了个运动手环，打算之后认真记录每次游泳的配速和时间。

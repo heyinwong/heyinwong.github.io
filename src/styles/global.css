@@ -2,62 +2,56 @@
 @plugin "@tailwindcss/typography";
 
 /* ==========================================================================
-   Clean Ceramic Paper & Pacific Slate-Blue Accent
-   Crisp gallery neutrality paired with subtle atmospheric depth and fluid
-   spring physics — zero AI parchment clichés, zero dry monotony.
+   MiLin (密林) — Design System Tokens (grounded in DESIGN.md)
+   Cool matte monograph paper (#F8F8F7) + deep charcoal ink (#18191B)
+   + MiLin Pine accent (#1E5B4C / #6BB8A2).
    ========================================================================== */
 
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #fcfcfd;
-  --bg-elevated: #ffffff;
-  --bg-subtle: #f3f5f8;
-  --bg-hover: rgba(27, 101, 150, 0.055);
-  --glass: rgba(252, 252, 253, 0.82);
-  --fg: #131518;
-  --body: #32373e;
-  --muted: #646c77;
-  --faint: #929aa6;
-  --border: #e6e9ef;
-  --border-strong: #cdd3dc;
-  --accent: #1b6596;
-  --accent-hover: #144e75;
-  --accent-soft: rgba(27, 101, 150, 0.08);
-  --accent-border: rgba(27, 101, 150, 0.28);
-  --warm: #b45d22;
-  --warm-soft: rgba(180, 93, 34, 0.09);
-  --code-bg: #f7f8fa;
-  --code-topbar: #eef1f5;
-  --hero-glow: radial-gradient(72% 88% at 88% 0%, rgba(27, 101, 150, 0.065) 0%, rgba(27, 101, 150, 0.018) 48%, transparent 78%);
-  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
-  --card-shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.1), 0 3px 10px rgba(15, 23, 42, 0.05);
+  --bg: #f8f8f7;
+  --surface: #ffffff;
+  --surface-subtle: #efefed;
+  --glass: rgba(248, 248, 247, 0.88);
+  --ink: #18191b;
+  --ink-body: #2e3136;
+  --ink-muted: #636870;
+  --ink-faint: #8e949e;
+  --border: #e4e5e2;
+  --border-strong: #cccec9;
+  --accent: #1e5b4c;
+  --accent-hover: #154539;
+  --accent-soft: rgba(30, 91, 76, 0.08);
+  --accent-border: rgba(30, 91, 76, 0.28);
+  --warm: #9a5b13;
+  --code-bg: #ffffff;
+  --code-topbar: #f2f3f0;
+  --frame-shadow: 0 1px 2px rgba(24, 25, 27, 0.05);
+  --frame-shadow-hover: 0 10px 26px rgba(24, 25, 27, 0.09);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0e1013;
-  --bg-elevated: #15181d;
-  --bg-subtle: #1b1f26;
-  --bg-hover: rgba(110, 182, 232, 0.085);
-  --glass: rgba(14, 16, 19, 0.82);
-  --fg: #eef1f5;
-  --body: #b8c0cc;
-  --muted: #848e9c;
-  --faint: #5b6472;
-  --border: #232830;
-  --border-strong: #363e4a;
-  --accent: #6eb6e8;
-  --accent-hover: #93cbf2;
-  --accent-soft: rgba(110, 182, 232, 0.12);
-  --accent-border: rgba(110, 182, 232, 0.3);
-  --warm: #e0995c;
-  --warm-soft: rgba(224, 153, 92, 0.12);
-  --code-bg: #14171c;
-  --code-topbar: #1b1f26;
-  --hero-glow: radial-gradient(72% 88% at 88% 0%, rgba(110, 182, 232, 0.08) 0%, rgba(110, 182, 232, 0.02) 48%, transparent 78%);
-  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --card-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.5);
+  --bg: #121413;
+  --surface: #181b19;
+  --surface-subtle: #202422;
+  --glass: rgba(18, 20, 19, 0.88);
+  --ink: #ecedeb;
+  --ink-body: #bfc4c0;
+  --ink-muted: #868d88;
+  --ink-faint: #5e6560;
+  --border: #262b28;
+  --border-strong: #3a423d;
+  --accent: #6bb8a2;
+  --accent-hover: #8ccdb9;
+  --accent-soft: rgba(107, 184, 162, 0.12);
+  --accent-border: rgba(107, 184, 162, 0.32);
+  --warm: #d99a5b;
+  --code-bg: #181b19;
+  --code-topbar: #202422;
+  --frame-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --frame-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.48);
 }
 
 @view-transition {
@@ -78,9 +72,9 @@
 
 html {
   background-color: var(--bg);
-  color: var(--fg);
+  color: var(--ink);
   font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC',
-    'Hiragino Sans GB', 'Helvetica Neue', sans-serif;
+    'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
@@ -91,18 +85,10 @@ html {
 
 body {
   background-color: var(--bg);
-  background-image: var(--hero-glow);
-  background-repeat: no-repeat;
-  background-size: 100% 560px;
-  color: var(--fg);
+  color: var(--ink);
   min-height: 100dvh;
   margin: 0;
   overflow-x: clip;
-}
-
-html[lang='zh-Hans'] .article-prose {
-  line-height: 1.9;
-  letter-spacing: 0.01em;
 }
 
 .font-mono-code {
@@ -116,165 +102,116 @@ html[lang='zh-Hans'] .article-prose {
 
 ::selection {
   background: var(--accent-soft);
-  color: var(--fg);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* ==========================================================================
-   Seamless-to-Frosted Header
+   Editorial Archive Index (Left-Gutter Date Column + Quiet Sibling Dim)
    ========================================================================== */
-
-#site-header {
-  border-bottom: 1px solid transparent;
-  background-color: transparent;
-  transition:
-    background-color 260ms ease,
-    border-color 260ms ease,
-    backdrop-filter 260ms ease;
-}
-
-#site-header.is-scrolled {
-  border-bottom-color: var(--border);
-  background-color: var(--glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-/* ==========================================================================
-   Fluid Gliding-Highlight Writing Index (Linear / Rauno tactile feel)
-   ========================================================================== */
-
-.index-list-wrap {
-  position: relative;
-}
-
-.index-hover-pill {
-  position: absolute;
-  left: -12px;
-  right: -12px;
-  top: 0;
-  height: 44px;
-  border-radius: 8px;
-  background: var(--bg-hover);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 0;
-  transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 180ms ease;
-  will-change: transform, height, opacity;
-}
 
 @media (hover: hover) {
-  .index-list-wrap:hover .index-row:not(:hover) {
-    opacity: 0.56;
+  .archive-list:hover .archive-row:not(:hover) {
+    opacity: 0.48;
   }
 }
 
-.index-row {
-  position: relative;
-  z-index: 1;
-  display: block;
-  padding: 0.88rem 0;
+.archive-row {
+  display: grid;
   text-decoration: none;
-  transition: opacity 200ms ease;
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  transition: opacity 180ms ease;
 }
 
-.index-row.hidden,
+.archive-row:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.archive-row.hidden,
 .photo-card.hidden {
   display: none !important;
 }
 
-.index-row-title {
-  font-size: 0.99rem;
+.archive-row-title {
+  display: inline-block;
+  color: var(--ink);
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: -0.012em;
-  color: var(--fg);
   transition:
-    color 180ms ease,
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  display: inline-block;
+    color 160ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.index-row:hover .index-row-title {
+.archive-row:hover .archive-row-title {
   color: var(--accent);
   transform: translateX(3px);
 }
 
 /* ==========================================================================
-   Spring Underline Tabs
+   GPU-Composited Filter Underline (transform only)
    ========================================================================== */
 
 .underline-tabs {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 1.05rem;
+  gap: 1rem;
 }
 
 .underline-indicator {
   position: absolute;
-  bottom: -2px;
+  bottom: -1px;
   left: 0;
+  width: 1px;
   height: 1.75px;
-  border-radius: 99px;
+  transform-origin: left center;
   background: var(--accent);
-  transition:
-    transform 360ms cubic-bezier(0.32, 1.24, 0.45, 1),
-    width 360ms cubic-bezier(0.32, 1.24, 0.45, 1);
+  transition: transform 320ms cubic-bezier(0.22, 1.12, 0.36, 1);
   pointer-events: none;
+  will-change: transform;
 }
 
 /* ==========================================================================
-   Tactile Gallery Frames with Specular Sheen
+   Clean Photograph Frames (GPU transform + opacity only)
    ========================================================================== */
 
 .photo-card {
-  display: block;
   transition:
-    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 200ms ease;
   will-change: transform;
 }
 
 .photo-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
 .photo-frame {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  box-shadow: var(--card-shadow);
+  background: var(--surface);
+  box-shadow: var(--frame-shadow);
   transition:
-    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease;
-}
-
-.photo-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    280px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.22),
-    transparent 65%
-  );
-  transition: opacity 280ms ease;
+    box-shadow 280ms ease,
+    border-color 200ms ease;
 }
 
 .photo-card:hover .photo-frame {
-  box-shadow: var(--card-shadow-hover);
+  box-shadow: var(--frame-shadow-hover);
   border-color: var(--border-strong);
-}
-
-.photo-card:hover .photo-frame::after {
-  opacity: 1;
 }
 
 .spec-plate {
@@ -290,37 +227,20 @@ html[lang='zh-Hans'] .article-prose {
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--ink-faint);
   margin-bottom: 0.15rem;
 }
 
 .spec-plate dd {
   margin: 0;
   font-size: 0.82rem;
-  color: var(--fg);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
-   Blur-to-Sharp Entrance, Scroll Reveal & Live Presence Dot
+   GPU-Only Entrance & Lightbox Transitions (transform + opacity)
    ========================================================================== */
-
-@keyframes heroReveal {
-  from {
-    opacity: 0;
-    filter: blur(5px);
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
-}
-
-.hero-reveal {
-  animation: heroReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
 
 @keyframes calmEnter {
   from {
@@ -334,29 +254,26 @@ html[lang='zh-Hans'] .article-prose {
 }
 
 .calm-enter {
-  animation: calmEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: calmEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(14px);
-  filter: blur(3px);
+  transform: translateY(12px);
   transition:
-    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 540ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 540ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
 }
 
-@keyframes spotlightSpring {
+@keyframes modalSpring {
   from {
     opacity: 0;
-    transform: translateY(-10px) scale(0.975);
+    transform: translateY(-6px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -364,14 +281,14 @@ html[lang='zh-Hans'] .article-prose {
   }
 }
 
-.spotlight-panel {
-  animation: spotlightSpring 240ms cubic-bezier(0.22, 1.14, 0.36, 1) both;
+.modal-panel {
+  animation: modalSpring 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes lbMediaFade {
+@keyframes mediaCrossfade {
   from {
     opacity: 0;
-    transform: scale(0.985);
+    transform: scale(0.99);
   }
   to {
     opacity: 1;
@@ -379,104 +296,81 @@ html[lang='zh-Hans'] .article-prose {
   }
 }
 
-.lb-media-anim {
-  animation: lbMediaFade 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.header-morph-slot {
-  transition:
-    opacity 240ms ease,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes gentlePulse {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.18);
-  }
-}
-
-.sydney-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: var(--accent);
-  animation: gentlePulse 3.4s ease-in-out infinite;
+.media-crossfade {
+  animation: mediaCrossfade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-reveal,
   .calm-enter,
-  .spotlight-panel,
-  .lb-media-anim,
-  .sydney-dot {
+  .modal-panel,
+  .media-crossfade {
     animation: none !important;
   }
   .reveal-on-scroll {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
     transition: none !important;
   }
   .photo-card,
   .photo-frame,
   .underline-indicator,
-  .index-hover-pill,
-  .index-row-title {
+  .archive-row-title {
     transition: none !important;
   }
 }
 
 /* ==========================================================================
-   Long-Form Reading Typography
+   Long-Form Reading Typography (Chinese & English)
    ========================================================================== */
 
 .article-prose {
-  color: var(--body);
-  font-size: 1rem;
+  color: var(--ink-body);
+  font-size: 0.99rem;
   line-height: 1.82;
-  max-width: 64ch;
+  max-width: 66ch;
+}
+
+.article-prose[lang='zh-Hans'] {
+  font-size: 1rem;
+  line-height: 1.92;
+  letter-spacing: 0.012em;
 }
 
 .article-prose h2,
 .article-prose h3,
 .article-prose h4 {
-  color: var(--fg);
+  color: var(--ink);
   font-weight: 600;
   letter-spacing: -0.02em;
-  scroll-margin-top: 5.25rem;
+  scroll-margin-top: 4.5rem;
 }
 
 .article-prose h2 {
-  font-size: 1.34rem;
-  line-height: 1.32;
+  font-size: 1.32rem;
+  line-height: 1.34;
   margin-top: 2.5rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.72rem;
 }
 
 .article-prose h3 {
-  font-size: 1.12rem;
-  line-height: 1.38;
+  font-size: 1.1rem;
+  line-height: 1.4;
   margin-top: 1.9rem;
   margin-bottom: 0.55rem;
 }
 
 .article-prose p {
   margin-top: 0;
-  margin-bottom: 1.28rem;
+  margin-bottom: 1.3rem;
 }
 
 .article-prose a {
-  color: var(--fg);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--accent-border);
   text-underline-offset: 0.24em;
   text-decoration-thickness: 1.5px;
-  transition: color 160ms ease, text-decoration-color 160ms ease;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
 .article-prose a:hover {
@@ -485,7 +379,7 @@ html[lang='zh-Hans'] .article-prose {
 }
 
 .article-prose strong {
-  color: var(--fg);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -496,7 +390,7 @@ html[lang='zh-Hans'] .article-prose {
 }
 
 .article-prose li {
-  margin-bottom: 0.42rem;
+  margin-bottom: 0.44rem;
 }
 
 .article-prose li::marker {
@@ -506,8 +400,8 @@ html[lang='zh-Hans'] .article-prose {
 .article-prose :not(pre) > code {
   font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.84em;
-  background: var(--bg-subtle);
-  color: var(--fg);
+  background: var(--surface-subtle);
+  color: var(--ink);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 0.1em 0.36em;
@@ -521,8 +415,8 @@ html[lang='zh-Hans'] .article-prose {
 .article-prose blockquote {
   border-left: 2px solid var(--accent-border);
   padding: 0.15rem 0 0.15rem 1.1rem;
-  margin: 1.6rem 0;
-  color: var(--muted);
+  margin: 1.65rem 0;
+  color: var(--ink-muted);
   font-size: 0.97rem;
 }
 
@@ -537,9 +431,9 @@ html[lang='zh-Hans'] .article-prose {
 }
 
 .article-prose img {
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--frame-shadow);
   margin: 1.75rem 0;
   width: 100%;
   height: auto;
@@ -555,7 +449,7 @@ html[lang='zh-Hans'] .article-prose {
 .article-prose th {
   text-align: left;
   font-weight: 600;
-  color: var(--fg);
+  color: var(--ink);
   border-bottom: 1.5px solid var(--border-strong);
   padding: 0.55rem 0.75rem;
 }
@@ -567,7 +461,7 @@ html[lang='zh-Hans'] .article-prose {
 
 .article-prose .heading-anchor {
   margin-left: 0.4rem;
-  color: var(--faint);
+  color: var(--ink-faint);
   text-decoration: none;
   opacity: 0;
   font-weight: 400;
@@ -582,16 +476,15 @@ html[lang='zh-Hans'] .article-prose {
   color: var(--accent);
 }
 
-/* Callouts */
 .article-prose aside.callout {
-  margin: 1.6rem 0;
+  margin: 1.65rem 0;
   padding: 0.9rem 1.1rem;
   border-radius: 6px;
   border: 1px solid var(--border);
   border-left: 2.5px solid var(--accent);
-  background: var(--bg-subtle);
-  font-size: 0.92rem;
-  line-height: 1.7;
+  background: var(--surface);
+  font-size: 0.93rem;
+  line-height: 1.75;
 }
 
 .article-prose aside.callout p:last-child {
@@ -602,12 +495,11 @@ html[lang='zh-Hans'] .article-prose {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
   font-weight: 600;
   margin-bottom: 0.35rem;
-  color: var(--fg);
+  color: var(--ink);
 }
 
 .article-prose .callout-dot {
@@ -632,10 +524,10 @@ html[lang='zh-Hans'] .article-prose {
 
 /* Mermaid Figures */
 .mermaid-figure {
-  margin: 1.8rem 0;
+  margin: 1.85rem 0;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg-elevated);
+  border-radius: 6px;
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -647,7 +539,7 @@ html[lang='zh-Hans'] .article-prose {
   border-bottom: 1px solid var(--border);
   background: var(--code-topbar);
   font-size: 0.75rem;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .mermaid-label {
@@ -656,7 +548,7 @@ html[lang='zh-Hans'] .article-prose {
 
 .mermaid-zoom-btn {
   font-size: 0.72rem;
-  color: var(--muted);
+  color: var(--ink-muted);
   background: transparent;
   border: 1px solid var(--border-strong);
   border-radius: 4px;
@@ -685,6 +577,6 @@ html[lang='zh-Hans'] .article-prose {
 
 .mermaid-loading {
   font-size: 0.8rem;
-  color: var(--faint);
+  color: var(--ink-faint);
   padding: 1.4rem 0;
 }

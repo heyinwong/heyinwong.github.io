@@ -1,13 +1,14 @@
 export const SITE = {
   blogName: 'MiLin',
   blogNameZh: '密林',
-  name: 'Xixian Huang',
-  shortName: 'Heyin',
+  tagline: '尽量回归现实世界！',
+  author: 'Heyin',
+  fullName: 'Xixian Huang',
   handle: 'heyinwong',
   title: 'MiLin',
-  description: 'Trying to stay in the real world. Tech notes, films, and photos.',
+  description: 'Personal notes on systems, applied AI, films, and bird photography from Sydney.',
   url: 'https://heyinwong.github.io',
-  location: 'Sydney, Australia',
+  location: 'Sydney',
   links: {
     github: 'https://github.com/heyinwong',
     linkedin: 'https://www.linkedin.com/in/xixianhuang/',

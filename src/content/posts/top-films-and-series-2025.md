@@ -1,41 +1,41 @@
 ---
-title: "My Top Films and Series of 2025"
-description: "Watched a little over eighty films in 2025. The five that stayed with me: The Lovers, True Detective S1, Happyend, Love Exposure, and Blow-Up."
+title: "25 年观影 Top 电影与剧集"
+description: "忙碌的一年里看了八十多部片子，留下来印象最深的五部：《梁祝》《真探》第一季、《昨日青春》《爱的曝光》和《放大》。"
 published: 2025-12-30
 category: "Essays"
-lang: "en"
+lang: "zh"
 tags: ["film", "reviews", "2025"]
 draft: false
 ---
 
-2025 was busy. I did four internships and had a lot of changes in my personal circle, so I had less time for movies than usual. I only watched a little over eighty films all year.
+25 年是个忙碌的一年，做了四份实习，人际关系也有很多变动，相对的看电影的机会和时间就少了。这一年算下来只看了八十多部电影。
 
-My top five:
+留下来排在前五的名单是：
 
-- *The Lovers* (1994, dir. Tsui Hark)
-- *True Detective* Season 1
-- *Happyend* (2024)
-- *Love Exposure* (10/10, probably in my all-time top ten)
-- *Blow-Up* (1966)
+- 《梁祝》（1994）
+- 《真探》第一季（True Detective Season 1）
+- 《昨日青春》（Happyend）
+- 《爱的曝光》（满分作品，很有可能是我人生 Top 10）
+- 《放大》（Blow-Up）
 
-## The Lovers (1994)
+## 梁祝
 
-Tsui Hark shot *The Lovers* right after *Green Snake*, and like *Green Snake*, he takes an old Chinese folk tale and updates it. The first act is really fun. It fits how 90s Hong Kong movies used to rewrite traditional female characters so they felt more layered and interesting, and Zhu Yingtai comes across much sharper here. In the second act, even though I already knew the ending, watching it actually play out still made me sad. Tsui Hark turns what starts as a romance into class conflict and social pressure, which is why it stuck with me.
+《梁祝》是徐克拍完《青蛇》后紧挨着的古装电影，和《青蛇》一样，复刻并改良了中国传统民间故事。它的第一幕拍得很欢乐，也符合我印象里徐克和那会儿香港电影对传统故事中女性定位的改编，整体把祝英台的形象调整得更立体、更有趣。到了第二幕，虽然我早已知道这个故事的结局，但当那些情节真正演出来的时候，还是看得很难受。徐克厉害的地方在于把故事的基调从单纯的男女爱情，往上抬到了社会矛盾和阶级压迫，整部片子给我的印象非常深。
 
-## True Detective (Season 1)
+## 真探（第一季）
 
-I'd heard about this show for years and finally took a whole day to watch Season 1 straight through. At first I only half got the appeal. The storytelling and camera work felt pretty old-school, and I've seen the two-detectives setup too many times. Matthew McConaughey's Rust is the whole draw: strange monologues, stubborn sense of justice, zero care for fitting in (no wonder he's in every sigma male edit, way off-topic).
+早有耳闻这部剧的大名，那天特意挑了一整天把第一季一口气看完。老实说一开始我是有点 get 到、又没完全 get 到它的魅力，因为叙事、摄影和镜头语言其实都挺老派，警探二人组的配置也见过太多次了。马修·麦康纳演的 Rust 是绝对的核心和整部剧的灵魂，整天念叨神神秘秘的台词，又带着一种不顾世俗的正义感，把角色撑得非常立体，不愧是 sigma 男混剪的常客（严重跑题了）。
 
-The further it went, the more hooked I got. Every time you peel back one layer of darkness there's something worse underneath. The ending felt a bit rushed, and it's a shame only the first season is this good.
+这部剧越看到后面越过瘾，有一种拨开一层黑暗、发现下面还有更深黑暗的感觉。唯一遗憾的是结局稍微有点仓促，后劲很大，可惜后面几季都没能续上第一季的水准。
 
-## Happyend
+## 昨日青春
 
-The opening music grabbed me immediately. The movie brings up a lot of issues without digging very deep into any of them, and piles all of them onto the main character. Watching him felt very close to a stretch when I was down and feeling stress physically. On actual script quality I don't think it deserves all the high scores because a lot of the narrative beats are pretty shallow. Even so, that last scene with the score hit hard, and it still pops back into my head sometimes.
+开头的配乐一下子就抓住了我，确实很有坂本龙一那一脉的感觉（导演空音央就是他的儿子）。片子其实抛出了很多议题，每个都不算深挖，但全都实打实压在主角身上，带来一连串说不清的烦躁。看的时候我总觉得主角的状态，和我以前情绪低落、甚至有点躯体化那阵子特别像。单论水准，我觉得它的叙事设计其实偏浅，够不上特别高的评价；但最后一幕配上音乐实在太戳人，到现在偶尔还会突然想起那个画面。
 
-## Love Exposure
+## 爱的曝光
 
-The second this ended I knew it was going in my all-time top ten. It uses the weirdest, most unhinged filmmaking choices possible, and somehow the execution and point of it still match every standard of a great classic movie.
+这部片子我在看完的瞬间就确定，它进了我的人生 Top 10。它用的是最离经叛道、天马行空的奇怪手法，但拍出来的成色、内容和立意，又完全符合最传统意义上对「好电影」的标准。伟大无需多言。
 
-## Blow-Up
+## 放大
 
-I was confused at the start, still confused halfway through, and still confused when the credits rolled. I don't think I missed the plot, though. It gave me a similar feeling to *Alice in Wonderland* or *Eyes Wide Shut*, where the same thing looks completely different depending on the angle and time you see it from.
+看这部电影的时候，开头有点雨里雾里，看到一半有点云里雾里，看完了还是有点云里雾里。但这倒不是我没看懂，而是它给我的整体感受很像《爱丽丝梦游仙境》或者《大开眼界》，同一件事放在不同的视角和时间里，会呈现出完全不一样的样貌。

@@ -1,14 +1,13 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { SITE } from '@/site.config';
-import { UI } from '@/i18n/ui';
 import { getPublishedPosts, getPostSlug } from '@/utils/posts';
 
 export async function GET(context: APIContext) {
-  const posts = await getPublishedPosts('en');
+  const posts = await getPublishedPosts();
   return rss({
-    title: UI.en.siteTitle,
-    description: UI.en.siteDescription,
+    title: SITE.blogName,
+    description: SITE.description,
     site: context.site ?? SITE.url,
     items: posts.map((post) => ({
       title: post.data.title,

@@ -1,21 +1,21 @@
 ---
-title: "Reading Norwegian Wood"
-description: "Finished Haruki Murakami's Norwegian Wood after staying up late, thinking about Love Letter, The Tatami Galaxy, and Lee Chang-dong's Burning."
+title: "读《挪威的森林》"
+description: "熬夜看完村上春树的《挪威的森林》，顺着人物关系想到岩井俊二的《情书》、《四叠半》里的明石，以及李沧东的《燃烧》。"
 published: 2026-01-19
 category: "Essays"
-lang: "en"
+lang: "zh"
 tags: ["books", "murakami", "reading"]
 draft: false
 ---
 
-I stayed up until two last night and couldn't get anything done today, so I finished *Norwegian Wood*. The ending hit harder than I expected. When I started reading I wondered why the preface cared so much about whether it counts as a love story. By the end I got it: the romance is really a way to talk about how young people deal with emptiness and death.
+昨晚熬夜到两点，今天起来后感觉什么都做不好，索性默默把《挪威的森林》看完了。小说的结尾后劲还是很大的。刚开始读的时候我还很好奇，为什么序言要专门纠结这算不算恋爱小说；看完也就懂了，它其实是在借男女之间那点事，写年轻人面对虚无和死亡时的迷茫。
 
-It kept reminding me of Shunji Iwai's *Love Letter*. The cast setup is pretty similar: one female lead who can't get over a dead first love, another full of life, and a slightly weird male lead (haha). Watanabe and Naoko are much darker, though. I think Watanabe is right that Naoko doesn't actually love him; she projects her feelings for Kizuki onto him. Watanabe himself is complicated. Since he's telling the story, he thinks too little when it matters and too much at other times. Listening to his memories, I don't fully trust him, and I still can't tell if he really loved Naoko. Outside of how he treats Midori, he isn't a very honest person. Even the letters he writes to Naoko don't feel sincere to me.
+读着读着我想到了岩井俊二的电影《情书》，人物结构其实很像：有一个对逝去挚爱念念不忘的女主 A，有一个充满生命力的女主 B，还有一个奇奇怪怪的男主。但本质上，渡边和直子要阴暗得多。我觉得渡边说得对，直子确实并不爱他，她只是把对木月的感情投射到了渡边身上。渡边这个人本身也很复杂，作为全书的主视角，他总是在一些关键的地方想得太少，又在另一些时候想得太多。作为他回忆的听众，我其实并不能完全相信他，也说不好他究竟是不是真的爱直子。除了面对绿子的时候，他终究不算一个彻底诚实的人。爱过直子吧，但又没法完全接住她，连写给直子的信我都感受不到多少真挚。
 
-A lot of the relationships in the book are tied together the same way. Naoko, Watanabe, and Kizuki, then Naoko, Reiko, and Watanabe: both form after people lose someone they cared about. Midori really does have the kind of energy that makes you like her too. By the later chapters and the ending, putting myself in Watanabe's shoes, I caught myself hoping Midori would save him, and I don't know whether that's a good thing or not. She reminded me of Akashi in *The Tatami Galaxy*: independent, opinionated, and brave enough to take the first step.
+书里的很多关系都是环环相扣的：直子、渡边、木月，以及直子、玲子、渡边，本质上都是在失去自己看重的东西之后形成的关系。至于绿子，她身上确实有那种让人很难不喜欢的生命力；读到中后期和结尾，代入主角的我也跟着产生了一种「需要绿子来救赎」的感觉，说不清这是好是坏。这一点让我想起《四叠半神话大系》里的明石，坚强、独立、有主见，也懂得主动和勇敢。
 
-I really hoped Watanabe would let go of the past and stay with Midori. Looking at that half-open phone call at the end next to the opening chapter where he's travelling alone for work, I have no idea if they actually ended up together. Maybe they dated for a while and split up, or maybe the phone call happens after the older narrator gets off the plane and remembers everything. Either way, he made it back into normal life.
+我真心希望渡边能释怀过去，好好和绿子走下去。但想到结尾那通半开放式的电话，再回头看开头只有「我」一个人在出差，我也说不准他们最后到底有没有修成正果。或许两人后来真的在一起过、最后又各散东西；或许那通电话是「现在」的渡边下飞机后，在回忆的余温里重新打给绿子的。但不管怎样，他总算走了出来、回到了现实生活里，这点还是值得庆幸的。
 
-Besides the ending, the part that stayed with me most was Watanabe and Midori watching the fire together. It reminded me of Lee Chang-dong's *Burning*, just more romantic and personal. Second was Watanabe's time at Ami Hostel, which felt dreamy and unreal, half-true like the rest of his memory.
+整本书除结尾外给我印象最深的片段，是渡边和绿子一起看火灾的那场戏。那一幕让我想到李沧东的《燃烧》，只是书里这一段更浪漫，也更回到个人情绪本身。其次就是渡边在阿美寮里的日子，写得很梦幻、不真实，就像渡边的回忆一样似真似假。
 
-I read through this way too fast. I should slow down next time, and I'll probably reread it someday.
+这一次读得还是有点囫囵吞枣，以后看书还是慢一点比较好。有机会会再重温一遍。

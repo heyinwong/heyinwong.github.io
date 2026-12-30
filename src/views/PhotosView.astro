@@ -2,17 +2,8 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PhotoArt from '@/components/PhotoArt.astro';
-import { PHOTO_TAGS } from '@/site.config';
-import { UI, type Locale } from '@/i18n/ui';
-import { getPublishedPhotos, formatDate, getPhotoText } from '@/utils/posts';
-
-interface Props {
-  locale: Locale;
-}
-
-const { locale } = Astro.props;
-const t = UI[locale];
-const alternateUrl = locale === 'zh' ? '/photos/' : '/zh/photos/';
+import { PHOTO_TAGS, SITE } from '@/site.config';
+import { getPublishedPhotos, formatDate } from '@/utils/posts';
 
 const photos = await getPublishedPhotos();
 const visibleTags = PHOTO_TAGS.filter(
@@ -21,27 +12,25 @@ const visibleTags = PHOTO_TAGS.filter(
 ---
 
 <BaseLayout
-  locale={locale}
-  title={`${t.photos.title} — ${t.blogName}`}
-  description={t.photos.intro}
-  alternateUrl={alternateUrl}
+  title={`Photos — ${SITE.blogName}`}
+  description="Birding and coastal photography from Sydney and New South Wales on a Fujifilm X-T3."
 >
-  <section class="mx-auto max-w-[720px] px-5 pb-7 pt-14 sm:px-6 sm:pt-18">
-    <h1 class="hero-reveal text-[26px] font-semibold leading-[1.22] tracking-[-0.025em] text-[var(--fg)] sm:text-[28px]">
-      {t.photos.title}
-    </h1>
-    <p class="hero-reveal mt-2.5 text-[15px] leading-[1.7] text-[var(--muted)]" style="animation-delay: 70ms;">
-      {t.photos.intro}
-    </p>
-  </section>
+  <div class="pb-16 pt-8 lg:pt-12">
+    <header class="mb-8">
+      <h1 class="m-0 text-[26px] font-semibold leading-[1.2] tracking-[-0.024em] text-[var(--ink)] sm:text-[28px]">
+        Photos
+      </h1>
+      <p class="mt-2 text-[14.5px] text-[var(--ink-muted)]">
+        Fujifilm X-T3 · Sydney and New South Wales.
+      </p>
+    </header>
 
-  <section class="mx-auto max-w-[720px] px-5 pb-14 sm:px-6">
-    <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
       <div
         id="photo-filter-bar"
         class="underline-tabs"
         role="tablist"
-        aria-label={locale === 'zh' ? '按标签筛选照片' : 'Filter photos by tag'}
+        aria-label="Filter photos by tag"
       >
         <div id="photo-filter-indicator" class="underline-indicator"></div>
         {visibleTags.map((tag, idx) => (
@@ -51,58 +40,53 @@ const visibleTags = PHOTO_TAGS.filter(
             aria-selected={idx === 0 ? 'true' : 'false'}
             data-ptag={tag}
             class:list={[
-              'cursor-pointer bg-transparent pb-1 text-[13px] transition-colors',
-              idx === 0 ? 'font-medium text-[var(--fg)]' : 'text-[var(--muted)] hover:text-[var(--fg)]',
+              'whitespace-nowrap cursor-pointer bg-transparent pb-1 text-[13px] transition-colors',
+              idx === 0
+                ? 'font-medium text-[var(--ink)]'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
             ]}
           >
-            {t.photoTags[tag]}
+            {tag}
           </button>
         ))}
       </div>
 
-      <span
-        id="photo-count"
-        data-singular={t.photos.frameSingular}
-        data-plural={t.photos.framePlural}
-        class="tabular-nums text-[12.5px] text-[var(--faint)]"
-      >
-        {photos.length} {photos.length === 1 ? t.photos.frameSingular : t.photos.framePlural}
+      <span id="photo-count" class="tabular-nums text-[12.5px] text-[var(--ink-faint)]">
+        {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
       </span>
     </div>
 
     <div id="photo-grid" class="grid grid-cols-1 items-start gap-x-6 gap-y-9 sm:grid-cols-2">
       {photos.map((photo, idx) => {
         const slug = photo.id.replace(/\.md$/, '');
-        const text = getPhotoText(photo, locale);
+        const aspectClass =
+          photo.data.aspect === 'portrait'
+            ? 'aspect-[4/5]'
+            : photo.data.aspect === 'square'
+              ? 'aspect-square'
+              : photo.data.aspect === 'wide'
+                ? 'aspect-[16/9]'
+                : 'aspect-[3/2]';
+
         return (
           <figure
             id={slug}
             data-photo-card
             data-photo-tag={photo.data.tag}
-            data-photo-tag-label={t.photoTags[photo.data.tag]}
-            data-photo-title={text.title}
-            data-photo-caption={text.caption}
-            data-photo-location={text.location}
-            data-photo-date={formatDate(photo.data.date, false, locale)}
+            data-photo-title={photo.data.title}
+            data-photo-caption={photo.data.caption}
+            data-photo-location={photo.data.location}
+            data-photo-date={formatDate(photo.data.date, false)}
             data-photo-camera={photo.data.camera || ''}
             class="photo-card reveal-on-scroll group m-0 cursor-zoom-in"
-            style={`transition-delay: ${Math.min((idx % 2) * 70, 140)}ms;`}
+            style={`transition-delay: ${Math.min((idx % 2) * 60, 120)}ms;`}
           >
-            <div
-              class:list={[
-                'photo-media photo-frame',
-                photo.data.aspect === 'portrait'
-                  ? 'aspect-[4/5]'
-                  : photo.data.aspect === 'square'
-                    ? 'aspect-square'
-                    : 'aspect-[4/3]',
-              ]}
-            >
+            <div class:list={['photo-media photo-frame', aspectClass]}>
               {photo.data.image ? (
                 <Image
                   src={photo.data.image}
-                  alt={text.title}
-                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                  alt={photo.data.title}
+                  class="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   width={1400}
                 />
               ) : (
@@ -112,24 +96,26 @@ const visibleTags = PHOTO_TAGS.filter(
 
             <figcaption class="mt-2.5">
               <div class="flex items-baseline justify-between gap-2">
-                <div class="text-[14.5px] font-medium text-[var(--fg)]">
-                  {text.title}
+                <div class="text-[14.5px] font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+                  {photo.data.title}
                 </div>
-                <span class="tabular-nums shrink-0 text-[12px] text-[var(--faint)]">
-                  {formatDate(photo.data.date, false, locale)}
+                <span class="tabular-nums shrink-0 text-[12px] text-[var(--ink-faint)]">
+                  {formatDate(photo.data.date, false)}
                 </span>
               </div>
-              {text.caption && (
-                <p class="mt-1 text-[13.5px] leading-[1.6] text-[var(--body)]">
-                  {text.caption}
+              {photo.data.caption && (
+                <p class="mt-1 text-[13.5px] leading-[1.6] text-[var(--ink-body)]">
+                  {photo.data.caption}
                 </p>
               )}
-              <div class="tabular-nums mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] text-[var(--muted)]">
-                <span>{text.location}</span>
+              <div class="mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] text-[var(--ink-muted)]">
+                <span>{photo.data.location}</span>
                 {photo.data.camera && (
                   <>
-                    <span class="text-[var(--faint)]">·</span>
-                    <span class="text-[var(--faint)]">{photo.data.camera}</span>
+                    <span class="text-[var(--ink-faint)]">·</span>
+                    <span class="font-mono-code text-[11px] text-[var(--ink-faint)]">
+                      {photo.data.camera}
+                    </span>
                   </>
                 )}
               </div>
@@ -139,39 +125,35 @@ const visibleTags = PHOTO_TAGS.filter(
       })}
     </div>
 
-    <div id="photo-empty" class="hidden py-14 text-center text-[14px] text-[var(--muted)]">
-      {t.photos.emptyTag}
+    <div id="photo-empty" class="hidden py-14 text-center text-[14px] text-[var(--ink-muted)]">
+      No photos under this tag yet.
     </div>
-  </section>
+  </div>
 
-  <!-- Lightbox -->
+  <!-- Exhibition Lightbox -->
   <div
     id="photo-lightbox"
-    data-k-location={t.photos.spec.location}
-    data-k-date={t.photos.spec.date}
-    data-k-tag={t.photos.spec.tag}
-    data-k-camera={t.photos.spec.camera}
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8"
-    style="background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(10px);"
+    style="background: rgba(18, 20, 19, 0.82); backdrop-filter: blur(10px);"
     role="dialog"
     aria-modal="true"
     aria-label="Photo lightbox"
   >
-    <div class="spotlight-panel relative w-full max-w-3xl overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 shadow-2xl sm:p-4">
-      <div class="mb-3 flex items-center justify-between text-xs text-[var(--muted)]">
+    <div class="modal-panel relative w-full max-w-3xl overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-2xl sm:p-4">
+      <div class="mb-3 flex items-center justify-between text-xs text-[var(--ink-muted)]">
         <span id="lb-counter" class="tabular-nums text-[12px]"></span>
         <div class="flex items-center gap-1.5">
-          <button id="lb-prev" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 transition hover:border-[var(--border-strong)] hover:text-[var(--fg)] cursor-pointer" aria-label="Previous photo">←</button>
-          <button id="lb-next" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 transition hover:border-[var(--border-strong)] hover:text-[var(--fg)] cursor-pointer" aria-label="Next photo">→</button>
-          <button id="lb-close" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 text-[11px] transition hover:border-[var(--border-strong)] hover:text-[var(--fg)] cursor-pointer">ESC</button>
+          <button id="lb-prev" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 transition hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer" aria-label="Previous photo">Prev</button>
+          <button id="lb-next" type="button" class="rounded border border-[var(--border)] px-2 py-0.5 transition hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer" aria-label="Next photo">Next</button>
+          <button id="lb-close" type="button" class="font-mono-code rounded border border-[var(--border)] px-2 py-0.5 text-[11px] transition hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer">ESC</button>
         </div>
       </div>
 
-      <div id="lb-media" class="max-h-[65vh] overflow-hidden rounded bg-[var(--bg-subtle)]"></div>
+      <div id="lb-media" class="max-h-[65vh] overflow-hidden rounded bg-[var(--surface-subtle)]"></div>
 
       <div class="pt-3.5">
-        <div id="lb-title" class="text-[16px] font-semibold tracking-[-0.015em] text-[var(--fg)]"></div>
-        <p id="lb-caption" class="mt-1 hidden text-[13.5px] leading-relaxed text-[var(--body)]"></p>
+        <div id="lb-title" class="text-[16px] font-semibold tracking-[-0.015em] text-[var(--ink)]"></div>
+        <p id="lb-caption" class="mt-1 hidden text-[13.5px] leading-relaxed text-[var(--ink-body)]"></p>
         <dl id="lb-spec-plate" class="spec-plate"></dl>
       </div>
     </div>
@@ -201,8 +183,7 @@ const visibleTags = PHOTO_TAGS.filter(
 
       const moveLine = (btn: HTMLButtonElement, animate = true) => {
         if (!animate) indicator.style.transition = 'none';
-        indicator.style.width = `${btn.offsetWidth}px`;
-        indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+        indicator.style.transform = `translateX(${btn.offsetLeft}px) scaleX(${btn.offsetWidth})`;
         if (!animate) {
           void indicator.offsetWidth;
           indicator.style.transition = '';
@@ -218,8 +199,8 @@ const visibleTags = PHOTO_TAGS.filter(
             const on = b === btn;
             b.setAttribute('aria-selected', on ? 'true' : 'false');
             b.classList.toggle('font-medium', on);
-            b.classList.toggle('text-[var(--fg)]', on);
-            b.classList.toggle('text-[var(--muted)]', !on);
+            b.classList.toggle('text-[var(--ink)]', on);
+            b.classList.toggle('text-[var(--ink-muted)]', !on);
           });
           moveLine(btn, true);
 
@@ -234,13 +215,18 @@ const visibleTags = PHOTO_TAGS.filter(
           });
           emptyEl?.classList.toggle('hidden', visible > 0);
           if (countEl) {
-            const unit = visible === 1 ? countEl.dataset.singular : countEl.dataset.plural;
-            countEl.textContent = `${visible} ${unit || ''}`.trim();
+            countEl.textContent = `${visible} ${visible === 1 ? 'photo' : 'photos'}`;
           }
         });
       });
 
-      if (buttons[0]) requestAnimationFrame(() => moveLine(buttons[0], false));
+      if (buttons[0]) {
+        requestAnimationFrame(() => moveLine(buttons[0], false));
+        window.addEventListener('resize', () => {
+          const cur = buttons.find((b) => b.dataset.ptag === activeTag);
+          if (cur) moveLine(cur, false);
+        });
+      }
     }
 
     function visibleCards() {
@@ -259,12 +245,12 @@ const visibleTags = PHOTO_TAGS.filter(
       const media = card.querySelector('.photo-media');
 
       if (lbMedia && media) {
-        lbMedia.classList.remove('lb-media-anim');
+        lbMedia.classList.remove('media-crossfade');
         void lbMedia.offsetWidth;
         lbMedia.innerHTML = media.innerHTML;
         const img = lbMedia.querySelector('img');
         if (img) img.className = 'max-h-[65vh] w-full object-contain mx-auto';
-        lbMedia.classList.add('lb-media-anim');
+        lbMedia.classList.add('media-crossfade');
       }
       if (lbTitle) lbTitle.textContent = card.dataset.photoTitle || '';
       if (lbCaption) {
@@ -274,14 +260,12 @@ const visibleTags = PHOTO_TAGS.filter(
       }
       if (lbCounter) lbCounter.textContent = `${currentIdx + 1} / ${vis.length}`;
 
-      if (lbSpec && lb) {
+      if (lbSpec) {
         const specs = [
-          { k: lb.dataset.kLocation || 'Location', v: card.dataset.photoLocation || '' },
-          { k: lb.dataset.kDate || 'Date', v: card.dataset.photoDate || '' },
-          { k: lb.dataset.kTag || 'Tag', v: card.dataset.photoTagLabel || card.dataset.photoTag || '' },
-          ...(card.dataset.photoCamera
-            ? [{ k: lb.dataset.kCamera || 'Camera', v: card.dataset.photoCamera }]
-            : []),
+          { k: 'Location', v: card.dataset.photoLocation || '' },
+          { k: 'Date', v: card.dataset.photoDate || '' },
+          { k: 'Tag', v: card.dataset.photoTag || '' },
+          ...(card.dataset.photoCamera ? [{ k: 'Camera', v: card.dataset.photoCamera }] : []),
         ];
         lbSpec.innerHTML = specs
           .map((s) => `<div><dt>${escapeHtml(s.k)}</dt><dd>${escapeHtml(s.v)}</dd></div>`)

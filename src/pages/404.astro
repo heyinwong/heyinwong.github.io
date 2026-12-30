@@ -4,19 +4,19 @@ import { SITE } from '@/site.config';
 ---
 
 <BaseLayout title={`404 — ${SITE.blogName}`}>
-  <div class="mx-auto max-w-[720px] px-5 py-24 sm:px-6">
-    <div class="tabular-nums text-[13px] text-[var(--faint)]">404</div>
-    <h1 class="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[var(--fg)]">
+  <div class="py-20">
+    <div class="tabular-nums text-[13px] text-[var(--ink-faint)]">404</div>
+    <h1 class="mt-2 text-[26px] font-semibold tracking-[-0.022em] text-[var(--ink)]">
       Page not found
     </h1>
-    <p class="mt-2.5 text-[15px] text-[var(--muted)]">
-      The link may be outdated or the page has been moved.
+    <p class="mt-2.5 text-[15px] text-[var(--ink-muted)]">
+      The link may be outdated or the page has moved.
     </p>
     <a
       href="/"
-      class="mt-6 inline-block text-[14px] text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--fg)]"
+      class="mt-6 inline-block text-[14px] text-[var(--ink)] underline decoration-[var(--accent-border)] underline-offset-4 transition-colors hover:text-[var(--accent)]"
     >
-      ← Back home
+      Back to Writing
     </a>
   </div>
 </BaseLayout>

@@ -7,6 +7,6 @@ locationZh: "新南威尔士"
 tag: "Birds"
 image: "../../assets/photos/white-faced-heron.jpg"
 camera: "Fujifilm X-T3 · 137mm f/5.6"
-aspect: "landscape"
+aspect: "wide"
 featured: true
 ---

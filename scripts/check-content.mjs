@@ -4,19 +4,13 @@ import path from 'node:path';
 
 const postsRoot = path.resolve('src/content/posts');
 
-function collectMarkdown(dir) {
-  const results = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) results.push(...collectMarkdown(full));
-    else if (entry.name.endsWith('.md')) results.push(full);
-  }
-  return results;
-}
+const files = fs
+  .readdirSync(postsRoot, { withFileTypes: true })
+  .filter((e) => e.isFile() && e.name.endsWith('.md'))
+  .map((e) => path.join(postsRoot, e.name));
 
-const files = collectMarkdown(postsRoot);
 let errors = 0;
-const seenByLang = { en: new Set(), zh: new Set() };
+const seenTitles = new Set();
 
 for (const full of files) {
   const rel = path.relative(postsRoot, full);
@@ -31,9 +25,7 @@ for (const full of files) {
   const titleMatch = block.match(/^title:\s*["']?(.+?)["']?\s*$/m);
   const descMatch = block.match(/^description:\s*["']?(.*?)["']?\s*$/m);
   const pubMatch = block.match(/^published:\s*(\d{4}-\d{2}-\d{2})/m);
-  const langMatch = block.match(/^lang:\s*["']?(en|zh)["']?/m);
   const draftMatch = block.match(/^draft:\s*(true|false)/m);
-  const lang = langMatch?.[1] || (rel.startsWith('zh' + path.sep) ? 'zh' : 'en');
   const isDraft = draftMatch?.[1] === 'true';
 
   if (!titleMatch) {
@@ -41,11 +33,11 @@ for (const full of files) {
     errors++;
   } else {
     const t = titleMatch[1].trim();
-    if (seenByLang[lang].has(t)) {
-      console.error(`[ERROR] ${rel}: duplicate ${lang} title "${t}"`);
+    if (seenTitles.has(t)) {
+      console.error(`[ERROR] ${rel}: duplicate title "${t}"`);
       errors++;
     }
-    seenByLang[lang].add(t);
+    seenTitles.add(t);
   }
 
   if (!pubMatch) {
@@ -63,4 +55,4 @@ if (errors > 0) {
   process.exit(1);
 }
 
-console.log(`Content check passed (${files.length} posts scanned across EN & ZH).`);
+console.log(`Content check passed (${files.length} posts scanned).`);

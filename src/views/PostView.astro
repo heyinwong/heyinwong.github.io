@@ -3,252 +3,229 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE } from '@/site.config';
-import { UI, formatReadingTime, type Locale } from '@/i18n/ui';
 import {
   formatDate,
+  formatReadingTime,
+  getPostLang,
   getPostSlug,
   getPostUrl,
   type PostEntry,
 } from '@/utils/posts';
 
 interface Props {
-  locale: Locale;
   post: PostEntry;
   prevPost: PostEntry | null;
   nextPost: PostEntry | null;
-  alternatePostUrl?: string;
 }
 
-const { locale, post, prevPost, nextPost, alternatePostUrl } = Astro.props;
-const t = UI[locale];
+const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
 
 const slug = getPostSlug(post.id);
-const canonicalUrl =
-  post.data.canonicalUrl || new URL(getPostUrl(slug, locale), SITE.url).toString();
+const postLang = getPostLang(post);
+const canonicalUrl = post.data.canonicalUrl || new URL(getPostUrl(slug), SITE.url).toString();
 const minutes = (remarkPluginFrontmatter?.readingMinutes as number) || 4;
-const readingTime = formatReadingTime(minutes, locale);
+const readingTime = formatReadingTime(minutes);
 const tocHeadings = headings
   .filter((h) => h.depth >= 2 && h.depth <= 3)
   .map((h) => ({ ...h, text: h.text.replace(/#$/, '').trim() }));
-
-const homeHref = locale === 'zh' ? '/zh/' : '/';
-const switchHref = alternatePostUrl || (locale === 'zh' ? '/' : '/zh/');
 ---
 
 <BaseLayout
-  locale={locale}
-  title={`${post.data.title} — ${t.blogName}`}
+  title={`${post.data.title} — ${SITE.blogName}`}
   description={post.data.description}
   canonicalUrl={canonicalUrl}
   articleTitle={post.data.title}
   ogType="article"
   publishedTime={post.data.published}
-  alternateUrl={switchHref}
-  hasAlternate={Boolean(alternatePostUrl)}
 >
-  <div class="mx-auto max-w-[880px] px-5 pb-12 pt-10 sm:px-6 sm:pt-14">
-    <div
-      class:list={[
-        'grid grid-cols-1 gap-10',
-        tocHeadings.length > 0
-          ? 'lg:grid-cols-[minmax(0,660px)_168px] lg:justify-between'
-          : 'mx-auto max-w-[660px]',
-      ]}
-    >
-      <article class="min-w-0">
-        <div class="mb-7 flex items-center justify-between gap-4">
-          <a
-            href={homeHref}
-            class="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted)] no-underline transition-colors hover:text-[var(--fg)]"
-          >
-            <span>←</span>
-            <span>{t.article.backToIndex}</span>
-          </a>
-
-          {alternatePostUrl && (
-            <a
-              href={alternatePostUrl}
-              class="text-[13px] text-[var(--muted)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--fg)]"
-            >
-              {t.article.otherLangLabel}
-            </a>
-          )}
-        </div>
-
-        <header class="mb-9 border-b border-[var(--border)] pb-6">
-          <h1 class="text-[26px] font-semibold leading-[1.24] tracking-[-0.024em] text-[var(--fg)] sm:text-[30px]">
-            {post.data.title}
-          </h1>
-
-          <div class="tabular-nums mt-3 flex flex-wrap items-center gap-2 text-[13px] text-[var(--muted)]">
-            <time datetime={post.data.published.toISOString()}>
-              {formatDate(post.data.published, false, locale)}
-            </time>
-            <span class="text-[var(--faint)]">·</span>
-            <span>{t.categories[post.data.category]}</span>
-            <span class="text-[var(--faint)]">·</span>
-            <span>{readingTime}</span>
-            {post.data.updated && (
-              <>
-                <span class="text-[var(--faint)]">·</span>
-                <span>{t.article.updated} {formatDate(post.data.updated, false, locale)}</span>
-              </>
-            )}
-            {post.data.draft && (
-              <>
-                <span class="text-[var(--faint)]">·</span>
-                <span class="text-[var(--warm)]">{t.article.draft}</span>
-              </>
-            )}
-          </div>
-
-          {post.data.crossPostedAt && (
-            <div class="mt-4 text-[13px] text-[var(--muted)]">
-              {t.article.crossPostPrefix}{' '}
-              {post.data.crossPostedUrl ? (
-                <a
-                  href={post.data.crossPostedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-2 hover:decoration-[var(--fg)]"
-                >
-                  {post.data.crossPostedAt}
-                </a>
-              ) : (
-                <span class="text-[var(--fg)]">{post.data.crossPostedAt}</span>
-              )}
-              .
-            </div>
-          )}
-        </header>
-
-        {post.data.cover && (
-          <figure class="mb-9 m-0">
-            <div class="photo-frame">
-              <Image
-                src={post.data.cover}
-                alt={post.data.coverAlt || post.data.title}
-                class="h-auto w-full object-cover"
-                width={1200}
-              />
-            </div>
-            {post.data.coverAlt && (
-              <figcaption class="mt-2 text-[12.5px] text-[var(--muted)]">
-                {post.data.coverAlt}
-              </figcaption>
-            )}
-          </figure>
-        )}
-
-        {tocHeadings.length > 0 && (
-          <details class="mb-8 border-y border-[var(--border)] py-3 lg:hidden">
-            <summary class="cursor-pointer text-[13px] font-medium text-[var(--muted)]">
-              {t.article.contents}
-            </summary>
-            <ul class="mt-2.5 list-none space-y-1.5 pl-0 text-[13.5px]">
-              {tocHeadings.map((h) => (
-                <li class={h.depth === 3 ? 'pl-3' : ''}>
-                  <a
-                    href={`#${h.slug}`}
-                    class="text-[var(--muted)] no-underline hover:text-[var(--fg)]"
-                  >
-                    {h.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-
-        <div class="article-prose">
-          <Content />
-        </div>
-
-        {(prevPost || nextPost) && (
-          <nav
-            class="mt-12 grid grid-cols-1 gap-6 border-t border-[var(--border)] pt-7 sm:grid-cols-2"
-            aria-label="Adjacent posts"
-          >
-            {prevPost ? (
+  {tocHeadings.length > 0 && (
+    <div slot="rail-toc" class="mt-9 border-t border-[var(--border)] pt-6">
+      <div class="mb-2.5 text-[11.5px] font-medium text-[var(--ink-faint)]">
+        On this page
+      </div>
+      <div class="relative border-l border-[var(--border)] pl-3">
+        <div
+          id="toc-spring-indicator"
+          class="pointer-events-none absolute -left-[1px] top-0 h-4 w-[1.75px] rounded-full bg-[var(--accent)] transition-transform duration-300 ease-[cubic-bezier(0.22,1.15,0.36,1)]"
+          style="will-change: transform;"
+        ></div>
+        <ul class="m-0 max-h-[38vh] list-none space-y-1.5 overflow-y-auto p-0 pr-1 text-[12px] leading-[1.45]">
+          {tocHeadings.map((h, i) => (
+            <li class={h.depth === 3 ? 'pl-2.5' : ''}>
               <a
-                href={getPostUrl(getPostSlug(prevPost.id), locale)}
-                class="group no-underline"
+                href={`#${h.slug}`}
+                data-toc-link={h.slug}
+                lang={postLang === 'zh' ? 'zh-Hans' : 'en'}
+                class:list={[
+                  'block truncate no-underline transition-colors',
+                  i === 0
+                    ? 'font-medium text-[var(--ink)]'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
+                ]}
               >
-                <div class="text-[12px] text-[var(--faint)]">{t.article.prev}</div>
-                <div class="mt-1 text-[14.5px] font-medium text-[var(--fg)] transition-opacity group-hover:opacity-70">
-                  {prevPost.data.title}
-                </div>
+                {h.text}
               </a>
-            ) : (
-              <div></div>
-            )}
-
-            {nextPost && (
-              <a
-                href={getPostUrl(getPostSlug(nextPost.id), locale)}
-                class="group text-left no-underline sm:text-right"
-              >
-                <div class="text-[12px] text-[var(--faint)]">{t.article.next}</div>
-                <div class="mt-1 text-[14.5px] font-medium text-[var(--fg)] transition-opacity group-hover:opacity-70">
-                  {nextPost.data.title}
-                </div>
-              </a>
-            )}
-          </nav>
-        )}
-      </article>
-
-      {tocHeadings.length > 0 && (
-        <aside class="hidden lg:block">
-          <div class="sticky top-24">
-            <div class="mb-3 text-[12px] font-medium text-[var(--faint)]">
-              {t.article.contents}
-            </div>
-            <div class="relative border-l border-[var(--border)] pl-3.5">
-              <div
-                id="toc-spring-indicator"
-                class="pointer-events-none absolute -left-[1px] top-0 h-5 w-[1.75px] rounded-full bg-[var(--accent)] transition-transform duration-300 ease-[cubic-bezier(0.32,1.22,0.45,1)]"
-              ></div>
-              <ul class="m-0 list-none space-y-2 p-0 text-[12.5px] leading-[1.45]">
-                {tocHeadings.map((h, i) => (
-                  <li class={h.depth === 3 ? 'pl-2.5' : ''}>
-                    <a
-                      href={`#${h.slug}`}
-                      data-toc-link={h.slug}
-                      class:list={[
-                        'block no-underline transition-colors',
-                        i === 0
-                          ? 'font-medium text-[var(--fg)]'
-                          : 'text-[var(--muted)] hover:text-[var(--fg)]',
-                      ]}
-                    >
-                      {h.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </aside>
-      )}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
-  </div>
+  )}
 
-  <!-- Mermaid Lightbox Modal -->
+  <article class="pb-16 pt-8 lg:pt-12">
+    <div class="mb-7">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 text-[13px] text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink)]"
+      >
+        Back to Writing
+      </a>
+    </div>
+
+    <header class="mb-9 border-b border-[var(--border)] pb-6">
+      <h1
+        class="m-0 text-[26px] font-semibold leading-[1.28] tracking-[-0.022em] text-[var(--ink)] sm:text-[30px]"
+        lang={postLang === 'zh' ? 'zh-Hans' : 'en'}
+      >
+        {post.data.title}
+      </h1>
+
+      <div class="tabular-nums mt-3 flex flex-wrap items-center gap-2 text-[13px] text-[var(--ink-muted)]">
+        <time datetime={post.data.published.toISOString()}>
+          {formatDate(post.data.published, false)}
+        </time>
+        <span class="text-[var(--ink-faint)]">·</span>
+        <span>{post.data.category}</span>
+        <span class="text-[var(--ink-faint)]">·</span>
+        <span>{readingTime}</span>
+        {post.data.updated && (
+          <>
+            <span class="text-[var(--ink-faint)]">·</span>
+            <span>Updated {formatDate(post.data.updated, false)}</span>
+          </>
+        )}
+        {post.data.draft && (
+          <>
+            <span class="text-[var(--ink-faint)]">·</span>
+            <span class="text-[var(--warm)]">Draft</span>
+          </>
+        )}
+      </div>
+
+      {post.data.crossPostedAt && (
+        <div class="mt-3.5 text-[13px] text-[var(--ink-muted)]">
+          Also posted on{' '}
+          {post.data.crossPostedUrl ? (
+            <a
+              href={post.data.crossPostedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--ink)] underline decoration-[var(--accent-border)] underline-offset-2 hover:text-[var(--accent)]"
+            >
+              {post.data.crossPostedAt} ↗
+            </a>
+          ) : (
+            <span class="text-[var(--ink)]">{post.data.crossPostedAt}</span>
+          )}
+        </div>
+      )}
+    </header>
+
+    {post.data.cover && (
+      <figure class="mb-9 m-0">
+        <div class="photo-frame">
+          <Image
+            src={post.data.cover}
+            alt={post.data.coverAlt || post.data.title}
+            class="h-auto w-full object-cover"
+            width={1200}
+          />
+        </div>
+        {post.data.coverAlt && (
+          <figcaption class="mt-2 text-[12.5px] text-[var(--ink-muted)]">
+            {post.data.coverAlt}
+          </figcaption>
+        )}
+      </figure>
+    )}
+
+    {tocHeadings.length > 0 && (
+      <details class="mb-8 border-y border-[var(--border)] py-3 lg:hidden">
+        <summary class="cursor-pointer text-[13px] font-medium text-[var(--ink-muted)]">
+          On this page
+        </summary>
+        <ul class="mt-2.5 list-none space-y-1.5 pl-0 text-[13.5px]">
+          {tocHeadings.map((h) => (
+            <li class={h.depth === 3 ? 'pl-3' : ''}>
+              <a
+                href={`#${h.slug}`}
+                lang={postLang === 'zh' ? 'zh-Hans' : 'en'}
+                class="text-[var(--ink-muted)] no-underline hover:text-[var(--ink)]"
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+
+    <div class="article-prose" lang={postLang === 'zh' ? 'zh-Hans' : 'en'}>
+      <Content />
+    </div>
+
+    {(prevPost || nextPost) && (
+      <nav
+        class="mt-14 grid grid-cols-1 gap-6 border-t border-[var(--border)] pt-7 sm:grid-cols-2"
+        aria-label="Adjacent posts"
+      >
+        {prevPost ? (
+          <a href={getPostUrl(getPostSlug(prevPost.id))} class="group no-underline">
+            <div class="text-[12px] text-[var(--ink-faint)]">Previous</div>
+            <div
+              class="mt-1 text-[14.5px] font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]"
+              lang={getPostLang(prevPost) === 'zh' ? 'zh-Hans' : 'en'}
+            >
+              {prevPost.data.title}
+            </div>
+          </a>
+        ) : (
+          <div></div>
+        )}
+
+        {nextPost && (
+          <a
+            href={getPostUrl(getPostSlug(nextPost.id))}
+            class="group text-left no-underline sm:text-right"
+          >
+            <div class="text-[12px] text-[var(--ink-faint)]">Next</div>
+            <div
+              class="mt-1 text-[14.5px] font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]"
+              lang={getPostLang(nextPost) === 'zh' ? 'zh-Hans' : 'en'}
+            >
+              {nextPost.data.title}
+            </div>
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+
+  <!-- Mermaid Lightbox -->
   <div
     id="mermaid-lightbox"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8"
-    style="background: rgba(10, 10, 10, 0.72); backdrop-filter: blur(8px);"
+    style="background: rgba(18, 20, 19, 0.76); backdrop-filter: blur(8px);"
     role="dialog"
     aria-modal="true"
     aria-label="Expanded diagram"
   >
-    <div class="relative max-h-[90vh] w-full max-w-5xl overflow-auto rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-2xl">
+    <div class="modal-panel relative max-h-[90vh] w-full max-w-5xl overflow-auto rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl">
       <button
         id="mermaid-lightbox-close"
         type="button"
-        class="absolute right-4 top-4 rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer"
+        class="font-mono-code absolute right-4 top-4 rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
       >
         ESC
       </button>
@@ -260,53 +237,37 @@ const switchHref = alternatePostUrl || (locale === 'zh' ? '/' : '/zh/');
 <script>
   (() => {
     const progressBar = document.getElementById('reading-progress-bar');
-    const progressRing = document.getElementById('header-progress-ring');
-    const navDefault = document.getElementById('nav-default-slot');
-    const navArticle = document.getElementById('nav-article-slot');
     const tocIndicator = document.getElementById('toc-spring-indicator');
     const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
     const articleHeadings = tocLinks
       .map((a) => document.getElementById(a.dataset.tocLink || ''))
       .filter((el): el is HTMLElement => Boolean(el));
 
-    const ringCirc = 2 * Math.PI * 7.5;
-
     function updateScrollUI() {
       const y = window.scrollY;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const pct = Math.min(1, Math.max(0, y / maxScroll));
 
-      if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(1)}%`;
-      if (progressRing) {
-        progressRing.style.strokeDashoffset = (ringCirc * (1 - pct)).toFixed(2);
-      }
-
-      if (navDefault && navArticle) {
-        const morphed = y > 160;
-        navDefault.style.opacity = morphed ? '0' : '1';
-        navDefault.style.transform = morphed ? 'translateY(-6px)' : 'translateY(0)';
-        navDefault.style.pointerEvents = morphed ? 'none' : 'auto';
-        navArticle.style.opacity = morphed ? '1' : '0';
-        navArticle.style.transform = morphed ? 'translateY(0)' : 'translateY(6px)';
-        navArticle.style.pointerEvents = morphed ? 'auto' : 'none';
+      // Pure GPU scaleX transform (never animates width)
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
       }
 
       if (articleHeadings.length && tocIndicator) {
         let activeIdx = 0;
         for (let i = 0; i < articleHeadings.length; i++) {
-          if (articleHeadings[i].getBoundingClientRect().top <= 130) {
+          if (articleHeadings[i].getBoundingClientRect().top <= 120) {
             activeIdx = i;
           }
         }
         const activeLink = tocLinks[activeIdx];
         if (activeLink) {
           tocIndicator.style.transform = `translateY(${activeLink.offsetTop}px)`;
-          tocIndicator.style.height = `${Math.max(16, activeLink.offsetHeight)}px`;
           tocLinks.forEach((l, i) => {
             const on = i === activeIdx;
             l.classList.toggle('font-medium', on);
-            l.classList.toggle('text-[var(--fg)]', on);
-            l.classList.toggle('text-[var(--muted)]', !on);
+            l.classList.toggle('text-[var(--ink)]', on);
+            l.classList.toggle('text-[var(--ink-muted)]', !on);
           });
         }
       }
@@ -351,28 +312,28 @@ const switchHref = alternatePostUrl || (locale === 'zh' ? '/' : '/zh/');
           flowchart: { htmlLabels: true, curve: 'basis', padding: 14 },
           themeVariables: isDark
             ? {
-                background: '#15181d',
-                primaryColor: '#1b1f26',
-                primaryTextColor: '#eef1f5',
-                primaryBorderColor: '#6eb6e8',
-                lineColor: '#848e9c',
-                secondaryColor: '#1b232e',
-                tertiaryColor: '#14171c',
-                clusterBkg: '#111419',
-                clusterBorder: '#303845',
+                background: '#181b19',
+                primaryColor: '#202422',
+                primaryTextColor: '#ecedeb',
+                primaryBorderColor: '#6bb8a2',
+                lineColor: '#868d88',
+                secondaryColor: '#1b2320',
+                tertiaryColor: '#141715',
+                clusterBkg: '#121413',
+                clusterBorder: '#323a35',
                 fontFamily: 'Inter Variable, -apple-system, BlinkMacSystemFont, PingFang SC, sans-serif',
                 fontSize: '13.5px',
               }
             : {
                 background: '#ffffff',
-                primaryColor: '#f3f6fa',
-                primaryTextColor: '#131518',
-                primaryBorderColor: '#1b6596',
-                lineColor: '#646c77',
-                secondaryColor: '#eef4f8',
-                tertiaryColor: '#fcfcfd',
-                clusterBkg: '#f7f9fb',
-                clusterBorder: '#cdd3dc',
+                primaryColor: '#f3f6f4',
+                primaryTextColor: '#18191b',
+                primaryBorderColor: '#1e5b4c',
+                lineColor: '#636870',
+                secondaryColor: '#eef4f1',
+                tertiaryColor: '#f8f8f7',
+                clusterBkg: '#f8f8f7',
+                clusterBorder: '#cccec9',
                 fontFamily: 'Inter Variable, -apple-system, BlinkMacSystemFont, PingFang SC, sans-serif',
                 fontSize: '13.5px',
               },

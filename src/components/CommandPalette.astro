@@ -1,31 +1,20 @@
 ---
-import { UI, type Locale } from '@/i18n/ui';
-
-interface Props {
-  locale?: Locale;
-  switchHref?: string;
-}
-
-const { locale = 'en', switchHref = '/zh/' } = Astro.props;
-const t = UI[locale];
 ---
 
 <div
   id="spotlight-backdrop"
-  data-locale={locale}
-  data-switch-href={switchHref}
   class="fixed inset-0 z-50 hidden items-start justify-center px-4 pt-[12vh]"
-  style="background: rgba(15, 22, 18, 0.34); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);"
+  style="background: rgba(18, 20, 19, 0.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);"
   role="dialog"
   aria-modal="true"
   aria-label="Quick search"
 >
   <div
     id="spotlight-panel"
-    class="spotlight-panel w-full max-w-lg overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-2xl"
+    class="modal-panel w-full max-w-lg overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
   >
     <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3.5">
-      <svg class="h-4 w-4 shrink-0 text-[var(--muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="h-4 w-4 shrink-0 text-[var(--ink-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"></circle>
         <path d="m21 21-4.3-4.3"></path>
       </svg>
@@ -33,18 +22,18 @@ const t = UI[locale];
         id="spotlight-input"
         type="search"
         autocomplete="off"
-        placeholder={t.search.placeholder}
-        class="w-full bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--faint)] focus:outline-none"
+        placeholder="Search posts, photos, or actions…"
+        class="w-full bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:outline-none"
       />
-      <kbd class="font-mono-code rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--muted)]">ESC</kbd>
+      <kbd class="font-mono-code rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--ink-muted)]">ESC</kbd>
     </div>
 
     <div id="spotlight-results" class="max-h-[55vh] overflow-y-auto p-2 text-sm"></div>
 
-    <div class="flex items-center justify-between border-t border-[var(--border)] bg-[var(--bg-subtle)]/60 px-4 py-2 text-[11px] text-[var(--muted)]">
+    <div class="flex items-center justify-between border-t border-[var(--border)] bg-[var(--surface-subtle)]/70 px-4 py-2 text-[11px] text-[var(--ink-muted)]">
       <div class="flex items-center gap-3">
-        <span><kbd class="font-mono-code">↑↓</kbd> {t.search.navigate}</span>
-        <span><kbd class="font-mono-code">↵</kbd> {t.search.open}</span>
+        <span><kbd class="font-mono-code">↑↓</kbd> navigate</span>
+        <span><kbd class="font-mono-code">↵</kbd> open</span>
       </div>
       <span class="font-mono-code">⌘K</span>
     </div>
@@ -54,17 +43,12 @@ const t = UI[locale];
 <script>
   (() => {
     const backdrop = document.getElementById('spotlight-backdrop');
-    const panel = document.getElementById('spotlight-panel');
     const input = document.getElementById('spotlight-input') as HTMLInputElement | null;
     const resultsEl = document.getElementById('spotlight-results');
-    if (!backdrop || !panel || !input || !resultsEl) return;
-
-    const locale = backdrop.dataset.locale === 'zh' ? 'zh' : 'en';
-    const switchHref = backdrop.dataset.switchHref || (locale === 'zh' ? '/' : '/zh/');
+    if (!backdrop || !input || !resultsEl) return;
 
     interface SearchItem {
       type: 'post' | 'photo' | 'action';
-      lang?: 'en' | 'zh';
       title: string;
       subtitle: string;
       url?: string;
@@ -76,32 +60,19 @@ const t = UI[locale];
     let currentMatches: SearchItem[] = [];
     let selectedIndex = 0;
 
-    const STATIC_ACTIONS: SearchItem[] =
-      locale === 'zh'
-        ? [
-            { type: 'action', title: '切换语言为 English', subtitle: switchHref, url: switchHref, keywords: 'english language en 语言 英文' },
-            { type: 'action', title: '切换浅色 / 深色主题', subtitle: '外观', actionId: 'toggle-theme', keywords: 'dark light theme 暗色 浅色 主题' },
-            { type: 'action', title: '浏览照片', subtitle: '/zh/photos/', url: '/zh/photos/', keywords: 'photos birds moments 照片 观鸟 相册' },
-            { type: 'action', title: '关于', subtitle: '/zh/about/', url: '/zh/about/', keywords: 'about bio 关于 简介 heyin' },
-            { type: 'action', title: '打开中文 RSS 订阅', subtitle: '/zh/rss.xml', url: '/zh/rss.xml', keywords: 'rss feed 订阅' },
-          ]
-        : [
-            { type: 'action', title: 'Switch language to 中文', subtitle: switchHref, url: switchHref, keywords: 'chinese zh 中文 语言' },
-            { type: 'action', title: 'Toggle Light / Dark theme', subtitle: 'Appearance', actionId: 'toggle-theme', keywords: 'dark light theme appearance' },
-            { type: 'action', title: 'Browse Photos', subtitle: '/photos/', url: '/photos/', keywords: 'photos birds moments gallery' },
-            { type: 'action', title: 'About', subtitle: '/about/', url: '/about/', keywords: 'about bio profile linkedin github heyin' },
-            { type: 'action', title: 'Open RSS Feed', subtitle: '/rss.xml', url: '/rss.xml', keywords: 'rss feed subscribe xml' },
-          ];
+    const STATIC_ACTIONS: SearchItem[] = [
+      { type: 'action', title: 'Toggle Light / Dark theme', subtitle: 'Appearance', actionId: 'toggle-theme', keywords: 'dark light theme' },
+      { type: 'action', title: 'Browse Photos', subtitle: '/photos/', url: '/photos/', keywords: 'photos birds whales sydney gallery' },
+      { type: 'action', title: 'About', subtitle: '/about/', url: '/about/', keywords: 'about heyin xixian bio' },
+      { type: 'action', title: 'RSS Feed', subtitle: '/rss.xml', url: '/rss.xml', keywords: 'rss feed xml subscribe' },
+    ];
 
     async function loadIndex() {
       if (cachedItems) return cachedItems;
       try {
         const res = await fetch('/search-index.json');
         const data: SearchItem[] = await res.json();
-        // Prioritize current language items first, still allowing cross-language search
-        const primary = data.filter((i) => !i.lang || i.lang === locale);
-        const secondary = data.filter((i) => i.lang && i.lang !== locale);
-        cachedItems = [...primary, ...STATIC_ACTIONS, ...secondary];
+        cachedItems = [...data, ...STATIC_ACTIONS];
       } catch {
         cachedItems = [...STATIC_ACTIONS];
       }
@@ -118,9 +89,7 @@ const t = UI[locale];
         window.dispatchEvent(new CustomEvent('site:toggle-theme'));
         return;
       }
-      if (item.url) {
-        window.location.href = item.url;
-      }
+      if (item.url) window.location.href = item.url;
     }
 
     function renderList() {
@@ -130,44 +99,32 @@ const t = UI[locale];
         ? source.filter((item) =>
             `${item.title} ${item.subtitle} ${item.keywords || ''}`.toLowerCase().includes(q)
           )
-        : source.filter((i) => !i.lang || i.lang === locale).slice(0, 8);
+        : source.slice(0, 8);
 
       if (selectedIndex >= currentMatches.length) selectedIndex = 0;
 
       if (!currentMatches.length) {
-        const emptyText = locale === 'zh' ? '没有找到匹配的文章或指令。' : 'No matching posts or commands.';
-        resultsEl!.innerHTML = `<div class="px-3 py-8 text-center text-xs text-[var(--muted)]">${emptyText}</div>`;
+        resultsEl!.innerHTML = `<div class="px-3 py-8 text-center text-xs text-[var(--ink-muted)]">No results.</div>`;
         return;
       }
 
       resultsEl!.innerHTML = currentMatches
         .map((item, idx) => {
           const active = idx === selectedIndex;
-          const badge =
-            item.type === 'post'
-              ? item.lang === 'zh'
-                ? '中文'
-                : 'EN'
-              : item.type === 'photo'
-                ? locale === 'zh'
-                  ? '相片'
-                  : 'Photo'
-                : locale === 'zh'
-                  ? '操作'
-                  : 'Action';
+          const badge = item.type === 'post' ? 'Post' : item.type === 'photo' ? 'Photo' : 'Action';
           return `
             <button
               type="button"
               data-spot-idx="${idx}"
-              class="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition cursor-pointer ${
-                active ? 'bg-[var(--accent-soft)] text-[var(--fg)]' : 'text-[var(--body)] hover:bg-[var(--bg-subtle)]'
+              class="flex w-full items-center justify-between gap-3 rounded-[6px] px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                active ? 'bg-[var(--accent-soft)] text-[var(--ink)]' : 'text-[var(--ink-body)] hover:bg-[var(--surface-subtle)]'
               }"
             >
               <div class="min-w-0">
-                <div class="truncate font-medium text-[var(--fg)]">${escapeHtml(item.title)}</div>
-                <div class="truncate text-xs text-[var(--muted)]">${escapeHtml(item.subtitle)}</div>
+                <div class="truncate font-medium text-[var(--ink)]">${escapeHtml(item.title)}</div>
+                <div class="truncate text-xs text-[var(--ink-muted)]">${escapeHtml(item.subtitle)}</div>
               </div>
-              <span class="font-mono-code shrink-0 rounded border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 text-[10px] text-[var(--muted)]">${badge}</span>
+              <span class="shrink-0 text-[11px] text-[var(--ink-faint)]">${badge}</span>
             </button>
           `;
         })
@@ -217,7 +174,6 @@ const t = UI[locale];
         return;
       }
       if (backdrop.classList.contains('hidden')) return;
-
       if (e.key === 'Escape') {
         e.preventDefault();
         closePalette();

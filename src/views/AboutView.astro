@@ -2,126 +2,73 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import LivingGroveCanvas from '@/components/LivingGroveCanvas.astro';
 import { SITE } from '@/site.config';
-import { UI, type Locale } from '@/i18n/ui';
-
-interface Props {
-  locale: Locale;
-}
-
-const { locale } = Astro.props;
-const t = UI[locale];
-const alternateUrl = locale === 'zh' ? '/about/' : '/zh/about/';
-const photosHref = locale === 'zh' ? '/zh/photos/' : '/photos/';
-const rssHref = locale === 'zh' ? '/zh/rss.xml' : '/rss.xml';
 ---
 
 <BaseLayout
-  locale={locale}
-  title={t.about.pageTitle}
-  description={t.about.description}
-  alternateUrl={alternateUrl}
+  title={`About — ${SITE.blogName}`}
+  description="About Heyin (Xixian Huang) — applied AI engineer in Sydney."
 >
-  <section class="relative overflow-hidden">
+  <div class="relative overflow-hidden pb-16 pt-8 lg:pt-12">
     <LivingGroveCanvas compact />
 
-    <div class="relative z-10 mx-auto max-w-[720px] px-5 pb-16 pt-14 sm:px-6 sm:pt-18">
-      <div class="max-w-[58ch]">
-        <div class="hero-reveal flex items-center gap-4">
-          <img
-            src="/avatar.webp"
-            alt="Heyin avatar"
-            width="60"
-            height="60"
-            class="h-[56px] w-[56px] shrink-0 rounded-2xl border border-[var(--border)] object-cover shadow-sm sm:h-[60px] sm:w-[60px]"
-          />
-          <div>
-            <h1 class="m-0 text-[24px] font-semibold leading-[1.22] tracking-[-0.025em] text-[var(--fg)] sm:text-[26px]">
-              {locale === 'zh' ? '关于' : 'About'}
-            </h1>
-            <p class="mt-0.5 text-[13.5px] text-[var(--muted)]">
-              {locale === 'zh' ? 'Heyin · 黄曦贤' : 'Heyin · Xixian Huang'}
-            </p>
-          </div>
-        </div>
+    <div class="relative z-10 max-w-[60ch]">
+      <header class="mb-7">
+        <h1 class="m-0 text-[26px] font-semibold leading-[1.2] tracking-[-0.024em] text-[var(--ink)] sm:text-[28px]">
+          About
+        </h1>
+        <p class="mt-2 text-[14px] text-[var(--ink-muted)]">
+          Heyin · Xixian Huang (<span lang="zh-Hans">黄曦贤</span>)
+        </p>
+      </header>
 
-        {locale === 'zh' ? (
-          <div
-            class="hero-reveal mt-6 space-y-4 text-[15.5px] leading-[1.86] text-[var(--body)]"
-            style="animation-delay: 90ms;"
-          >
-            <p>
-              我是黄曦贤（Xixian，网上也用 Heyin），现在住悉尼。
-            </p>
+      <div class="space-y-4 text-[15.5px] leading-[1.82] text-[var(--ink-body)]">
+        <p>
+          I live in Sydney and keep this notebook under the name MiLin (<span lang="zh-Hans">密林</span>). Most posts here are written in Chinese because that is still the language I think fastest in.
+        </p>
 
-            <p>
-              在 CommBank 做应用 AI 工程，主要负责 AI discovery 方向的离线 Agent 评测框架和内部自动化工具。之前在 Binance 异常交易团队，和数据科学、策略、运营一起做过多 Agent 调查流程、AI 辅助策略优化和自动化报表。再早之前，给一家工程咨询公司对着 16TB 图纸库搭过多模态 RAG 检索，也在创业团队写过 Agent 安全护栏。
-            </p>
+        <p>
+          At CommBank I work on applied AI engineering and AI discovery, mostly building offline eval harnesses for web-interacting agents and internal automation tools. Before that I was in abnormal trading at Binance, partnering with data science, strategy, and ops on multi-agent investigation flows, AI-assisted strategy work, and automated risk reporting. Earlier on I built a multimodal RAG search pipeline over a 16TB engineering archive and worked on agent guardrails at a startup.
+        </p>
 
-            <p>
-              本科和本硕连读在伦敦帝国理工读的电子电气工程（MEng EEE），后来在澳洲伍伦贡大学读了计算机硕士（MSc CS）。
-            </p>
+        <p>
+          I studied Electrical &amp; Electronic Engineering at Imperial College London (MEng) and Computer Science at the University of Wollongong (MSc).
+        </p>
 
-            <p>
-              工作以外平时看电影最多（累计看过一千多部），每周游几次蛙泳，周末带富士 X-T3 出门拍拍鸟和海。业余也折腾点系统化投资和小工具。
-            </p>
-          </div>
-        ) : (
-          <div
-            class="hero-reveal mt-6 space-y-4 text-[15.5px] leading-[1.82] text-[var(--body)]"
-            style="animation-delay: 90ms;"
-          >
-            <p>
-              I'm Xixian Huang (also Heyin online), based in Sydney.
-            </p>
+        <p>
+          Outside work I watch a lot of films (over 1,000 so far), swim breaststroke a few times a week, and carry a Fujifilm X-T3 with an 18–300mm zoom out on weekends for birds and coastal walks. I also spend time on systematic investing and small side tools.
+        </p>
+      </div>
 
-            <p>
-              At CommBank I work on applied AI engineering and AI discovery, mostly building offline eval harnesses for web-interacting agents and internal automation tools. Before that I was in abnormal trading at Binance, working with data science, strategy, and ops on multi-agent investigation flows, AI-assisted strategy work, and automated risk reporting. Earlier on I built a multimodal RAG search pipeline over a 16TB engineering archive and worked on agent guardrails at a startup.
-            </p>
-
-            <p>
-              I studied Electrical &amp; Electronic Engineering at Imperial College London (MEng) and Computer Science at the University of Wollongong (MSc).
-            </p>
-
-            <p>
-              Outside work I watch a lot of films (over 1,000 so far), swim breaststroke a few times a week, and take a Fujifilm X-T3 out on weekends for birds and coastal walks. I also spend time on systematic investing and small side projects.
-            </p>
-          </div>
-        )}
-
-        <div
-          class="hero-reveal mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border)] pt-6 text-[14px]"
-          style="animation-delay: 160ms;"
+      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border)] pt-6 text-[14px]">
+        <a
+          href={SITE.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--ink)] underline decoration-[var(--accent-border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
         >
-          <a
-            href={SITE.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[var(--fg)] underline decoration-[var(--accent-border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-          >
-            GitHub ↗
-          </a>
-          <a
-            href={SITE.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[var(--fg)] underline decoration-[var(--accent-border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-          >
-            LinkedIn ↗
-          </a>
-          <a
-            href={photosHref}
-            class="text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-          >
-            {locale === 'zh' ? '照片' : 'Photos'}
-          </a>
-          <a
-            href={rssHref}
-            class="text-[var(--muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--fg)]"
-          >
-            RSS
-          </a>
-        </div>
+          GitHub ↗
+        </a>
+        <a
+          href={SITE.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--ink)] underline decoration-[var(--accent-border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+        >
+          LinkedIn ↗
+        </a>
+        <a
+          href="/photos/"
+          class="text-[var(--ink)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+        >
+          Photos
+        </a>
+        <a
+          href={SITE.links.rss}
+          class="text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--ink)]"
+        >
+          RSS
+        </a>
       </div>
     </div>
-  </section>
+  </div>
 </BaseLayout>

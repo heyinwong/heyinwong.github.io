@@ -3,10 +3,8 @@ import {
   getPublishedPosts,
   getPublishedPhotos,
   formatDate,
-  getPostLang,
   getPostSlug,
   getPostUrl,
-  getPhotoText,
 } from '@/utils/posts';
 
 export const GET: APIRoute = async () => {
@@ -14,39 +12,26 @@ export const GET: APIRoute = async () => {
 
   const items = [
     ...posts.map((post) => {
-      const lang = getPostLang(post);
       const slug = getPostSlug(post.id);
       return {
         type: 'post',
-        lang,
         title: post.data.title,
-        subtitle: `${post.data.category} · ${formatDate(post.data.published, false, lang)}`,
-        url: getPostUrl(slug, lang),
+        subtitle: `${post.data.category} · ${formatDate(post.data.published, false)}`,
+        url: getPostUrl(slug),
         keywords: [post.data.category, ...post.data.tags, post.data.description].join(' '),
       };
     }),
-    ...photos.flatMap((photo) => {
+    ...photos.map((photo) => {
       const id = photo.id.replace(/\.md$/, '');
-      const en = getPhotoText(photo, 'en');
-      const zh = getPhotoText(photo, 'zh');
-      return [
-        {
-          type: 'photo',
-          lang: 'en',
-          title: en.title,
-          subtitle: `Photo · ${en.location} · ${formatDate(photo.data.date, false, 'en')}`,
-          url: `/photos/#${id}`,
-          keywords: [photo.data.tag, en.location, en.caption].join(' '),
-        },
-        {
-          type: 'photo',
-          lang: 'zh',
-          title: zh.title,
-          subtitle: `相片 · ${zh.location} · ${formatDate(photo.data.date, false, 'zh')}`,
-          url: `/zh/photos/#${id}`,
-          keywords: [photo.data.tag, zh.location, zh.caption].join(' '),
-        },
-      ];
+      return {
+        type: 'photo',
+        title: photo.data.title,
+        subtitle: `${photo.data.location} · ${formatDate(photo.data.date, false)}`,
+        url: `/photos/#${id}`,
+        keywords: [photo.data.tag, photo.data.location, photo.data.titleZh || '', photo.data.caption]
+          .filter(Boolean)
+          .join(' '),
+      };
     }),
   ];
 

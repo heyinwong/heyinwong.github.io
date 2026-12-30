@@ -1,35 +1,21 @@
 ---
 import PostView from '@/views/PostView.astro';
-import { getPublishedPosts, getPostSlug, getPostUrl } from '@/utils/posts';
+import { getPublishedPosts, getPostSlug } from '@/utils/posts';
 
 export async function getStaticPaths() {
-  const [enPosts, zhPosts] = await Promise.all([
-    getPublishedPosts('en'),
-    getPublishedPosts('zh'),
-  ]);
-  const zhSlugs = new Set(zhPosts.map((p) => getPostSlug(p.id)));
+  const posts = await getPublishedPosts();
 
-  return enPosts.map((post, index) => {
-    const slug = getPostSlug(post.id);
-    return {
-      params: { slug },
-      props: {
-        post,
-        prevPost: enPosts[index + 1] ?? null,
-        nextPost: enPosts[index - 1] ?? null,
-        alternatePostUrl: zhSlugs.has(slug) ? getPostUrl(slug, 'zh') : undefined,
-      },
-    };
-  });
+  return posts.map((post, index) => ({
+    params: { slug: getPostSlug(post.id) },
+    props: {
+      post,
+      prevPost: posts[index + 1] ?? null,
+      nextPost: posts[index - 1] ?? null,
+    },
+  }));
 }
 
-const { post, prevPost, nextPost, alternatePostUrl } = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 ---
 
-<PostView
-  locale="en"
-  post={post}
-  prevPost={prevPost}
-  nextPost={nextPost}
-  alternatePostUrl={alternatePostUrl}
-/>
+<PostView post={post} prevPost={prevPost} nextPost={nextPost} />
