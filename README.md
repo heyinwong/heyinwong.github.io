@@ -1,6 +1,8 @@
-# heyinwong.github.io
+# heyinwong.github.io (MiLin / 密林)
 
-Bilingual (English + 中文) personal writing, engineering notes, and photo moments by Xixian Huang — built with Astro 5 and deployed to GitHub Pages.
+Personal blog and photo journal built with Astro 5, Tailwind CSS v4, Expressive Code, Mermaid, and KaTeX, deployed to GitHub Pages at https://heyinwong.github.io/.
+
+UI chrome stays in English; articles remain in the language they were written in (`lang: "zh"` or `lang: "en"`) under `src/content/posts/`.
 
 ## Local Development
 
@@ -9,34 +11,31 @@ pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:4321/` (English) or `http://localhost:4321/zh/` (中文). Drafts (`draft: true`) are visible in `pnpm dev` and automatically excluded from production builds (`pnpm build`).
+Open `http://localhost:4321/`. Drafts (`draft: true`) appear in `pnpm dev` and are excluded from production builds (`pnpm build`).
 
-## Publishing a Post (EN / 中文)
+## Writing a Post
 
-- **English post** (`src/content/posts/<slug>.md` → `/posts/<slug>/`):
-  ```bash
-  pnpm new-post "My Article Title" --category Tech
-  ```
-- **Chinese post / translation** (`src/content/posts/zh/<slug>.md` → `/zh/posts/<slug>/`):
-  ```bash
-  pnpm new-post "文章标题" --category Tech --lang zh --slug my-article-title
-  ```
-  Using the same `<slug>` filename in `posts/` and `posts/zh/` automatically pairs them in the top-bar `中文 / EN` switcher, adds an inline translation link, and emits `hreflang` alternate tags. Single-language posts also work cleanly on their own.
+Create a post under `src/content/posts/<slug>.md` (served at `/posts/<slug>/`):
 
-- **Markdown features**: Expressive Code (auto Daylight / Soft Dark), zoomable fenced ```` ```mermaid ```` diagrams, GitHub callouts (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`), KaTeX math (`$$...$$`, single `$` is preserved for currency like `$12`), and automatic `<link rel="canonical">` for AWS Builder Center cross-posting.
+```bash
+pnpm new-post "文章标题" --category Tech --lang zh --slug my-article-title
+```
 
-## Posting a Photo / Moment (`/photos/` & `/zh/photos/`)
+Supported Markdown extensions: Expressive Code (light/dark themes), zoomable fenced ```` ```mermaid ```` diagrams, GitHub callouts (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`, `> [!CAUTION]`), display KaTeX math (`$$...$$`; single `$` stays literal for currency like `$12`), and optional `canonicalUrl` / `crossPostedAt` metadata.
 
-1. Drop your image into `src/assets/photos/` (automatically optimized to WebP at build time).
+## Adding a Photo (`/photos/`)
+
+1. Place a resized JPEG (≤2000px long edge) into `src/assets/photos/` (converted to WebP at build time).
 2. Create its entry:
    ```bash
-   pnpm new-photo "Blue Wren at Centennial Park" --tag Birds --location "Centennial Park, Sydney" --image wren.jpg --camera "85mm"
+   pnpm new-photo "White-faced Heron" --tag Birds --location "New South Wales" --image white-faced-heron.jpg --camera "Fujifilm X-T3 · 137mm f/5.6"
    ```
-3. Optional: add `titleZh`, `captionZh`, `locationZh` to localize the Chinese gallery without duplicating images.
 
 ## Validate & Deploy
 
 ```bash
 pnpm check-content && pnpm check && pnpm build
-git add . && git commit -m "Add post: ..." && git push
+git add . && git commit -m "Add post: ..." && git push origin main
 ```
+
+Pushing to `main` triggers `.github/workflows/deploy.yml` and updates GitHub Pages automatically.
